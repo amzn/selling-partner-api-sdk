@@ -295,8 +295,8 @@ class FulfillmentOrder implements ModelInterface, \ArrayAccess, \JsonSerializabl
         if (null === $this->container['order_id']) {
             $invalidProperties[] = "'order_id' can't be null";
         }
-        if (!is_null($this->container['channel']) && (mb_strlen($this->container['channel']) > 40)) {
-            $invalidProperties[] = "invalid value for 'channel', the character length must be smaller than or equal to 40.";
+        if (!is_null($this->container['channel']) && (mb_strlen($this->container['channel']) > 50)) {
+            $invalidProperties[] = "invalid value for 'channel', the character length must be smaller than or equal to 50.";
         }
 
         if (null === $this->container['receive_time']) {
@@ -354,7 +354,7 @@ class FulfillmentOrder implements ModelInterface, \ArrayAccess, \JsonSerializabl
     /**
      * Sets channel.
      *
-     * @param null|string $channel the sales channel for the fulfillment order
+     * @param null|string $channel The sales channel for the fulfillment request. This value is required if the channel has compliance requirements for accepted carriers or carrier dispatch speed. Supported channels include the following: `TIKTOK`, `WALMART`, `TEMU`, `EBAY`, `SHEIN`, `ETSY`, `MACYS`, `LOWES`, `NORDSTROM`, `BESTBUY`, `BLOOMINGDALES`, `NEWEGG`, `ALIEXPRESS`, `SHOPIFY`. Other values are also accepted without special characters and are available for speed performance tracking in Seller Central or the ASCS console.
      */
     public function setChannel(?string $channel): self
     {
@@ -369,8 +369,8 @@ class FulfillmentOrder implements ModelInterface, \ArrayAccess, \JsonSerializabl
             }
         }
         if (!ObjectSerializer::getSkipModelValidation()) {
-            if (!is_null($channel) && (mb_strlen($channel) > 40)) {
-                throw new \InvalidArgumentException('invalid length for $channel when calling FulfillmentOrder., must be smaller than or equal to 40.');
+            if (!is_null($channel) && (mb_strlen($channel) > 50)) {
+                throw new \InvalidArgumentException('invalid length for $channel when calling FulfillmentOrder., must be smaller than or equal to 50.');
             }
         }
         $this->container['channel'] = $channel;
