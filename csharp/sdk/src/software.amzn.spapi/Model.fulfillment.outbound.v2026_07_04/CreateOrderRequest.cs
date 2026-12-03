@@ -40,7 +40,7 @@ namespace software.amzn.spapi.Model.fulfillment.outbound.v2026_07_04
         /// Initializes a new instance of the <see cref="CreateOrderRequest" /> class.
         /// </summary>
         /// <param name="orderId">A fulfillment order identifier that the seller creates to track their fulfillment order. The &#x60;orderId&#x60; must be unique for each fulfillment order that a seller creates. If the seller&#39;s system already creates unique order identifiers, then these might be good values for them to use. (required).</param>
-        /// <param name="channel">The sales channel of the fulfillment order..</param>
+        /// <param name="channel">The sales channel for the fulfillment request. This value is required if the channel has compliance requirements for accepted carriers or carrier dispatch speed. Supported channels include the following: &#x60;TIKTOK&#x60;, &#x60;WALMART&#x60;, &#x60;TEMU&#x60;, &#x60;EBAY&#x60;, &#x60;SHEIN&#x60;, &#x60;ETSY&#x60;, &#x60;MACYS&#x60;, &#x60;LOWES&#x60;, &#x60;NORDSTROM&#x60;, &#x60;BESTBUY&#x60;, &#x60;BLOOMINGDALES&#x60;, &#x60;NEWEGG&#x60;, &#x60;ALIEXPRESS&#x60;, &#x60;SHOPIFY&#x60;. Other values are also accepted without special characters and are available for speed performance tracking in Seller Central or the ASCS console..</param>
         /// <param name="fulfillmentConfiguration">fulfillmentConfiguration.</param>
         /// <param name="origin">origin.</param>
         /// <param name="destination">destination (required).</param>
@@ -83,9 +83,9 @@ namespace software.amzn.spapi.Model.fulfillment.outbound.v2026_07_04
         public string OrderId { get; set; }
 
         /// <summary>
-        /// The sales channel of the fulfillment order.
+        /// The sales channel for the fulfillment request. This value is required if the channel has compliance requirements for accepted carriers or carrier dispatch speed. Supported channels include the following: &#x60;TIKTOK&#x60;, &#x60;WALMART&#x60;, &#x60;TEMU&#x60;, &#x60;EBAY&#x60;, &#x60;SHEIN&#x60;, &#x60;ETSY&#x60;, &#x60;MACYS&#x60;, &#x60;LOWES&#x60;, &#x60;NORDSTROM&#x60;, &#x60;BESTBUY&#x60;, &#x60;BLOOMINGDALES&#x60;, &#x60;NEWEGG&#x60;, &#x60;ALIEXPRESS&#x60;, &#x60;SHOPIFY&#x60;. Other values are also accepted without special characters and are available for speed performance tracking in Seller Central or the ASCS console.
         /// </summary>
-        /// <value>The sales channel of the fulfillment order.</value>
+        /// <value>The sales channel for the fulfillment request. This value is required if the channel has compliance requirements for accepted carriers or carrier dispatch speed. Supported channels include the following: &#x60;TIKTOK&#x60;, &#x60;WALMART&#x60;, &#x60;TEMU&#x60;, &#x60;EBAY&#x60;, &#x60;SHEIN&#x60;, &#x60;ETSY&#x60;, &#x60;MACYS&#x60;, &#x60;LOWES&#x60;, &#x60;NORDSTROM&#x60;, &#x60;BESTBUY&#x60;, &#x60;BLOOMINGDALES&#x60;, &#x60;NEWEGG&#x60;, &#x60;ALIEXPRESS&#x60;, &#x60;SHOPIFY&#x60;. Other values are also accepted without special characters and are available for speed performance tracking in Seller Central or the ASCS console.</value>
         /*
         <example>SHOPIFY</example>
         */
@@ -159,9 +159,9 @@ namespace software.amzn.spapi.Model.fulfillment.outbound.v2026_07_04
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Channel (string) maxLength
-            if (this.Channel != null && this.Channel.Length > 40)
+            if (this.Channel != null && this.Channel.Length > 50)
             {
-                yield return new ValidationResult("Invalid value for Channel, length must be less than 40.", new [] { "Channel" });
+                yield return new ValidationResult("Invalid value for Channel, length must be less than 50.", new [] { "Channel" });
             }
 
             yield break;
