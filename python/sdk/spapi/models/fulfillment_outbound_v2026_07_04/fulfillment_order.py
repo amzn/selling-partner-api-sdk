@@ -128,7 +128,7 @@ class FulfillmentOrder(object):
     def channel(self):
         """Gets the channel of this FulfillmentOrder.  # noqa: E501
 
-        The sales channel for the fulfillment order.  # noqa: E501
+        The sales channel for the fulfillment request. This value is required if the channel has compliance requirements for accepted carriers or carrier dispatch speed. Supported channels include the following: `TIKTOK`, `WALMART`, `TEMU`, `EBAY`, `SHEIN`, `ETSY`, `MACYS`, `LOWES`, `NORDSTROM`, `BESTBUY`, `BLOOMINGDALES`, `NEWEGG`, `ALIEXPRESS`, `SHOPIFY`. Other values are also accepted without special characters and are available for speed performance tracking in Seller Central or the ASCS console.  # noqa: E501
 
         :return: The channel of this FulfillmentOrder.  # noqa: E501
         :rtype: str
@@ -139,14 +139,14 @@ class FulfillmentOrder(object):
     def channel(self, channel):
         """Sets the channel of this FulfillmentOrder.
 
-        The sales channel for the fulfillment order.  # noqa: E501
+        The sales channel for the fulfillment request. This value is required if the channel has compliance requirements for accepted carriers or carrier dispatch speed. Supported channels include the following: `TIKTOK`, `WALMART`, `TEMU`, `EBAY`, `SHEIN`, `ETSY`, `MACYS`, `LOWES`, `NORDSTROM`, `BESTBUY`, `BLOOMINGDALES`, `NEWEGG`, `ALIEXPRESS`, `SHOPIFY`. Other values are also accepted without special characters and are available for speed performance tracking in Seller Central or the ASCS console.  # noqa: E501
 
         :param channel: The channel of this FulfillmentOrder.  # noqa: E501
         :type: str
         """
         if (self._configuration.client_side_validation and
-                channel is not None and len(channel) > 40):
-            raise ValueError("Invalid value for `channel`, length must be less than or equal to `40`")  # noqa: E501
+                channel is not None and len(channel) > 50):
+            raise ValueError("Invalid value for `channel`, length must be less than or equal to `50`")  # noqa: E501
 
         self._channel = channel
 
