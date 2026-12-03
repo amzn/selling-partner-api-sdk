@@ -47,11 +47,18 @@ public class GetOrderPreviewRequest {
     }
 
     /**
-     * The sales channel for the fulfillment request.
+     * The sales channel for the fulfillment request. This value is required if the channel has compliance requirements
+     * for accepted carriers or carrier dispatch speed. Supported channels include the following: &#x60;TIKTOK&#x60;,
+     * &#x60;WALMART&#x60;, &#x60;TEMU&#x60;, &#x60;EBAY&#x60;, &#x60;SHEIN&#x60;, &#x60;ETSY&#x60;, &#x60;MACYS&#x60;,
+     * &#x60;LOWES&#x60;, &#x60;NORDSTROM&#x60;, &#x60;BESTBUY&#x60;, &#x60;BLOOMINGDALES&#x60;, &#x60;NEWEGG&#x60;,
+     * &#x60;ALIEXPRESS&#x60;, &#x60;SHOPIFY&#x60;. Other values are also accepted without special characters and are
+     * available for speed performance tracking in Seller Central or the ASCS console.
      *
      * @return channel
      */
-    @io.swagger.v3.oas.annotations.media.Schema(description = "The sales channel for the fulfillment request.")
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description =
+                    "The sales channel for the fulfillment request. This value is required if the channel has compliance requirements for accepted carriers or carrier dispatch speed. Supported channels include the following: `TIKTOK`, `WALMART`, `TEMU`, `EBAY`, `SHEIN`, `ETSY`, `MACYS`, `LOWES`, `NORDSTROM`, `BESTBUY`, `BLOOMINGDALES`, `NEWEGG`, `ALIEXPRESS`, `SHOPIFY`. Other values are also accepted without special characters and are available for speed performance tracking in Seller Central or the ASCS console.")
     public String getChannel() {
         return channel;
     }
