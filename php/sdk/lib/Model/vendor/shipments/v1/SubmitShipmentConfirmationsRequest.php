@@ -37,7 +37,7 @@ use SpApi\Model\ModelInterface;
  * SubmitShipmentConfirmationsRequest Class Doc Comment
  *
  * @category Class
- * @description The request schema for the SubmitShipmentConfirmations operation.
+ * @description The request schema for the &#x60;SubmitShipmentConfirmations&#x60; operation.
  * @package  SpApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

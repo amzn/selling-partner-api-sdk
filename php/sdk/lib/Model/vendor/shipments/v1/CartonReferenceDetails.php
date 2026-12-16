@@ -348,7 +348,7 @@ class CartonReferenceDetails implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets carton_reference_numbers
      *
-     * @param array $carton_reference_numbers Array of reference numbers for the carton that are part of this pallet/shipment. Please provide the cartonSequenceNumber from the 'cartons' segment to refer to that carton's details here.
+     * @param array $carton_reference_numbers Array of reference numbers for the cartons that are part of this pallet or shipment. Provide the `cartonSequenceNumber` from the 'cartons' segment to refer to that carton's details here.
      *
      * @return self
      */

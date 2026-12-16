@@ -324,7 +324,7 @@ class ContainerItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets item_reference
      *
-     * @param string $item_reference The reference number for the item. Please provide the itemSequenceNumber from the 'items' segment to refer to that item's details here.
+     * @param string $item_reference The reference number for the item. Provide the `itemSequenceNumber` from the 'items' segment to refer to that item's details here.
      *
      * @return self
      */

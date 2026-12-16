@@ -149,53 +149,53 @@ class VendorShippingApi
      * GetShipmentDetails
      *
      * @param  int|null $limit
-     *  The limit to the number of records returned. Default value is 50 records. (optional)
+     *  The limit to the number of records returned. The default value is 50 records. (optional)
      * @param  string|null $sort_order
      *  Sort in ascending or descending order by purchase order creation date. (optional)
      * @param  string|null $next_token
      *  Used for pagination when there are more shipments than the specified result size limit. (optional)
      * @param  \DateTime|null $created_after
-     *  Get Shipment Details that became available after this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments that became available after the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $created_before
-     *  Get Shipment Details that became available before this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments that became available before the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_confirmed_before
-     *  Get Shipment Details by passing Shipment confirmed create Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a confirmation date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_confirmed_after
-     *  Get Shipment Details by passing Shipment confirmed create Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a confirmation date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $package_label_created_before
-     *  Get Shipment Details by passing Package label create Date by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a buyer-created package label date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $package_label_created_after
-     *  Get Shipment Details by passing Package label create Date After by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a buyer-created package label date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipped_before
-     *  Get Shipment Details by passing Shipped Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments shipped before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipped_after
-     *  Get Shipment Details by passing Shipped Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments shipped after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $estimated_delivery_before
-     *  Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with an estimated delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $estimated_delivery_after
-     *  Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with an estimated delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_delivery_before
-     *  Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a shipment delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_delivery_after
-     *  Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a shipment delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $requested_pick_up_before
-     *  Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a requested pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $requested_pick_up_after
-     *  Get Shipment Details by passing After Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a requested pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $scheduled_pick_up_before
-     *  Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a scheduled pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $scheduled_pick_up_after
-     *  Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a scheduled pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  string|null $current_shipment_status
-     *  Get Shipment Details by passing Current shipment status. (optional)
+     *  Filters results to shipments with the specified shipment status. (optional)
      * @param  string|null $vendor_shipment_identifier
-     *  Get Shipment Details by passing Vendor Shipment ID (optional)
+     *  Filters results to shipments with the specified vendor shipment identifier. (optional)
      * @param  string|null $buyer_reference_number
-     *  Get Shipment Details by passing buyer Reference ID (optional)
+     *  Filters results to shipments with the specified buyer reference identifier. (optional)
      * @param  string|null $buyer_warehouse_code
-     *  Get Shipping Details based on buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the Shipment. (optional)
+     *  Filters results to shipments with the specified buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the shipment. (optional)
      * @param  string|null $seller_warehouse_code
-     *  Get Shipping Details based on vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the Shipment. (optional)
+     *  Filters results to shipments with the specified vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the shipment. (optional)
      *
      * @param  string|null $restrictedDataToken Restricted Data Token (RDT) for accessing restricted resources (optional, required for operations that return PII)
      * @throws \SpApi\ApiException on non-2xx response
@@ -239,53 +239,53 @@ class VendorShippingApi
      * GetShipmentDetails
      *
      * @param  int|null $limit
-     *  The limit to the number of records returned. Default value is 50 records. (optional)
+     *  The limit to the number of records returned. The default value is 50 records. (optional)
      * @param  string|null $sort_order
      *  Sort in ascending or descending order by purchase order creation date. (optional)
      * @param  string|null $next_token
      *  Used for pagination when there are more shipments than the specified result size limit. (optional)
      * @param  \DateTime|null $created_after
-     *  Get Shipment Details that became available after this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments that became available after the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $created_before
-     *  Get Shipment Details that became available before this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments that became available before the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_confirmed_before
-     *  Get Shipment Details by passing Shipment confirmed create Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a confirmation date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_confirmed_after
-     *  Get Shipment Details by passing Shipment confirmed create Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a confirmation date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $package_label_created_before
-     *  Get Shipment Details by passing Package label create Date by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a buyer-created package label date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $package_label_created_after
-     *  Get Shipment Details by passing Package label create Date After by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a buyer-created package label date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipped_before
-     *  Get Shipment Details by passing Shipped Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments shipped before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipped_after
-     *  Get Shipment Details by passing Shipped Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments shipped after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $estimated_delivery_before
-     *  Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with an estimated delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $estimated_delivery_after
-     *  Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with an estimated delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_delivery_before
-     *  Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a shipment delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_delivery_after
-     *  Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a shipment delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $requested_pick_up_before
-     *  Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a requested pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $requested_pick_up_after
-     *  Get Shipment Details by passing After Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a requested pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $scheduled_pick_up_before
-     *  Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a scheduled pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $scheduled_pick_up_after
-     *  Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a scheduled pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  string|null $current_shipment_status
-     *  Get Shipment Details by passing Current shipment status. (optional)
+     *  Filters results to shipments with the specified shipment status. (optional)
      * @param  string|null $vendor_shipment_identifier
-     *  Get Shipment Details by passing Vendor Shipment ID (optional)
+     *  Filters results to shipments with the specified vendor shipment identifier. (optional)
      * @param  string|null $buyer_reference_number
-     *  Get Shipment Details by passing buyer Reference ID (optional)
+     *  Filters results to shipments with the specified buyer reference identifier. (optional)
      * @param  string|null $buyer_warehouse_code
-     *  Get Shipping Details based on buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the Shipment. (optional)
+     *  Filters results to shipments with the specified buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the shipment. (optional)
      * @param  string|null $seller_warehouse_code
-     *  Get Shipping Details based on vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the Shipment. (optional)
+     *  Filters results to shipments with the specified vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the shipment. (optional)
      *
      * @param  string|null $restrictedDataToken Restricted Data Token (RDT) for accessing restricted resources (optional, required for operations that return PII)
      * @throws \SpApi\ApiException on non-2xx response
@@ -396,53 +396,53 @@ class VendorShippingApi
      * GetShipmentDetails
      *
      * @param  int|null $limit
-     *  The limit to the number of records returned. Default value is 50 records. (optional)
+     *  The limit to the number of records returned. The default value is 50 records. (optional)
      * @param  string|null $sort_order
      *  Sort in ascending or descending order by purchase order creation date. (optional)
      * @param  string|null $next_token
      *  Used for pagination when there are more shipments than the specified result size limit. (optional)
      * @param  \DateTime|null $created_after
-     *  Get Shipment Details that became available after this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments that became available after the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $created_before
-     *  Get Shipment Details that became available before this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments that became available before the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_confirmed_before
-     *  Get Shipment Details by passing Shipment confirmed create Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a confirmation date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_confirmed_after
-     *  Get Shipment Details by passing Shipment confirmed create Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a confirmation date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $package_label_created_before
-     *  Get Shipment Details by passing Package label create Date by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a buyer-created package label date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $package_label_created_after
-     *  Get Shipment Details by passing Package label create Date After by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a buyer-created package label date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipped_before
-     *  Get Shipment Details by passing Shipped Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments shipped before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipped_after
-     *  Get Shipment Details by passing Shipped Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments shipped after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $estimated_delivery_before
-     *  Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with an estimated delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $estimated_delivery_after
-     *  Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with an estimated delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_delivery_before
-     *  Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a shipment delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_delivery_after
-     *  Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a shipment delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $requested_pick_up_before
-     *  Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a requested pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $requested_pick_up_after
-     *  Get Shipment Details by passing After Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a requested pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $scheduled_pick_up_before
-     *  Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a scheduled pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $scheduled_pick_up_after
-     *  Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a scheduled pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  string|null $current_shipment_status
-     *  Get Shipment Details by passing Current shipment status. (optional)
+     *  Filters results to shipments with the specified shipment status. (optional)
      * @param  string|null $vendor_shipment_identifier
-     *  Get Shipment Details by passing Vendor Shipment ID (optional)
+     *  Filters results to shipments with the specified vendor shipment identifier. (optional)
      * @param  string|null $buyer_reference_number
-     *  Get Shipment Details by passing buyer Reference ID (optional)
+     *  Filters results to shipments with the specified buyer reference identifier. (optional)
      * @param  string|null $buyer_warehouse_code
-     *  Get Shipping Details based on buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the Shipment. (optional)
+     *  Filters results to shipments with the specified buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the shipment. (optional)
      * @param  string|null $seller_warehouse_code
-     *  Get Shipping Details based on vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the Shipment. (optional)
+     *  Filters results to shipments with the specified vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the shipment. (optional)
      *
      * @throws \InvalidArgumentException
      * @return PromiseInterface
@@ -487,53 +487,53 @@ class VendorShippingApi
      * GetShipmentDetails
      *
      * @param  int|null $limit
-     *  The limit to the number of records returned. Default value is 50 records. (optional)
+     *  The limit to the number of records returned. The default value is 50 records. (optional)
      * @param  string|null $sort_order
      *  Sort in ascending or descending order by purchase order creation date. (optional)
      * @param  string|null $next_token
      *  Used for pagination when there are more shipments than the specified result size limit. (optional)
      * @param  \DateTime|null $created_after
-     *  Get Shipment Details that became available after this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments that became available after the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $created_before
-     *  Get Shipment Details that became available before this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments that became available before the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_confirmed_before
-     *  Get Shipment Details by passing Shipment confirmed create Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a confirmation date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_confirmed_after
-     *  Get Shipment Details by passing Shipment confirmed create Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a confirmation date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $package_label_created_before
-     *  Get Shipment Details by passing Package label create Date by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a buyer-created package label date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $package_label_created_after
-     *  Get Shipment Details by passing Package label create Date After by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a buyer-created package label date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipped_before
-     *  Get Shipment Details by passing Shipped Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments shipped before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipped_after
-     *  Get Shipment Details by passing Shipped Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments shipped after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $estimated_delivery_before
-     *  Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with an estimated delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $estimated_delivery_after
-     *  Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with an estimated delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_delivery_before
-     *  Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a shipment delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_delivery_after
-     *  Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a shipment delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $requested_pick_up_before
-     *  Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a requested pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $requested_pick_up_after
-     *  Get Shipment Details by passing After Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a requested pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $scheduled_pick_up_before
-     *  Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a scheduled pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $scheduled_pick_up_after
-     *  Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a scheduled pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  string|null $current_shipment_status
-     *  Get Shipment Details by passing Current shipment status. (optional)
+     *  Filters results to shipments with the specified shipment status. (optional)
      * @param  string|null $vendor_shipment_identifier
-     *  Get Shipment Details by passing Vendor Shipment ID (optional)
+     *  Filters results to shipments with the specified vendor shipment identifier. (optional)
      * @param  string|null $buyer_reference_number
-     *  Get Shipment Details by passing buyer Reference ID (optional)
+     *  Filters results to shipments with the specified buyer reference identifier. (optional)
      * @param  string|null $buyer_warehouse_code
-     *  Get Shipping Details based on buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the Shipment. (optional)
+     *  Filters results to shipments with the specified buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the shipment. (optional)
      * @param  string|null $seller_warehouse_code
-     *  Get Shipping Details based on vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the Shipment. (optional)
+     *  Filters results to shipments with the specified vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the shipment. (optional)
      *
      * @throws \InvalidArgumentException
      * @return PromiseInterface
@@ -620,53 +620,53 @@ class VendorShippingApi
      * Create request for operation 'getShipmentDetails'
      *
      * @param  int|null $limit
-     *  The limit to the number of records returned. Default value is 50 records. (optional)
+     *  The limit to the number of records returned. The default value is 50 records. (optional)
      * @param  string|null $sort_order
      *  Sort in ascending or descending order by purchase order creation date. (optional)
      * @param  string|null $next_token
      *  Used for pagination when there are more shipments than the specified result size limit. (optional)
      * @param  \DateTime|null $created_after
-     *  Get Shipment Details that became available after this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments that became available after the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $created_before
-     *  Get Shipment Details that became available before this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments that became available before the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_confirmed_before
-     *  Get Shipment Details by passing Shipment confirmed create Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a confirmation date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_confirmed_after
-     *  Get Shipment Details by passing Shipment confirmed create Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a confirmation date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $package_label_created_before
-     *  Get Shipment Details by passing Package label create Date by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a buyer-created package label date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $package_label_created_after
-     *  Get Shipment Details by passing Package label create Date After by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a buyer-created package label date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipped_before
-     *  Get Shipment Details by passing Shipped Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments shipped before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipped_after
-     *  Get Shipment Details by passing Shipped Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments shipped after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $estimated_delivery_before
-     *  Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with an estimated delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $estimated_delivery_after
-     *  Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with an estimated delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_delivery_before
-     *  Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a shipment delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $shipment_delivery_after
-     *  Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a shipment delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $requested_pick_up_before
-     *  Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a requested pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $requested_pick_up_after
-     *  Get Shipment Details by passing After Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a requested pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $scheduled_pick_up_before
-     *  Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a scheduled pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  \DateTime|null $scheduled_pick_up_after
-     *  Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
+     *  Filters results to shipments with a scheduled pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format. (optional)
      * @param  string|null $current_shipment_status
-     *  Get Shipment Details by passing Current shipment status. (optional)
+     *  Filters results to shipments with the specified shipment status. (optional)
      * @param  string|null $vendor_shipment_identifier
-     *  Get Shipment Details by passing Vendor Shipment ID (optional)
+     *  Filters results to shipments with the specified vendor shipment identifier. (optional)
      * @param  string|null $buyer_reference_number
-     *  Get Shipment Details by passing buyer Reference ID (optional)
+     *  Filters results to shipments with the specified buyer reference identifier. (optional)
      * @param  string|null $buyer_warehouse_code
-     *  Get Shipping Details based on buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the Shipment. (optional)
+     *  Filters results to shipments with the specified buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the shipment. (optional)
      * @param  string|null $seller_warehouse_code
-     *  Get Shipping Details based on vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the Shipment. (optional)
+     *  Filters results to shipments with the specified vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the shipment. (optional)
      *
      * @throws \InvalidArgumentException
      * @return Request
@@ -1019,15 +1019,15 @@ class VendorShippingApi
      * @param  string|null $next_token
      *  A token that you use to retrieve the next page of results. The response includes &#x60;nextToken&#x60; when the number of results exceeds the specified &#x60;pageSize&#x60; value. To get the next page of results, call the operation with this token and include the same arguments as the call that produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note that this operation can return empty pages. (optional)
      * @param  \DateTime|null $label_created_after
-     *  Shipment labels created after this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
+     *  Filters results to shipment labels created after the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
      * @param  \DateTime|null $label_created_before
-     *  Shipment labels created before this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
+     *  Filters results to shipment labels created before the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
      * @param  string|null $buyer_reference_number
-     *  Get Shipment labels by passing buyer reference number. (optional)
+     *  Filters results to shipment labels with the specified buyer reference number. (optional)
      * @param  string|null $vendor_shipment_identifier
-     *  Get Shipment labels by passing vendor shipment identifier. (optional)
+     *  Filters results to shipment labels with the specified vendor shipment identifier. (optional)
      * @param  string|null $seller_warehouse_code
-     *  Get Shipping labels based on vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
+     *  Filters results to shipment labels with the specified vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
      *
      * @param  string|null $restrictedDataToken Restricted Data Token (RDT) for accessing restricted resources (optional, required for operations that return PII)
      * @throws \SpApi\ApiException on non-2xx response
@@ -1059,15 +1059,15 @@ class VendorShippingApi
      * @param  string|null $next_token
      *  A token that you use to retrieve the next page of results. The response includes &#x60;nextToken&#x60; when the number of results exceeds the specified &#x60;pageSize&#x60; value. To get the next page of results, call the operation with this token and include the same arguments as the call that produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note that this operation can return empty pages. (optional)
      * @param  \DateTime|null $label_created_after
-     *  Shipment labels created after this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
+     *  Filters results to shipment labels created after the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
      * @param  \DateTime|null $label_created_before
-     *  Shipment labels created before this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
+     *  Filters results to shipment labels created before the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
      * @param  string|null $buyer_reference_number
-     *  Get Shipment labels by passing buyer reference number. (optional)
+     *  Filters results to shipment labels with the specified buyer reference number. (optional)
      * @param  string|null $vendor_shipment_identifier
-     *  Get Shipment labels by passing vendor shipment identifier. (optional)
+     *  Filters results to shipment labels with the specified vendor shipment identifier. (optional)
      * @param  string|null $seller_warehouse_code
-     *  Get Shipping labels based on vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
+     *  Filters results to shipment labels with the specified vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
      *
      * @param  string|null $restrictedDataToken Restricted Data Token (RDT) for accessing restricted resources (optional, required for operations that return PII)
      * @throws \SpApi\ApiException on non-2xx response
@@ -1166,15 +1166,15 @@ class VendorShippingApi
      * @param  string|null $next_token
      *  A token that you use to retrieve the next page of results. The response includes &#x60;nextToken&#x60; when the number of results exceeds the specified &#x60;pageSize&#x60; value. To get the next page of results, call the operation with this token and include the same arguments as the call that produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note that this operation can return empty pages. (optional)
      * @param  \DateTime|null $label_created_after
-     *  Shipment labels created after this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
+     *  Filters results to shipment labels created after the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
      * @param  \DateTime|null $label_created_before
-     *  Shipment labels created before this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
+     *  Filters results to shipment labels created before the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
      * @param  string|null $buyer_reference_number
-     *  Get Shipment labels by passing buyer reference number. (optional)
+     *  Filters results to shipment labels with the specified buyer reference number. (optional)
      * @param  string|null $vendor_shipment_identifier
-     *  Get Shipment labels by passing vendor shipment identifier. (optional)
+     *  Filters results to shipment labels with the specified vendor shipment identifier. (optional)
      * @param  string|null $seller_warehouse_code
-     *  Get Shipping labels based on vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
+     *  Filters results to shipment labels with the specified vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
      *
      * @throws \InvalidArgumentException
      * @return PromiseInterface
@@ -1207,15 +1207,15 @@ class VendorShippingApi
      * @param  string|null $next_token
      *  A token that you use to retrieve the next page of results. The response includes &#x60;nextToken&#x60; when the number of results exceeds the specified &#x60;pageSize&#x60; value. To get the next page of results, call the operation with this token and include the same arguments as the call that produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note that this operation can return empty pages. (optional)
      * @param  \DateTime|null $label_created_after
-     *  Shipment labels created after this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
+     *  Filters results to shipment labels created after the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
      * @param  \DateTime|null $label_created_before
-     *  Shipment labels created before this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
+     *  Filters results to shipment labels created before the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
      * @param  string|null $buyer_reference_number
-     *  Get Shipment labels by passing buyer reference number. (optional)
+     *  Filters results to shipment labels with the specified buyer reference number. (optional)
      * @param  string|null $vendor_shipment_identifier
-     *  Get Shipment labels by passing vendor shipment identifier. (optional)
+     *  Filters results to shipment labels with the specified vendor shipment identifier. (optional)
      * @param  string|null $seller_warehouse_code
-     *  Get Shipping labels based on vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
+     *  Filters results to shipment labels with the specified vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
      *
      * @throws \InvalidArgumentException
      * @return PromiseInterface
@@ -1292,15 +1292,15 @@ class VendorShippingApi
      * @param  string|null $next_token
      *  A token that you use to retrieve the next page of results. The response includes &#x60;nextToken&#x60; when the number of results exceeds the specified &#x60;pageSize&#x60; value. To get the next page of results, call the operation with this token and include the same arguments as the call that produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note that this operation can return empty pages. (optional)
      * @param  \DateTime|null $label_created_after
-     *  Shipment labels created after this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
+     *  Filters results to shipment labels created after the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
      * @param  \DateTime|null $label_created_before
-     *  Shipment labels created before this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
+     *  Filters results to shipment labels created before the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
      * @param  string|null $buyer_reference_number
-     *  Get Shipment labels by passing buyer reference number. (optional)
+     *  Filters results to shipment labels with the specified buyer reference number. (optional)
      * @param  string|null $vendor_shipment_identifier
-     *  Get Shipment labels by passing vendor shipment identifier. (optional)
+     *  Filters results to shipment labels with the specified vendor shipment identifier. (optional)
      * @param  string|null $seller_warehouse_code
-     *  Get Shipping labels based on vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
+     *  Filters results to shipment labels with the specified vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
      *
      * @throws \InvalidArgumentException
      * @return Request
@@ -1759,7 +1759,7 @@ class VendorShippingApi
      * SubmitShipments
      *
      * @param  \SpApi\Model\vendor\shipments\v1\SubmitShipments $body
-     *  A request to submit shipment request. (required)
+     *  A request to submit a shipment request. (required)
      *
      * @param  string|null $restrictedDataToken Restricted Data Token (RDT) for accessing restricted resources (optional, required for operations that return PII)
      * @throws \SpApi\ApiException on non-2xx response
@@ -1780,7 +1780,7 @@ class VendorShippingApi
      * SubmitShipments
      *
      * @param  \SpApi\Model\vendor\shipments\v1\SubmitShipments $body
-     *  A request to submit shipment request. (required)
+     *  A request to submit a shipment request. (required)
      *
      * @param  string|null $restrictedDataToken Restricted Data Token (RDT) for accessing restricted resources (optional, required for operations that return PII)
      * @throws \SpApi\ApiException on non-2xx response
@@ -1868,7 +1868,7 @@ class VendorShippingApi
      * SubmitShipments
      *
      * @param  \SpApi\Model\vendor\shipments\v1\SubmitShipments $body
-     *  A request to submit shipment request. (required)
+     *  A request to submit a shipment request. (required)
      *
      * @throws \InvalidArgumentException
      * @return PromiseInterface
@@ -1890,7 +1890,7 @@ class VendorShippingApi
      * SubmitShipments
      *
      * @param  \SpApi\Model\vendor\shipments\v1\SubmitShipments $body
-     *  A request to submit shipment request. (required)
+     *  A request to submit a shipment request. (required)
      *
      * @throws \InvalidArgumentException
      * @return PromiseInterface
@@ -1954,7 +1954,7 @@ class VendorShippingApi
      * Create request for operation 'submitShipments'
      *
      * @param  \SpApi\Model\vendor\shipments\v1\SubmitShipments $body
-     *  A request to submit shipment request. (required)
+     *  A request to submit a shipment request. (required)
      *
      * @throws \InvalidArgumentException
      * @return Request

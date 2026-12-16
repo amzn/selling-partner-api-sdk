@@ -37,7 +37,7 @@ use SpApi\Model\ModelInterface;
  * PackageItemDetails Class Doc Comment
  *
  * @category Class
- * @description Item details for be provided for every item in shipment at either the item or carton or pallet level, whichever is appropriate.
+ * @description Item details to be provided for every item in shipment at either the item or carton or pallet level, whichever is appropriate.
  * @package  SpApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

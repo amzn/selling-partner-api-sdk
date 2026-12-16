@@ -359,7 +359,7 @@ class PurchaseOrders implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets purchase_order_date
      *
-     * @param \DateTime|null $purchase_order_date Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment.
+     * @param \DateTime|null $purchase_order_date The date the purchase order was placed in ISO 8601 date-time format.
      *
      * @return self
      */

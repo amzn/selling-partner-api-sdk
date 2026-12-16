@@ -37,7 +37,7 @@ use SpApi\Model\ModelInterface;
  * VendorDetails Class Doc Comment
  *
  * @category Class
- * @description Vendor Details as part of Label response.
+ * @description Vendor details included in the label response.
  * @package  SpApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -345,7 +345,7 @@ class VendorDetails implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets vendor_shipment_identifier
      *
-     * @param string|null $vendor_shipment_identifier Unique vendor shipment id which is not used in last 365 days
+     * @param string|null $vendor_shipment_identifier Unique vendor shipment ID that has not been used in the last 365 days.
      *
      * @return self
      */

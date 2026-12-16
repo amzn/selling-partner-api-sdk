@@ -37,7 +37,7 @@ use SpApi\Model\ModelInterface;
  * GetShipmentLabels Class Doc Comment
  *
  * @category Class
- * @description The response schema for the GetShipmentLabels operation.
+ * @description The errors response schema for the &#x60;GetShipmentLabels&#x60; operation.
  * @package  SpApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

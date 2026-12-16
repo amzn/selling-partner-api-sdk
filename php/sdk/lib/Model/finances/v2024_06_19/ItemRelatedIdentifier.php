@@ -54,6 +54,7 @@ class ItemRelatedIdentifier implements ModelInterface, \ArrayAccess, \JsonSerial
     public const ITEM_RELATED_IDENTIFIER_NAME_COUPON_ID = 'COUPON_ID';
     public const ITEM_RELATED_IDENTIFIER_NAME_REMOVAL_SHIPMENT_ITEM_ID = 'REMOVAL_SHIPMENT_ITEM_ID';
     public const ITEM_RELATED_IDENTIFIER_NAME_TRANSACTION_ID = 'TRANSACTION_ID';
+    public const ITEM_RELATED_IDENTIFIER_NAME_INVOICE_ID = 'INVOICE_ID';
 
     /**
      * The original name of the model.
@@ -237,6 +238,7 @@ class ItemRelatedIdentifier implements ModelInterface, \ArrayAccess, \JsonSerial
             self::ITEM_RELATED_IDENTIFIER_NAME_COUPON_ID,
             self::ITEM_RELATED_IDENTIFIER_NAME_REMOVAL_SHIPMENT_ITEM_ID,
             self::ITEM_RELATED_IDENTIFIER_NAME_TRANSACTION_ID,
+            self::ITEM_RELATED_IDENTIFIER_NAME_INVOICE_ID,
         ];
     }
 

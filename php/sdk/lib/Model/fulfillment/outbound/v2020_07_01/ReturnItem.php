@@ -104,7 +104,7 @@ class ReturnItem implements ModelInterface, \ArrayAccess, \JsonSerializable
         'seller_return_item_id' => false,
         'seller_fulfillment_order_item_id' => false,
         'amazon_shipment_id' => false,
-        'seller_return_reason_code' => false,
+        'seller_return_reason_code' => true,
         'return_comment' => true,
         'amazon_return_reason_code' => true,
         'status' => false,
@@ -301,9 +301,6 @@ class ReturnItem implements ModelInterface, \ArrayAccess, \JsonSerializable
         if (null === $this->container['amazon_shipment_id']) {
             $invalidProperties[] = "'amazon_shipment_id' can't be null";
         }
-        if (null === $this->container['seller_return_reason_code']) {
-            $invalidProperties[] = "'seller_return_reason_code' can't be null";
-        }
         if (null === $this->container['status']) {
             $invalidProperties[] = "'status' can't be null";
         }
@@ -397,7 +394,7 @@ class ReturnItem implements ModelInterface, \ArrayAccess, \JsonSerializable
     /**
      * Gets seller_return_reason_code.
      */
-    public function getSellerReturnReasonCode(): string
+    public function getSellerReturnReasonCode(): ?string
     {
         return $this->container['seller_return_reason_code'];
     }
@@ -405,12 +402,19 @@ class ReturnItem implements ModelInterface, \ArrayAccess, \JsonSerializable
     /**
      * Sets seller_return_reason_code.
      *
-     * @param string $seller_return_reason_code the return reason code assigned to the return item by the seller
+     * @param null|string $seller_return_reason_code the return reason code assigned to the return item by the seller
      */
-    public function setSellerReturnReasonCode(string $seller_return_reason_code): self
+    public function setSellerReturnReasonCode(?string $seller_return_reason_code): self
     {
         if (is_null($seller_return_reason_code)) {
-            throw new \InvalidArgumentException('non-nullable seller_return_reason_code cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'seller_return_reason_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('seller_return_reason_code', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['seller_return_reason_code'] = $seller_return_reason_code;
 
