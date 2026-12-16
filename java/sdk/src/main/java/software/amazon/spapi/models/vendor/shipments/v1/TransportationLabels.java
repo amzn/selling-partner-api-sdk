@@ -17,8 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** The request schema for the GetShipmentLabels operation. */
-@io.swagger.v3.oas.annotations.media.Schema(description = "The request schema for the GetShipmentLabels operation.")
+/** The request schema for the &#x60;GetShipmentLabels&#x60; operation. */
+@io.swagger.v3.oas.annotations.media.Schema(description = "The request schema for the `GetShipmentLabels` operation.")
 public class TransportationLabels {
     @SerializedName("pagination")
     private Pagination pagination = null;
@@ -59,11 +59,11 @@ public class TransportationLabels {
     }
 
     /**
-     * A list of one or more ShipmentLabels.
+     * A list of one or more shipment labels.
      *
      * @return transportLabels
      */
-    @io.swagger.v3.oas.annotations.media.Schema(description = "A list of one or more ShipmentLabels.")
+    @io.swagger.v3.oas.annotations.media.Schema(description = "A list of one or more shipment labels.")
     public List<TransportLabel> getTransportLabels() {
         return transportLabels;
     }

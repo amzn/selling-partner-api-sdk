@@ -60,6 +60,9 @@ public class Order {
     @SerializedName("fulfillment")
     private OrderFulfillment fulfillment = null;
 
+    @SerializedName("preFulfillment")
+    private OrderPreFulfillment preFulfillment = null;
+
     @SerializedName("orderItems")
     private List<OrderItem> orderItems = null;
 
@@ -179,15 +182,15 @@ public class Order {
     /**
      * Special programs associated with this order that may affect fulfillment or customer experience. **Possible
      * values**: &#x60;AMAZON_BAZAAR&#x60;, &#x60;AMAZON_BUSINESS&#x60;, &#x60;AMAZON_EASY_SHIP&#x60;,
-     * &#x60;AMAZON_HAUL&#x60;, &#x60;DELIVERY_BY_AMAZON&#x60;, &#x60;FBM_SHIP_PLUS&#x60;,
-     * &#x60;INVOICE_BY_AMAZON&#x60;, &#x60;IN_STORE_PICK_UP&#x60;, &#x60;PREMIUM&#x60;, &#x60;PREORDER&#x60;,
-     * &#x60;PRIME&#x60;
+     * &#x60;AMAZON_GLOBAL_STORE&#x60;, &#x60;AMAZON_HAUL&#x60;, &#x60;DELIVERY_BY_AMAZON&#x60;,
+     * &#x60;FBM_SHIP_PLUS&#x60;, &#x60;INVOICE_BY_AMAZON&#x60;, &#x60;IN_STORE_PICK_UP&#x60;, &#x60;PREMIUM&#x60;,
+     * &#x60;PREORDER&#x60;, &#x60;PRIME&#x60;
      *
      * @return programs
      */
     @io.swagger.v3.oas.annotations.media.Schema(
             description =
-                    "Special programs associated with this order that may affect fulfillment or customer experience.   **Possible values**: `AMAZON_BAZAAR`, `AMAZON_BUSINESS`, `AMAZON_EASY_SHIP`, `AMAZON_HAUL`, `DELIVERY_BY_AMAZON`, `FBM_SHIP_PLUS`, `INVOICE_BY_AMAZON`, `IN_STORE_PICK_UP`, `PREMIUM`, `PREORDER`, `PRIME`")
+                    "Special programs associated with this order that may affect fulfillment or customer experience.   **Possible values**: `AMAZON_BAZAAR`, `AMAZON_BUSINESS`, `AMAZON_EASY_SHIP`, `AMAZON_GLOBAL_STORE`, `AMAZON_HAUL`, `DELIVERY_BY_AMAZON`, `FBM_SHIP_PLUS`, `INVOICE_BY_AMAZON`, `IN_STORE_PICK_UP`, `PREMIUM`, `PREORDER`, `PRIME`")
     public List<String> getPrograms() {
         return programs;
     }
@@ -358,6 +361,25 @@ public class Order {
         this.fulfillment = fulfillment;
     }
 
+    public Order preFulfillment(OrderPreFulfillment preFulfillment) {
+        this.preFulfillment = preFulfillment;
+        return this;
+    }
+
+    /**
+     * Get preFulfillment
+     *
+     * @return preFulfillment
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(description = "")
+    public OrderPreFulfillment getPreFulfillment() {
+        return preFulfillment;
+    }
+
+    public void setPreFulfillment(OrderPreFulfillment preFulfillment) {
+        this.preFulfillment = preFulfillment;
+    }
+
     public Order orderItems(List<OrderItem> orderItems) {
         this.orderItems = orderItems;
         return this;
@@ -469,6 +491,7 @@ public class Order {
                 && Objects.equals(this.payment, order.payment)
                 && Objects.equals(this.tax, order.tax)
                 && Objects.equals(this.fulfillment, order.fulfillment)
+                && Objects.equals(this.preFulfillment, order.preFulfillment)
                 && Objects.equals(this.orderItems, order.orderItems)
                 && Objects.equals(this.packages, order.packages)
                 && Objects.equals(this.fulfillmentOrders, order.fulfillmentOrders);
@@ -490,6 +513,7 @@ public class Order {
                 payment,
                 tax,
                 fulfillment,
+                preFulfillment,
                 orderItems,
                 packages,
                 fulfillmentOrders);
@@ -516,6 +540,9 @@ public class Order {
         sb.append("    payment: ").append(toIndentedString(payment)).append("\n");
         sb.append("    tax: ").append(toIndentedString(tax)).append("\n");
         sb.append("    fulfillment: ").append(toIndentedString(fulfillment)).append("\n");
+        sb.append("    preFulfillment: ")
+                .append(toIndentedString(preFulfillment))
+                .append("\n");
         sb.append("    orderItems: ").append(toIndentedString(orderItems)).append("\n");
         sb.append("    packages: ").append(toIndentedString(packages)).append("\n");
         sb.append("    fulfillmentOrders: ")

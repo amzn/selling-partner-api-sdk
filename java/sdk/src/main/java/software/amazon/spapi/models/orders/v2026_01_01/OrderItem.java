@@ -56,6 +56,12 @@ public class OrderItem {
     @SerializedName("tax")
     private ItemTax tax = null;
 
+    @SerializedName("tradeIns")
+    private List<TradeIn> tradeIns = null;
+
+    @SerializedName("paymentApplication")
+    private PaymentApplication paymentApplication = null;
+
     public OrderItem orderItemId(String orderItemId) {
         this.orderItemId = orderItemId;
         return this;
@@ -310,6 +316,56 @@ public class OrderItem {
         this.tax = tax;
     }
 
+    public OrderItem tradeIns(List<TradeIn> tradeIns) {
+        this.tradeIns = tradeIns;
+        return this;
+    }
+
+    public OrderItem addTradeInsItem(TradeIn tradeInsItem) {
+        if (this.tradeIns == null) {
+            this.tradeIns = new ArrayList<>();
+        }
+        this.tradeIns.add(tradeInsItem);
+        return this;
+    }
+
+    /**
+     * Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon
+     * Autos program, where the list is empty if the customer didn&#39;t trade anything in. For orders outside of Amazon
+     * Autos, this property isn&#39;t returned.
+     *
+     * @return tradeIns
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description =
+                    "Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program, where the list is empty if the customer didn't trade anything in. For orders outside of Amazon Autos, this property isn't returned.")
+    public List<TradeIn> getTradeIns() {
+        return tradeIns;
+    }
+
+    public void setTradeIns(List<TradeIn> tradeIns) {
+        this.tradeIns = tradeIns;
+    }
+
+    public OrderItem paymentApplication(PaymentApplication paymentApplication) {
+        this.paymentApplication = paymentApplication;
+        return this;
+    }
+
+    /**
+     * Get paymentApplication
+     *
+     * @return paymentApplication
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(description = "")
+    public PaymentApplication getPaymentApplication() {
+        return paymentApplication;
+    }
+
+    public void setPaymentApplication(PaymentApplication paymentApplication) {
+        this.paymentApplication = paymentApplication;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -330,7 +386,9 @@ public class OrderItem {
                 && Objects.equals(this.promotion, orderItem.promotion)
                 && Objects.equals(this.cancellation, orderItem.cancellation)
                 && Objects.equals(this.fulfillment, orderItem.fulfillment)
-                && Objects.equals(this.tax, orderItem.tax);
+                && Objects.equals(this.tax, orderItem.tax)
+                && Objects.equals(this.tradeIns, orderItem.tradeIns)
+                && Objects.equals(this.paymentApplication, orderItem.paymentApplication);
     }
 
     @Override
@@ -347,7 +405,9 @@ public class OrderItem {
                 promotion,
                 cancellation,
                 fulfillment,
-                tax);
+                tax,
+                tradeIns,
+                paymentApplication);
     }
 
     @Override
@@ -370,6 +430,10 @@ public class OrderItem {
         sb.append("    cancellation: ").append(toIndentedString(cancellation)).append("\n");
         sb.append("    fulfillment: ").append(toIndentedString(fulfillment)).append("\n");
         sb.append("    tax: ").append(toIndentedString(tax)).append("\n");
+        sb.append("    tradeIns: ").append(toIndentedString(tradeIns)).append("\n");
+        sb.append("    paymentApplication: ")
+                .append(toIndentedString(paymentApplication))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }

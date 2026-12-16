@@ -15,8 +15,8 @@ package software.amazon.spapi.models.vendor.shipments.v1;
 import com.google.gson.annotations.SerializedName;
 import java.util.Objects;
 
-/** Vendor Details as part of Label response. */
-@io.swagger.v3.oas.annotations.media.Schema(description = "Vendor Details as part of Label response.")
+/** Vendor details included in the label response. */
+@io.swagger.v3.oas.annotations.media.Schema(description = "Vendor details included in the label response.")
 public class VendorDetails {
     @SerializedName("sellingParty")
     private PartyIdentification sellingParty = null;
@@ -49,12 +49,12 @@ public class VendorDetails {
     }
 
     /**
-     * Unique vendor shipment id which is not used in last 365 days
+     * Unique vendor shipment ID that has not been used in the last 365 days.
      *
      * @return vendorShipmentIdentifier
      */
     @io.swagger.v3.oas.annotations.media.Schema(
-            description = "Unique vendor shipment id which is not used in last 365 days")
+            description = "Unique vendor shipment ID that has not been used in the last 365 days.")
     public String getVendorShipmentIdentifier() {
         return vendorShipmentIdentifier;
     }

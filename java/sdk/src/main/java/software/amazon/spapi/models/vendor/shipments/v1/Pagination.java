@@ -28,14 +28,15 @@ public class Pagination {
     }
 
     /**
-     * A generated string used to pass information to your next request. If NextToken is returned, pass the value of
-     * NextToken to the next request. If NextToken is not returned, there are no more shipment items to return.
+     * A generated string used to pass information to your next request. If &#x60;nextToken&#x60; is returned, pass the
+     * value of the &#x60;nextToken&#x60; to the next request. If &#x60;nextToken&#x60; is not returned, there are no
+     * more shipment items to return.
      *
      * @return nextToken
      */
     @io.swagger.v3.oas.annotations.media.Schema(
             description =
-                    "A generated string used to pass information to your next request. If NextToken is returned, pass the value of NextToken to the next request. If NextToken is not returned, there are no more shipment items to return.")
+                    "A generated string used to pass information to your next request. If `nextToken` is returned, pass the value of the `nextToken` to the next request. If `nextToken` is not returned, there are no more shipment items to return.")
     public String getNextToken() {
         return nextToken;
     }

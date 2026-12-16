@@ -88,14 +88,14 @@ public class ItemQuantity {
 
     /**
      * Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons
-     * or pallets within the shipment, please provide this at the appropriate carton or pallet level.
+     * or pallets within the shipment, provide this at the appropriate carton or pallet level.
      *
      * @return amount
      */
     @io.swagger.v3.oas.annotations.media.Schema(
             required = true,
             description =
-                    "Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, please provide this at the appropriate carton or pallet level.")
+                    "Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, provide this at the appropriate carton or pallet level.")
     public Integer getAmount() {
         return amount;
     }

@@ -177,13 +177,13 @@ public class ShipmentInformation {
     }
 
     /**
-     * Vendor Warehouse ID from where the shipment is scheduled to be picked up by buyer / Carrier.
+     * Vendor warehouse ID from which the shipment is scheduled to be picked up by the buyer or carrier.
      *
      * @return warehouseId
      */
     @io.swagger.v3.oas.annotations.media.Schema(
             description =
-                    "Vendor Warehouse ID from where the shipment is scheduled to be picked up by buyer / Carrier.")
+                    "Vendor warehouse ID from which the shipment is scheduled to be picked up by the buyer or carrier.")
     public String getWarehouseId() {
         return warehouseId;
     }
@@ -203,7 +203,7 @@ public class ShipmentInformation {
      * @return masterTrackingId
      */
     @io.swagger.v3.oas.annotations.media.Schema(
-            description = "Unique Id with  which  the shipment can be tracked for Small Parcels.")
+            description = "Unique Id with which the shipment can be tracked for Small Parcels.")
     public String getMasterTrackingId() {
         return masterTrackingId;
     }

@@ -16,12 +16,12 @@ import com.google.gson.annotations.SerializedName;
 import java.util.Objects;
 
 /**
- * Item details for be provided for every item in shipment at either the item or carton or pallet level, whichever is
+ * Item details to be provided for every item in shipment at either the item or carton or pallet level, whichever is
  * appropriate.
  */
 @io.swagger.v3.oas.annotations.media.Schema(
         description =
-                "Item details for be provided for every item in shipment at either the item or carton or pallet level, whichever is appropriate.")
+                "Item details to be provided for every item in shipment at either the item or carton or pallet level, whichever is appropriate.")
 public class PackageItemDetails {
     @SerializedName("purchaseOrderNumber")
     private String purchaseOrderNumber = null;

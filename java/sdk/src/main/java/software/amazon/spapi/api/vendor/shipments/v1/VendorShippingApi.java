@@ -69,65 +69,69 @@ public class VendorShippingApi {
     /**
      * Build call for getShipmentDetails
      *
-     * @param limit The limit to the number of records returned. Default value is 50 records. (optional)
+     * @param limit The limit to the number of records returned. The default value is 50 records. (optional)
      * @param sortOrder Sort in ascending or descending order by purchase order creation date. (optional)
      * @param nextToken Used for pagination when there are more shipments than the specified result size limit.
      *     (optional)
-     * @param createdAfter Get Shipment Details that became available after this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param createdBefore Get Shipment Details that became available before this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param shipmentConfirmedBefore Get Shipment Details by passing Shipment confirmed create Date Before. Must be in
+     * @param createdAfter Filters results to shipments that became available after the specified date-time. Must be in
      *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shipmentConfirmedAfter Get Shipment Details by passing Shipment confirmed create Date After. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedBefore Get Shipment Details by passing Package label create Date by buyer. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedAfter Get Shipment Details by passing Package label create Date After by buyer. Must be
+     * @param createdBefore Filters results to shipments that became available before the specified date-time. Must be
      *     in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shippedBefore Get Shipment Details by passing Shipped Date Before. Must be in &lt;a
+     * @param shipmentConfirmedBefore Filters results to shipments with a confirmation date before the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentConfirmedAfter Filters results to shipments with a confirmation date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param packageLabelCreatedBefore Filters results to shipments with a buyer-created package label date before the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shippedAfter Get Shipment Details by passing Shipped Date After. Must be in &lt;a
+     * @param packageLabelCreatedAfter Filters results to shipments with a buyer-created package label date after the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryBefore Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a
+     * @param shippedBefore Filters results to shipments shipped before the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryAfter Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a
+     * @param shippedAfter Filters results to shipments shipped after the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shipmentDeliveryBefore Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param estimatedDeliveryBefore Filters results to shipments with an estimated delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param estimatedDeliveryAfter Filters results to shipments with an estimated delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryBefore Filters results to shipments with a shipment delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryAfter Filters results to shipments with a shipment delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpBefore Filters results to shipments with a requested pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpAfter Filters results to shipments with a requested pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpBefore Filters results to shipments with a scheduled pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpAfter Filters results to shipments with a scheduled pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param currentShipmentStatus Filters results to shipments with the specified shipment status. (optional)
+     * @param vendorShipmentIdentifier Filters results to shipments with the specified vendor shipment identifier.
      *     (optional)
-     * @param shipmentDeliveryAfter Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param buyerReferenceNumber Filters results to shipments with the specified buyer reference identifier.
      *     (optional)
-     * @param requestedPickUpBefore Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param requestedPickUpAfter Get Shipment Details by passing After Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpBefore Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpAfter Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param currentShipmentStatus Get Shipment Details by passing Current shipment status. (optional)
-     * @param vendorShipmentIdentifier Get Shipment Details by passing Vendor Shipment ID (optional)
-     * @param buyerReferenceNumber Get Shipment Details by passing buyer Reference ID (optional)
-     * @param buyerWarehouseCode Get Shipping Details based on buyer warehouse code. This value should be same as
-     *     &#39;shipToParty.partyId&#39; in the Shipment. (optional)
-     * @param sellerWarehouseCode Get Shipping Details based on vendor warehouse code. This value should be same as
-     *     &#39;sellingParty.partyId&#39; in the Shipment. (optional)
+     * @param buyerWarehouseCode Filters results to shipments with the specified buyer warehouse code. This value should
+     *     be same as &#39;shipToParty.partyId&#39; in the shipment. (optional)
+     * @param sellerWarehouseCode Filters results to shipments with the specified vendor warehouse code. This value
+     *     should be same as &#39;sellingParty.partyId&#39; in the shipment. (optional)
      * @param progressRequestListener Progress request listener
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -307,65 +311,69 @@ public class VendorShippingApi {
      * [Usage Plans and Rate Limits in the Selling Partner
      * API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
      *
-     * @param limit The limit to the number of records returned. Default value is 50 records. (optional)
+     * @param limit The limit to the number of records returned. The default value is 50 records. (optional)
      * @param sortOrder Sort in ascending or descending order by purchase order creation date. (optional)
      * @param nextToken Used for pagination when there are more shipments than the specified result size limit.
      *     (optional)
-     * @param createdAfter Get Shipment Details that became available after this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param createdBefore Get Shipment Details that became available before this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param shipmentConfirmedBefore Get Shipment Details by passing Shipment confirmed create Date Before. Must be in
+     * @param createdAfter Filters results to shipments that became available after the specified date-time. Must be in
      *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shipmentConfirmedAfter Get Shipment Details by passing Shipment confirmed create Date After. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedBefore Get Shipment Details by passing Package label create Date by buyer. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedAfter Get Shipment Details by passing Package label create Date After by buyer. Must be
+     * @param createdBefore Filters results to shipments that became available before the specified date-time. Must be
      *     in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shippedBefore Get Shipment Details by passing Shipped Date Before. Must be in &lt;a
+     * @param shipmentConfirmedBefore Filters results to shipments with a confirmation date before the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentConfirmedAfter Filters results to shipments with a confirmation date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param packageLabelCreatedBefore Filters results to shipments with a buyer-created package label date before the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shippedAfter Get Shipment Details by passing Shipped Date After. Must be in &lt;a
+     * @param packageLabelCreatedAfter Filters results to shipments with a buyer-created package label date after the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryBefore Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a
+     * @param shippedBefore Filters results to shipments shipped before the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryAfter Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a
+     * @param shippedAfter Filters results to shipments shipped after the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shipmentDeliveryBefore Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param estimatedDeliveryBefore Filters results to shipments with an estimated delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param estimatedDeliveryAfter Filters results to shipments with an estimated delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryBefore Filters results to shipments with a shipment delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryAfter Filters results to shipments with a shipment delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpBefore Filters results to shipments with a requested pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpAfter Filters results to shipments with a requested pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpBefore Filters results to shipments with a scheduled pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpAfter Filters results to shipments with a scheduled pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param currentShipmentStatus Filters results to shipments with the specified shipment status. (optional)
+     * @param vendorShipmentIdentifier Filters results to shipments with the specified vendor shipment identifier.
      *     (optional)
-     * @param shipmentDeliveryAfter Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param buyerReferenceNumber Filters results to shipments with the specified buyer reference identifier.
      *     (optional)
-     * @param requestedPickUpBefore Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param requestedPickUpAfter Get Shipment Details by passing After Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpBefore Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpAfter Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param currentShipmentStatus Get Shipment Details by passing Current shipment status. (optional)
-     * @param vendorShipmentIdentifier Get Shipment Details by passing Vendor Shipment ID (optional)
-     * @param buyerReferenceNumber Get Shipment Details by passing buyer Reference ID (optional)
-     * @param buyerWarehouseCode Get Shipping Details based on buyer warehouse code. This value should be same as
-     *     &#39;shipToParty.partyId&#39; in the Shipment. (optional)
-     * @param sellerWarehouseCode Get Shipping Details based on vendor warehouse code. This value should be same as
-     *     &#39;sellingParty.partyId&#39; in the Shipment. (optional)
+     * @param buyerWarehouseCode Filters results to shipments with the specified buyer warehouse code. This value should
+     *     be same as &#39;shipToParty.partyId&#39; in the shipment. (optional)
+     * @param sellerWarehouseCode Filters results to shipments with the specified vendor warehouse code. This value
+     *     should be same as &#39;sellingParty.partyId&#39; in the shipment. (optional)
      * @param restrictedDataToken Restricted Data Token (optional)
      * @return GetShipmentDetailsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -437,65 +445,69 @@ public class VendorShippingApi {
      * [Usage Plans and Rate Limits in the Selling Partner
      * API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
      *
-     * @param limit The limit to the number of records returned. Default value is 50 records. (optional)
+     * @param limit The limit to the number of records returned. The default value is 50 records. (optional)
      * @param sortOrder Sort in ascending or descending order by purchase order creation date. (optional)
      * @param nextToken Used for pagination when there are more shipments than the specified result size limit.
      *     (optional)
-     * @param createdAfter Get Shipment Details that became available after this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param createdBefore Get Shipment Details that became available before this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param shipmentConfirmedBefore Get Shipment Details by passing Shipment confirmed create Date Before. Must be in
+     * @param createdAfter Filters results to shipments that became available after the specified date-time. Must be in
      *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shipmentConfirmedAfter Get Shipment Details by passing Shipment confirmed create Date After. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedBefore Get Shipment Details by passing Package label create Date by buyer. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedAfter Get Shipment Details by passing Package label create Date After by buyer. Must be
+     * @param createdBefore Filters results to shipments that became available before the specified date-time. Must be
      *     in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shippedBefore Get Shipment Details by passing Shipped Date Before. Must be in &lt;a
+     * @param shipmentConfirmedBefore Filters results to shipments with a confirmation date before the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentConfirmedAfter Filters results to shipments with a confirmation date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param packageLabelCreatedBefore Filters results to shipments with a buyer-created package label date before the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shippedAfter Get Shipment Details by passing Shipped Date After. Must be in &lt;a
+     * @param packageLabelCreatedAfter Filters results to shipments with a buyer-created package label date after the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryBefore Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a
+     * @param shippedBefore Filters results to shipments shipped before the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryAfter Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a
+     * @param shippedAfter Filters results to shipments shipped after the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shipmentDeliveryBefore Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param estimatedDeliveryBefore Filters results to shipments with an estimated delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param estimatedDeliveryAfter Filters results to shipments with an estimated delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryBefore Filters results to shipments with a shipment delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryAfter Filters results to shipments with a shipment delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpBefore Filters results to shipments with a requested pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpAfter Filters results to shipments with a requested pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpBefore Filters results to shipments with a scheduled pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpAfter Filters results to shipments with a scheduled pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param currentShipmentStatus Filters results to shipments with the specified shipment status. (optional)
+     * @param vendorShipmentIdentifier Filters results to shipments with the specified vendor shipment identifier.
      *     (optional)
-     * @param shipmentDeliveryAfter Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param buyerReferenceNumber Filters results to shipments with the specified buyer reference identifier.
      *     (optional)
-     * @param requestedPickUpBefore Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param requestedPickUpAfter Get Shipment Details by passing After Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpBefore Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpAfter Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param currentShipmentStatus Get Shipment Details by passing Current shipment status. (optional)
-     * @param vendorShipmentIdentifier Get Shipment Details by passing Vendor Shipment ID (optional)
-     * @param buyerReferenceNumber Get Shipment Details by passing buyer Reference ID (optional)
-     * @param buyerWarehouseCode Get Shipping Details based on buyer warehouse code. This value should be same as
-     *     &#39;shipToParty.partyId&#39; in the Shipment. (optional)
-     * @param sellerWarehouseCode Get Shipping Details based on vendor warehouse code. This value should be same as
-     *     &#39;sellingParty.partyId&#39; in the Shipment. (optional)
+     * @param buyerWarehouseCode Filters results to shipments with the specified buyer warehouse code. This value should
+     *     be same as &#39;shipToParty.partyId&#39; in the shipment. (optional)
+     * @param sellerWarehouseCode Filters results to shipments with the specified vendor warehouse code. This value
+     *     should be same as &#39;sellingParty.partyId&#39; in the shipment. (optional)
      * @return GetShipmentDetailsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @throws LWAException If calls to fetch LWA access token fails
@@ -565,65 +577,69 @@ public class VendorShippingApi {
      * [Usage Plans and Rate Limits in the Selling Partner
      * API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
      *
-     * @param limit The limit to the number of records returned. Default value is 50 records. (optional)
+     * @param limit The limit to the number of records returned. The default value is 50 records. (optional)
      * @param sortOrder Sort in ascending or descending order by purchase order creation date. (optional)
      * @param nextToken Used for pagination when there are more shipments than the specified result size limit.
      *     (optional)
-     * @param createdAfter Get Shipment Details that became available after this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param createdBefore Get Shipment Details that became available before this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param shipmentConfirmedBefore Get Shipment Details by passing Shipment confirmed create Date Before. Must be in
+     * @param createdAfter Filters results to shipments that became available after the specified date-time. Must be in
      *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shipmentConfirmedAfter Get Shipment Details by passing Shipment confirmed create Date After. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedBefore Get Shipment Details by passing Package label create Date by buyer. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedAfter Get Shipment Details by passing Package label create Date After by buyer. Must be
+     * @param createdBefore Filters results to shipments that became available before the specified date-time. Must be
      *     in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shippedBefore Get Shipment Details by passing Shipped Date Before. Must be in &lt;a
+     * @param shipmentConfirmedBefore Filters results to shipments with a confirmation date before the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentConfirmedAfter Filters results to shipments with a confirmation date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param packageLabelCreatedBefore Filters results to shipments with a buyer-created package label date before the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shippedAfter Get Shipment Details by passing Shipped Date After. Must be in &lt;a
+     * @param packageLabelCreatedAfter Filters results to shipments with a buyer-created package label date after the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryBefore Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a
+     * @param shippedBefore Filters results to shipments shipped before the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryAfter Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a
+     * @param shippedAfter Filters results to shipments shipped after the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shipmentDeliveryBefore Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param estimatedDeliveryBefore Filters results to shipments with an estimated delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param estimatedDeliveryAfter Filters results to shipments with an estimated delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryBefore Filters results to shipments with a shipment delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryAfter Filters results to shipments with a shipment delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpBefore Filters results to shipments with a requested pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpAfter Filters results to shipments with a requested pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpBefore Filters results to shipments with a scheduled pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpAfter Filters results to shipments with a scheduled pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param currentShipmentStatus Filters results to shipments with the specified shipment status. (optional)
+     * @param vendorShipmentIdentifier Filters results to shipments with the specified vendor shipment identifier.
      *     (optional)
-     * @param shipmentDeliveryAfter Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param buyerReferenceNumber Filters results to shipments with the specified buyer reference identifier.
      *     (optional)
-     * @param requestedPickUpBefore Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param requestedPickUpAfter Get Shipment Details by passing After Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpBefore Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpAfter Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param currentShipmentStatus Get Shipment Details by passing Current shipment status. (optional)
-     * @param vendorShipmentIdentifier Get Shipment Details by passing Vendor Shipment ID (optional)
-     * @param buyerReferenceNumber Get Shipment Details by passing buyer Reference ID (optional)
-     * @param buyerWarehouseCode Get Shipping Details based on buyer warehouse code. This value should be same as
-     *     &#39;shipToParty.partyId&#39; in the Shipment. (optional)
-     * @param sellerWarehouseCode Get Shipping Details based on vendor warehouse code. This value should be same as
-     *     &#39;sellingParty.partyId&#39; in the Shipment. (optional)
+     * @param buyerWarehouseCode Filters results to shipments with the specified buyer warehouse code. This value should
+     *     be same as &#39;shipToParty.partyId&#39; in the shipment. (optional)
+     * @param sellerWarehouseCode Filters results to shipments with the specified vendor warehouse code. This value
+     *     should be same as &#39;sellingParty.partyId&#39; in the shipment. (optional)
      * @param restrictedDataToken Restricted Data Token (optional)
      * @return ApiResponse&lt;GetShipmentDetailsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -706,65 +722,69 @@ public class VendorShippingApi {
      * [Usage Plans and Rate Limits in the Selling Partner
      * API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
      *
-     * @param limit The limit to the number of records returned. Default value is 50 records. (optional)
+     * @param limit The limit to the number of records returned. The default value is 50 records. (optional)
      * @param sortOrder Sort in ascending or descending order by purchase order creation date. (optional)
      * @param nextToken Used for pagination when there are more shipments than the specified result size limit.
      *     (optional)
-     * @param createdAfter Get Shipment Details that became available after this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param createdBefore Get Shipment Details that became available before this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param shipmentConfirmedBefore Get Shipment Details by passing Shipment confirmed create Date Before. Must be in
+     * @param createdAfter Filters results to shipments that became available after the specified date-time. Must be in
      *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shipmentConfirmedAfter Get Shipment Details by passing Shipment confirmed create Date After. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedBefore Get Shipment Details by passing Package label create Date by buyer. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedAfter Get Shipment Details by passing Package label create Date After by buyer. Must be
+     * @param createdBefore Filters results to shipments that became available before the specified date-time. Must be
      *     in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shippedBefore Get Shipment Details by passing Shipped Date Before. Must be in &lt;a
+     * @param shipmentConfirmedBefore Filters results to shipments with a confirmation date before the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentConfirmedAfter Filters results to shipments with a confirmation date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param packageLabelCreatedBefore Filters results to shipments with a buyer-created package label date before the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shippedAfter Get Shipment Details by passing Shipped Date After. Must be in &lt;a
+     * @param packageLabelCreatedAfter Filters results to shipments with a buyer-created package label date after the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryBefore Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a
+     * @param shippedBefore Filters results to shipments shipped before the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryAfter Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a
+     * @param shippedAfter Filters results to shipments shipped after the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shipmentDeliveryBefore Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param estimatedDeliveryBefore Filters results to shipments with an estimated delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param estimatedDeliveryAfter Filters results to shipments with an estimated delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryBefore Filters results to shipments with a shipment delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryAfter Filters results to shipments with a shipment delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpBefore Filters results to shipments with a requested pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpAfter Filters results to shipments with a requested pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpBefore Filters results to shipments with a scheduled pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpAfter Filters results to shipments with a scheduled pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param currentShipmentStatus Filters results to shipments with the specified shipment status. (optional)
+     * @param vendorShipmentIdentifier Filters results to shipments with the specified vendor shipment identifier.
      *     (optional)
-     * @param shipmentDeliveryAfter Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param buyerReferenceNumber Filters results to shipments with the specified buyer reference identifier.
      *     (optional)
-     * @param requestedPickUpBefore Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param requestedPickUpAfter Get Shipment Details by passing After Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpBefore Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpAfter Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param currentShipmentStatus Get Shipment Details by passing Current shipment status. (optional)
-     * @param vendorShipmentIdentifier Get Shipment Details by passing Vendor Shipment ID (optional)
-     * @param buyerReferenceNumber Get Shipment Details by passing buyer Reference ID (optional)
-     * @param buyerWarehouseCode Get Shipping Details based on buyer warehouse code. This value should be same as
-     *     &#39;shipToParty.partyId&#39; in the Shipment. (optional)
-     * @param sellerWarehouseCode Get Shipping Details based on vendor warehouse code. This value should be same as
-     *     &#39;sellingParty.partyId&#39; in the Shipment. (optional)
+     * @param buyerWarehouseCode Filters results to shipments with the specified buyer warehouse code. This value should
+     *     be same as &#39;shipToParty.partyId&#39; in the shipment. (optional)
+     * @param sellerWarehouseCode Filters results to shipments with the specified vendor warehouse code. This value
+     *     should be same as &#39;sellingParty.partyId&#39; in the shipment. (optional)
      * @return ApiResponse&lt;GetShipmentDetailsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @throws LWAException If calls to fetch LWA access token fails
@@ -833,65 +853,69 @@ public class VendorShippingApi {
      * than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner
      * API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
      *
-     * @param limit The limit to the number of records returned. Default value is 50 records. (optional)
+     * @param limit The limit to the number of records returned. The default value is 50 records. (optional)
      * @param sortOrder Sort in ascending or descending order by purchase order creation date. (optional)
      * @param nextToken Used for pagination when there are more shipments than the specified result size limit.
      *     (optional)
-     * @param createdAfter Get Shipment Details that became available after this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param createdBefore Get Shipment Details that became available before this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param shipmentConfirmedBefore Get Shipment Details by passing Shipment confirmed create Date Before. Must be in
+     * @param createdAfter Filters results to shipments that became available after the specified date-time. Must be in
      *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shipmentConfirmedAfter Get Shipment Details by passing Shipment confirmed create Date After. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedBefore Get Shipment Details by passing Package label create Date by buyer. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedAfter Get Shipment Details by passing Package label create Date After by buyer. Must be
+     * @param createdBefore Filters results to shipments that became available before the specified date-time. Must be
      *     in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shippedBefore Get Shipment Details by passing Shipped Date Before. Must be in &lt;a
+     * @param shipmentConfirmedBefore Filters results to shipments with a confirmation date before the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentConfirmedAfter Filters results to shipments with a confirmation date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param packageLabelCreatedBefore Filters results to shipments with a buyer-created package label date before the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shippedAfter Get Shipment Details by passing Shipped Date After. Must be in &lt;a
+     * @param packageLabelCreatedAfter Filters results to shipments with a buyer-created package label date after the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryBefore Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a
+     * @param shippedBefore Filters results to shipments shipped before the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryAfter Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a
+     * @param shippedAfter Filters results to shipments shipped after the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shipmentDeliveryBefore Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param estimatedDeliveryBefore Filters results to shipments with an estimated delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param estimatedDeliveryAfter Filters results to shipments with an estimated delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryBefore Filters results to shipments with a shipment delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryAfter Filters results to shipments with a shipment delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpBefore Filters results to shipments with a requested pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpAfter Filters results to shipments with a requested pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpBefore Filters results to shipments with a scheduled pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpAfter Filters results to shipments with a scheduled pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param currentShipmentStatus Filters results to shipments with the specified shipment status. (optional)
+     * @param vendorShipmentIdentifier Filters results to shipments with the specified vendor shipment identifier.
      *     (optional)
-     * @param shipmentDeliveryAfter Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param buyerReferenceNumber Filters results to shipments with the specified buyer reference identifier.
      *     (optional)
-     * @param requestedPickUpBefore Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param requestedPickUpAfter Get Shipment Details by passing After Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpBefore Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpAfter Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param currentShipmentStatus Get Shipment Details by passing Current shipment status. (optional)
-     * @param vendorShipmentIdentifier Get Shipment Details by passing Vendor Shipment ID (optional)
-     * @param buyerReferenceNumber Get Shipment Details by passing buyer Reference ID (optional)
-     * @param buyerWarehouseCode Get Shipping Details based on buyer warehouse code. This value should be same as
-     *     &#39;shipToParty.partyId&#39; in the Shipment. (optional)
-     * @param sellerWarehouseCode Get Shipping Details based on vendor warehouse code. This value should be same as
-     *     &#39;sellingParty.partyId&#39; in the Shipment. (optional)
+     * @param buyerWarehouseCode Filters results to shipments with the specified buyer warehouse code. This value should
+     *     be same as &#39;shipToParty.partyId&#39; in the shipment. (optional)
+     * @param sellerWarehouseCode Filters results to shipments with the specified vendor warehouse code. This value
+     *     should be same as &#39;sellingParty.partyId&#39; in the shipment. (optional)
      * @param callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -962,65 +986,69 @@ public class VendorShippingApi {
      * than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner
      * API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
      *
-     * @param limit The limit to the number of records returned. Default value is 50 records. (optional)
+     * @param limit The limit to the number of records returned. The default value is 50 records. (optional)
      * @param sortOrder Sort in ascending or descending order by purchase order creation date. (optional)
      * @param nextToken Used for pagination when there are more shipments than the specified result size limit.
      *     (optional)
-     * @param createdAfter Get Shipment Details that became available after this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param createdBefore Get Shipment Details that became available before this timestamp will be included in the
-     *     result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
-     *     8601&lt;/a&gt; format. (optional)
-     * @param shipmentConfirmedBefore Get Shipment Details by passing Shipment confirmed create Date Before. Must be in
+     * @param createdAfter Filters results to shipments that became available after the specified date-time. Must be in
      *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shipmentConfirmedAfter Get Shipment Details by passing Shipment confirmed create Date After. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedBefore Get Shipment Details by passing Package label create Date by buyer. Must be in
-     *     &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
-     *     format. (optional)
-     * @param packageLabelCreatedAfter Get Shipment Details by passing Package label create Date After by buyer. Must be
+     * @param createdBefore Filters results to shipments that became available before the specified date-time. Must be
      *     in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt;
      *     format. (optional)
-     * @param shippedBefore Get Shipment Details by passing Shipped Date Before. Must be in &lt;a
+     * @param shipmentConfirmedBefore Filters results to shipments with a confirmation date before the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentConfirmedAfter Filters results to shipments with a confirmation date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param packageLabelCreatedBefore Filters results to shipments with a buyer-created package label date before the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shippedAfter Get Shipment Details by passing Shipped Date After. Must be in &lt;a
+     * @param packageLabelCreatedAfter Filters results to shipments with a buyer-created package label date after the
+     *     specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryBefore Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a
+     * @param shippedBefore Filters results to shipments shipped before the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param estimatedDeliveryAfter Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a
+     * @param shippedAfter Filters results to shipments shipped after the specified value. Must be in &lt;a
      *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
      *     (optional)
-     * @param shipmentDeliveryBefore Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param estimatedDeliveryBefore Filters results to shipments with an estimated delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param estimatedDeliveryAfter Filters results to shipments with an estimated delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryBefore Filters results to shipments with a shipment delivery date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param shipmentDeliveryAfter Filters results to shipments with a shipment delivery date after the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpBefore Filters results to shipments with a requested pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param requestedPickUpAfter Filters results to shipments with a requested pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpBefore Filters results to shipments with a scheduled pickup date before the specified
+     *     value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param scheduledPickUpAfter Filters results to shipments with a scheduled pickup date after the specified value.
+     *     Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO
+     *     8601&lt;/a&gt; format. (optional)
+     * @param currentShipmentStatus Filters results to shipments with the specified shipment status. (optional)
+     * @param vendorShipmentIdentifier Filters results to shipments with the specified vendor shipment identifier.
      *     (optional)
-     * @param shipmentDeliveryAfter Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+     * @param buyerReferenceNumber Filters results to shipments with the specified buyer reference identifier.
      *     (optional)
-     * @param requestedPickUpBefore Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param requestedPickUpAfter Get Shipment Details by passing After Requested pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpBefore Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param scheduledPickUpAfter Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a
-     *     href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-     *     (optional)
-     * @param currentShipmentStatus Get Shipment Details by passing Current shipment status. (optional)
-     * @param vendorShipmentIdentifier Get Shipment Details by passing Vendor Shipment ID (optional)
-     * @param buyerReferenceNumber Get Shipment Details by passing buyer Reference ID (optional)
-     * @param buyerWarehouseCode Get Shipping Details based on buyer warehouse code. This value should be same as
-     *     &#39;shipToParty.partyId&#39; in the Shipment. (optional)
-     * @param sellerWarehouseCode Get Shipping Details based on vendor warehouse code. This value should be same as
-     *     &#39;sellingParty.partyId&#39; in the Shipment. (optional)
+     * @param buyerWarehouseCode Filters results to shipments with the specified buyer warehouse code. This value should
+     *     be same as &#39;shipToParty.partyId&#39; in the shipment. (optional)
+     * @param sellerWarehouseCode Filters results to shipments with the specified vendor warehouse code. This value
+     *     should be same as &#39;sellingParty.partyId&#39; in the shipment. (optional)
      * @param callback The callback to be executed when the API call finishes
      * @param restrictedDataToken Restricted Data Token (optional)
      * @return The request call
@@ -1112,14 +1140,16 @@ public class VendorShippingApi {
      *     next page of results, call the operation with this token and include the same arguments as the call that
      *     produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note
      *     that this operation can return empty pages. (optional)
-     * @param labelCreatedAfter Shipment labels created after this time will be included in the result. This field must
-     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param labelCreatedBefore Shipment labels created before this time will be included in the result. This field
-     *     must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param buyerReferenceNumber Get Shipment labels by passing buyer reference number. (optional)
-     * @param vendorShipmentIdentifier Get Shipment labels by passing vendor shipment identifier. (optional)
-     * @param sellerWarehouseCode Get Shipping labels based on vendor warehouse code. This value must be same as the
-     *     &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
+     * @param labelCreatedAfter Filters results to shipment labels created after the specified value. This field must be
+     *     in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param labelCreatedBefore Filters results to shipment labels created before the specified value. This field must
+     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param buyerReferenceNumber Filters results to shipment labels with the specified buyer reference number.
+     *     (optional)
+     * @param vendorShipmentIdentifier Filters results to shipment labels with the specified vendor shipment identifier.
+     *     (optional)
+     * @param sellerWarehouseCode Filters results to shipment labels with the specified vendor warehouse code. This
+     *     value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
      * @param progressRequestListener Progress request listener
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1225,14 +1255,16 @@ public class VendorShippingApi {
      *     next page of results, call the operation with this token and include the same arguments as the call that
      *     produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note
      *     that this operation can return empty pages. (optional)
-     * @param labelCreatedAfter Shipment labels created after this time will be included in the result. This field must
-     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param labelCreatedBefore Shipment labels created before this time will be included in the result. This field
-     *     must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param buyerReferenceNumber Get Shipment labels by passing buyer reference number. (optional)
-     * @param vendorShipmentIdentifier Get Shipment labels by passing vendor shipment identifier. (optional)
-     * @param sellerWarehouseCode Get Shipping labels based on vendor warehouse code. This value must be same as the
-     *     &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
+     * @param labelCreatedAfter Filters results to shipment labels created after the specified value. This field must be
+     *     in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param labelCreatedBefore Filters results to shipment labels created before the specified value. This field must
+     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param buyerReferenceNumber Filters results to shipment labels with the specified buyer reference number.
+     *     (optional)
+     * @param vendorShipmentIdentifier Filters results to shipment labels with the specified vendor shipment identifier.
+     *     (optional)
+     * @param sellerWarehouseCode Filters results to shipment labels with the specified vendor warehouse code. This
+     *     value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
      * @param restrictedDataToken Restricted Data Token (optional)
      * @return GetShipmentLabels
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1277,14 +1309,16 @@ public class VendorShippingApi {
      *     next page of results, call the operation with this token and include the same arguments as the call that
      *     produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note
      *     that this operation can return empty pages. (optional)
-     * @param labelCreatedAfter Shipment labels created after this time will be included in the result. This field must
-     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param labelCreatedBefore Shipment labels created before this time will be included in the result. This field
-     *     must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param buyerReferenceNumber Get Shipment labels by passing buyer reference number. (optional)
-     * @param vendorShipmentIdentifier Get Shipment labels by passing vendor shipment identifier. (optional)
-     * @param sellerWarehouseCode Get Shipping labels based on vendor warehouse code. This value must be same as the
-     *     &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
+     * @param labelCreatedAfter Filters results to shipment labels created after the specified value. This field must be
+     *     in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param labelCreatedBefore Filters results to shipment labels created before the specified value. This field must
+     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param buyerReferenceNumber Filters results to shipment labels with the specified buyer reference number.
+     *     (optional)
+     * @param vendorShipmentIdentifier Filters results to shipment labels with the specified vendor shipment identifier.
+     *     (optional)
+     * @param sellerWarehouseCode Filters results to shipment labels with the specified vendor warehouse code. This
+     *     value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
      * @return GetShipmentLabels
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @throws LWAException If calls to fetch LWA access token fails
@@ -1327,14 +1361,16 @@ public class VendorShippingApi {
      *     next page of results, call the operation with this token and include the same arguments as the call that
      *     produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note
      *     that this operation can return empty pages. (optional)
-     * @param labelCreatedAfter Shipment labels created after this time will be included in the result. This field must
-     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param labelCreatedBefore Shipment labels created before this time will be included in the result. This field
-     *     must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param buyerReferenceNumber Get Shipment labels by passing buyer reference number. (optional)
-     * @param vendorShipmentIdentifier Get Shipment labels by passing vendor shipment identifier. (optional)
-     * @param sellerWarehouseCode Get Shipping labels based on vendor warehouse code. This value must be same as the
-     *     &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
+     * @param labelCreatedAfter Filters results to shipment labels created after the specified value. This field must be
+     *     in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param labelCreatedBefore Filters results to shipment labels created before the specified value. This field must
+     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param buyerReferenceNumber Filters results to shipment labels with the specified buyer reference number.
+     *     (optional)
+     * @param vendorShipmentIdentifier Filters results to shipment labels with the specified vendor shipment identifier.
+     *     (optional)
+     * @param sellerWarehouseCode Filters results to shipment labels with the specified vendor warehouse code. This
+     *     value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
      * @param restrictedDataToken Restricted Data Token (optional)
      * @return ApiResponse&lt;GetShipmentLabels&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1390,14 +1426,16 @@ public class VendorShippingApi {
      *     next page of results, call the operation with this token and include the same arguments as the call that
      *     produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note
      *     that this operation can return empty pages. (optional)
-     * @param labelCreatedAfter Shipment labels created after this time will be included in the result. This field must
-     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param labelCreatedBefore Shipment labels created before this time will be included in the result. This field
-     *     must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param buyerReferenceNumber Get Shipment labels by passing buyer reference number. (optional)
-     * @param vendorShipmentIdentifier Get Shipment labels by passing vendor shipment identifier. (optional)
-     * @param sellerWarehouseCode Get Shipping labels based on vendor warehouse code. This value must be same as the
-     *     &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
+     * @param labelCreatedAfter Filters results to shipment labels created after the specified value. This field must be
+     *     in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param labelCreatedBefore Filters results to shipment labels created before the specified value. This field must
+     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param buyerReferenceNumber Filters results to shipment labels with the specified buyer reference number.
+     *     (optional)
+     * @param vendorShipmentIdentifier Filters results to shipment labels with the specified vendor shipment identifier.
+     *     (optional)
+     * @param sellerWarehouseCode Filters results to shipment labels with the specified vendor warehouse code. This
+     *     value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
      * @return ApiResponse&lt;GetShipmentLabels&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @throws LWAException If calls to fetch LWA access token fails
@@ -1439,14 +1477,16 @@ public class VendorShippingApi {
      *     next page of results, call the operation with this token and include the same arguments as the call that
      *     produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note
      *     that this operation can return empty pages. (optional)
-     * @param labelCreatedAfter Shipment labels created after this time will be included in the result. This field must
-     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param labelCreatedBefore Shipment labels created before this time will be included in the result. This field
-     *     must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param buyerReferenceNumber Get Shipment labels by passing buyer reference number. (optional)
-     * @param vendorShipmentIdentifier Get Shipment labels by passing vendor shipment identifier. (optional)
-     * @param sellerWarehouseCode Get Shipping labels based on vendor warehouse code. This value must be same as the
-     *     &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
+     * @param labelCreatedAfter Filters results to shipment labels created after the specified value. This field must be
+     *     in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param labelCreatedBefore Filters results to shipment labels created before the specified value. This field must
+     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param buyerReferenceNumber Filters results to shipment labels with the specified buyer reference number.
+     *     (optional)
+     * @param vendorShipmentIdentifier Filters results to shipment labels with the specified vendor shipment identifier.
+     *     (optional)
+     * @param sellerWarehouseCode Filters results to shipment labels with the specified vendor warehouse code. This
+     *     value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
      * @param callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1490,14 +1530,16 @@ public class VendorShippingApi {
      *     next page of results, call the operation with this token and include the same arguments as the call that
      *     produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note
      *     that this operation can return empty pages. (optional)
-     * @param labelCreatedAfter Shipment labels created after this time will be included in the result. This field must
-     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param labelCreatedBefore Shipment labels created before this time will be included in the result. This field
-     *     must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format. (optional)
-     * @param buyerReferenceNumber Get Shipment labels by passing buyer reference number. (optional)
-     * @param vendorShipmentIdentifier Get Shipment labels by passing vendor shipment identifier. (optional)
-     * @param sellerWarehouseCode Get Shipping labels based on vendor warehouse code. This value must be same as the
-     *     &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
+     * @param labelCreatedAfter Filters results to shipment labels created after the specified value. This field must be
+     *     in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param labelCreatedBefore Filters results to shipment labels created before the specified value. This field must
+     *     be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format. (optional)
+     * @param buyerReferenceNumber Filters results to shipment labels with the specified buyer reference number.
+     *     (optional)
+     * @param vendorShipmentIdentifier Filters results to shipment labels with the specified vendor shipment identifier.
+     *     (optional)
+     * @param sellerWarehouseCode Filters results to shipment labels with the specified vendor warehouse code. This
+     *     value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment. (optional)
      * @param callback The callback to be executed when the API call finishes
      * @param restrictedDataToken Restricted Data Token (optional)
      * @return The request call
@@ -1767,7 +1809,7 @@ public class VendorShippingApi {
     /**
      * Build call for submitShipments
      *
-     * @param body A request to submit shipment request. (required)
+     * @param body A request to submit a shipment request. (required)
      * @param progressRequestListener Progress request listener
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1823,7 +1865,7 @@ public class VendorShippingApi {
     }
 
     /**
-     * SubmitShipments Submits one or more shipment request for vendor Orders. **Usage Plan:** | Rate (requests per
+     * SubmitShipments Submits one or more shipment requests for vendor orders. **Usage Plan:** | Rate (requests per
      * second) | Burst | | ---- | ---- | | 10 | 10 | The &#x60;x-amzn-RateLimit-Limit&#x60; response header returns the
      * usage plan rate limits that were applied to the requested operation, when available. The table above indicates
      * the default rate and burst values for this operation. Selling partners whose business demands require higher
@@ -1831,7 +1873,7 @@ public class VendorShippingApi {
      * Rate Limits in the Selling Partner
      * API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
      *
-     * @param body A request to submit shipment request. (required)
+     * @param body A request to submit a shipment request. (required)
      * @param restrictedDataToken Restricted Data Token (optional)
      * @return SubmitShipmentConfirmationsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1844,7 +1886,7 @@ public class VendorShippingApi {
     }
 
     /**
-     * SubmitShipments Submits one or more shipment request for vendor Orders. **Usage Plan:** | Rate (requests per
+     * SubmitShipments Submits one or more shipment requests for vendor orders. **Usage Plan:** | Rate (requests per
      * second) | Burst | | ---- | ---- | | 10 | 10 | The &#x60;x-amzn-RateLimit-Limit&#x60; response header returns the
      * usage plan rate limits that were applied to the requested operation, when available. The table above indicates
      * the default rate and burst values for this operation. Selling partners whose business demands require higher
@@ -1852,7 +1894,7 @@ public class VendorShippingApi {
      * Rate Limits in the Selling Partner
      * API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
      *
-     * @param body A request to submit shipment request. (required)
+     * @param body A request to submit a shipment request. (required)
      * @return SubmitShipmentConfirmationsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @throws LWAException If calls to fetch LWA access token fails
@@ -1863,7 +1905,7 @@ public class VendorShippingApi {
     }
 
     /**
-     * SubmitShipments Submits one or more shipment request for vendor Orders. **Usage Plan:** | Rate (requests per
+     * SubmitShipments Submits one or more shipment requests for vendor orders. **Usage Plan:** | Rate (requests per
      * second) | Burst | | ---- | ---- | | 10 | 10 | The &#x60;x-amzn-RateLimit-Limit&#x60; response header returns the
      * usage plan rate limits that were applied to the requested operation, when available. The table above indicates
      * the default rate and burst values for this operation. Selling partners whose business demands require higher
@@ -1871,7 +1913,7 @@ public class VendorShippingApi {
      * Rate Limits in the Selling Partner
      * API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
      *
-     * @param body A request to submit shipment request. (required)
+     * @param body A request to submit a shipment request. (required)
      * @param restrictedDataToken Restricted Data Token (optional)
      * @return ApiResponse&lt;SubmitShipmentConfirmationsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1894,7 +1936,7 @@ public class VendorShippingApi {
     }
 
     /**
-     * SubmitShipments Submits one or more shipment request for vendor Orders. **Usage Plan:** | Rate (requests per
+     * SubmitShipments Submits one or more shipment requests for vendor orders. **Usage Plan:** | Rate (requests per
      * second) | Burst | | ---- | ---- | | 10 | 10 | The &#x60;x-amzn-RateLimit-Limit&#x60; response header returns the
      * usage plan rate limits that were applied to the requested operation, when available. The table above indicates
      * the default rate and burst values for this operation. Selling partners whose business demands require higher
@@ -1902,7 +1944,7 @@ public class VendorShippingApi {
      * Rate Limits in the Selling Partner
      * API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
      *
-     * @param body A request to submit shipment request. (required)
+     * @param body A request to submit a shipment request. (required)
      * @return ApiResponse&lt;SubmitShipmentConfirmationsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @throws LWAException If calls to fetch LWA access token fails
@@ -1913,7 +1955,7 @@ public class VendorShippingApi {
     }
 
     /**
-     * SubmitShipments (asynchronously) Submits one or more shipment request for vendor Orders. **Usage Plan:** | Rate
+     * SubmitShipments (asynchronously) Submits one or more shipment requests for vendor orders. **Usage Plan:** | Rate
      * (requests per second) | Burst | | ---- | ---- | | 10 | 10 | The &#x60;x-amzn-RateLimit-Limit&#x60; response
      * header returns the usage plan rate limits that were applied to the requested operation, when available. The table
      * above indicates the default rate and burst values for this operation. Selling partners whose business demands
@@ -1921,7 +1963,7 @@ public class VendorShippingApi {
      * [Usage Plans and Rate Limits in the Selling Partner
      * API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
      *
-     * @param body A request to submit shipment request. (required)
+     * @param body A request to submit a shipment request. (required)
      * @param callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1933,7 +1975,7 @@ public class VendorShippingApi {
         return submitShipmentsAsync(body, callback, null);
     }
     /**
-     * SubmitShipments (asynchronously) Submits one or more shipment request for vendor Orders. **Usage Plan:** | Rate
+     * SubmitShipments (asynchronously) Submits one or more shipment requests for vendor orders. **Usage Plan:** | Rate
      * (requests per second) | Burst | | ---- | ---- | | 10 | 10 | The &#x60;x-amzn-RateLimit-Limit&#x60; response
      * header returns the usage plan rate limits that were applied to the requested operation, when available. The table
      * above indicates the default rate and burst values for this operation. Selling partners whose business demands
@@ -1941,7 +1983,7 @@ public class VendorShippingApi {
      * [Usage Plans and Rate Limits in the Selling Partner
      * API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
      *
-     * @param body A request to submit shipment request. (required)
+     * @param body A request to submit a shipment request. (required)
      * @param callback The callback to be executed when the API call finishes
      * @param restrictedDataToken Restricted Data Token (optional)
      * @return The request call

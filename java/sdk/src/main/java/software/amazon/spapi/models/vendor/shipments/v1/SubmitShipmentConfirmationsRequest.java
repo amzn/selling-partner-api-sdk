@@ -17,9 +17,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** The request schema for the SubmitShipmentConfirmations operation. */
+/** The request schema for the &#x60;SubmitShipmentConfirmations&#x60; operation. */
 @io.swagger.v3.oas.annotations.media.Schema(
-        description = "The request schema for the SubmitShipmentConfirmations operation.")
+        description = "The request schema for the `SubmitShipmentConfirmations` operation.")
 public class SubmitShipmentConfirmationsRequest {
     @SerializedName("shipmentConfirmations")
     private List<ShipmentConfirmation> shipmentConfirmations = null;

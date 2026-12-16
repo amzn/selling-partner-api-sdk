@@ -17,8 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** The request schema for the GetShipmentDetails operation. */
-@io.swagger.v3.oas.annotations.media.Schema(description = "The request schema for the GetShipmentDetails operation.")
+/** The request schema for the &#x60;GetShipmentDetails&#x60; operation. */
+@io.swagger.v3.oas.annotations.media.Schema(description = "The request schema for the `GetShipmentDetails` operation.")
 public class ShipmentDetails {
     @SerializedName("pagination")
     private Pagination pagination = null;

@@ -20,8 +20,8 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Objects;
 
-/** Label details as part of the transport label response */
-@io.swagger.v3.oas.annotations.media.Schema(description = "Label details as part of the transport label response")
+/** Label details included in the transport label response. */
+@io.swagger.v3.oas.annotations.media.Schema(description = "Label details included in the transport label response.")
 public class LabelData {
     @SerializedName("labelSequenceNumber")
     private Integer labelSequenceNumber = null;

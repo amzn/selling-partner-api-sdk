@@ -15,8 +15,9 @@ package software.amazon.spapi.models.vendor.shipments.v1;
 import com.google.gson.annotations.SerializedName;
 import java.util.Objects;
 
-/** The response schema for the GetShipmentLabels operation. */
-@io.swagger.v3.oas.annotations.media.Schema(description = "The response schema for the GetShipmentLabels operation.")
+/** The errors response schema for the &#x60;GetShipmentLabels&#x60; operation. */
+@io.swagger.v3.oas.annotations.media.Schema(
+        description = "The errors response schema for the `GetShipmentLabels` operation.")
 public class GetShipmentLabels {
     @SerializedName("payload")
     private TransportationLabels payload = null;

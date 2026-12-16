@@ -61,15 +61,15 @@ public class CartonReferenceDetails {
     }
 
     /**
-     * Array of reference numbers for the carton that are part of this pallet/shipment. Please provide the
-     * cartonSequenceNumber from the &#39;cartons&#39; segment to refer to that carton&#39;s details here.
+     * Array of reference numbers for the cartons that are part of this pallet or shipment. Provide the
+     * &#x60;cartonSequenceNumber&#x60; from the &#39;cartons&#39; segment to refer to that carton&#39;s details here.
      *
      * @return cartonReferenceNumbers
      */
     @io.swagger.v3.oas.annotations.media.Schema(
             required = true,
             description =
-                    "Array of reference numbers for the carton that are part of this pallet/shipment. Please provide the cartonSequenceNumber from the 'cartons' segment to refer to that carton's details here.")
+                    "Array of reference numbers for the cartons that are part of this pallet or shipment. Provide the `cartonSequenceNumber` from the 'cartons' segment to refer to that carton's details here.")
     public List<String> getCartonReferenceNumbers() {
         return cartonReferenceNumbers;
     }

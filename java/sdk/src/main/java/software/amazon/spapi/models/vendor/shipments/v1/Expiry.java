@@ -22,7 +22,7 @@ import java.util.Objects;
  */
 @io.swagger.v3.oas.annotations.media.Schema(
         description =
-                "Expiry refers to the collection of dates required  for certain items. These could be either expiryDate or mfgDate and expiryAfterDuration. These are mandatory for perishable items.")
+                "Expiry refers to the collection of dates required for certain items. These could be either expiryDate or mfgDate and expiryAfterDuration. These are mandatory for perishable items.")
 public class Expiry {
     @SerializedName("manufacturerDate")
     private OffsetDateTime manufacturerDate = null;
