@@ -22,7 +22,7 @@ import { PartyIdentification } from './PartyIdentification.js'
 export class VendorDetails {
   /**
    * Constructs a new <code>VendorDetails</code>.
-   * Vendor Details as part of Label response.
+   * Vendor details included in the label response.
    * @alias module:vendorshipments_v1/model/VendorDetails
    * @class
    */
@@ -64,7 +64,7 @@ export class VendorDetails {
 VendorDetails.prototype.sellingParty = undefined
 
 /**
- * Unique vendor shipment id which is not used in last 365 days
+ * Unique vendor shipment ID that has not been used in the last 365 days.
  * @member {String} vendorShipmentIdentifier
  * @type {String}
  */

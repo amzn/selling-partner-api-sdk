@@ -90,14 +90,14 @@ ShipmentInformation.prototype.shipToParty = undefined
 ShipmentInformation.prototype.shipFromParty = undefined
 
 /**
- * Vendor Warehouse ID from where the shipment is scheduled to be picked up by buyer / Carrier.
+ * Vendor warehouse ID from which the shipment is scheduled to be picked up by the buyer or carrier.
  * @member {String} warehouseId
  * @type {String}
  */
 ShipmentInformation.prototype.warehouseId = undefined
 
 /**
- * Unique Id with  which  the shipment can be tracked for Small Parcels.
+ * Unique Id with which the shipment can be tracked for Small Parcels.
  * @member {String} masterTrackingId
  * @type {String}
  */

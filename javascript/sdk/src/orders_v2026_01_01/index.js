@@ -14,10 +14,13 @@
 import { ApiClient } from './ApiClient.js'
 import { AddressExtendedFields } from './model/AddressExtendedFields.js'
 import { Alias } from './model/Alias.js'
+import { Applicant } from './model/Applicant.js'
 import { AssociatedOrder } from './model/AssociatedOrder.js'
 import { AssociatedOrderItem } from './model/AssociatedOrderItem.js'
 import { BusinessHour } from './model/BusinessHour.js'
 import { Buyer } from './model/Buyer.js'
+import { CancelOrderRequest } from './model/CancelOrderRequest.js'
+import { CancelReasonCode } from './model/CancelReasonCode.js'
 import { ConstraintType } from './model/ConstraintType.js'
 import { CustomerAddress } from './model/CustomerAddress.js'
 import { DateTimeRange } from './model/DateTimeRange.js'
@@ -37,6 +40,7 @@ import { ItemCondition } from './model/ItemCondition.js'
 import { ItemCustomization } from './model/ItemCustomization.js'
 import { ItemExpense } from './model/ItemExpense.js'
 import { ItemFulfillment } from './model/ItemFulfillment.js'
+import { ItemIdentifier } from './model/ItemIdentifier.js'
 import { ItemInternationalShipping } from './model/ItemInternationalShipping.js'
 import { ItemPacking } from './model/ItemPacking.js'
 import { ItemPicking } from './model/ItemPicking.js'
@@ -63,6 +67,7 @@ import { OrderFulfillment } from './model/OrderFulfillment.js'
 import { OrderItem } from './model/OrderItem.js'
 import { OrderPackage } from './model/OrderPackage.js'
 import { OrderPayment } from './model/OrderPayment.js'
+import { OrderPreFulfillment } from './model/OrderPreFulfillment.js'
 import { OrderProceeds } from './model/OrderProceeds.js'
 import { OrderProceedsBreakdown } from './model/OrderProceedsBreakdown.js'
 import { OrderTax } from './model/OrderTax.js'
@@ -71,8 +76,11 @@ import { OrderTaxRegistration } from './model/OrderTaxRegistration.js'
 import { PackageItem } from './model/PackageItem.js'
 import { PackageStatus } from './model/PackageStatus.js'
 import { Pagination } from './model/Pagination.js'
+import { PaymentApplication } from './model/PaymentApplication.js'
 import { PaymentExecution } from './model/PaymentExecution.js'
+import { PaymentPreferences } from './model/PaymentPreferences.js'
 import { PointsGranted } from './model/PointsGranted.js'
+import { PreFulfillmentStatus } from './model/PreFulfillmentStatus.js'
 import { PreferredDeliveryTime } from './model/PreferredDeliveryTime.js'
 import { PromiseCalculationInputs } from './model/PromiseCalculationInputs.js'
 import { Recipient } from './model/Recipient.js'
@@ -81,8 +89,15 @@ import { SearchOrdersResponse } from './model/SearchOrdersResponse.js'
 import { SerialNumberRequirement } from './model/SerialNumberRequirement.js'
 import { TaxRegistrationAttribute } from './model/TaxRegistrationAttribute.js'
 import { TimeWindow } from './model/TimeWindow.js'
+import { TradeIn } from './model/TradeIn.js'
+import { TradeInCondition } from './model/TradeInCondition.js'
+import { TradeInProduct } from './model/TradeInProduct.js'
+import { TradeInValuation } from './model/TradeInValuation.js'
 import { TransitTimeInput } from './model/TransitTimeInput.js'
 import { TransitTimeInputDetails } from './model/TransitTimeInputDetails.js'
+import { UsageMeasurement } from './model/UsageMeasurement.js'
+import { UsageReading } from './model/UsageReading.js'
+import { CancelOrderApi } from './api/CancelOrderApi.js'
 import { GetOrderApi } from './api/GetOrderApi.js'
 import { SearchOrdersApi } from './api/SearchOrdersApi.js'
 
@@ -112,6 +127,12 @@ export {
   Alias,
 
   /**
+     * The Applicant model constructor.
+     * @property {module:orders_v2026_01_01/model/Applicant}
+     */
+  Applicant,
+
+  /**
      * The AssociatedOrder model constructor.
      * @property {module:orders_v2026_01_01/model/AssociatedOrder}
      */
@@ -134,6 +155,18 @@ export {
      * @property {module:orders_v2026_01_01/model/Buyer}
      */
   Buyer,
+
+  /**
+     * The CancelOrderRequest model constructor.
+     * @property {module:orders_v2026_01_01/model/CancelOrderRequest}
+     */
+  CancelOrderRequest,
+
+  /**
+     * The CancelReasonCode model constructor.
+     * @property {module:orders_v2026_01_01/model/CancelReasonCode}
+     */
+  CancelReasonCode,
 
   /**
      * The ConstraintType model constructor.
@@ -248,6 +281,12 @@ export {
      * @property {module:orders_v2026_01_01/model/ItemFulfillment}
      */
   ItemFulfillment,
+
+  /**
+     * The ItemIdentifier model constructor.
+     * @property {module:orders_v2026_01_01/model/ItemIdentifier}
+     */
+  ItemIdentifier,
 
   /**
      * The ItemInternationalShipping model constructor.
@@ -406,6 +445,12 @@ export {
   OrderPayment,
 
   /**
+     * The OrderPreFulfillment model constructor.
+     * @property {module:orders_v2026_01_01/model/OrderPreFulfillment}
+     */
+  OrderPreFulfillment,
+
+  /**
      * The OrderProceeds model constructor.
      * @property {module:orders_v2026_01_01/model/OrderProceeds}
      */
@@ -454,16 +499,34 @@ export {
   Pagination,
 
   /**
+     * The PaymentApplication model constructor.
+     * @property {module:orders_v2026_01_01/model/PaymentApplication}
+     */
+  PaymentApplication,
+
+  /**
      * The PaymentExecution model constructor.
      * @property {module:orders_v2026_01_01/model/PaymentExecution}
      */
   PaymentExecution,
 
   /**
+     * The PaymentPreferences model constructor.
+     * @property {module:orders_v2026_01_01/model/PaymentPreferences}
+     */
+  PaymentPreferences,
+
+  /**
      * The PointsGranted model constructor.
      * @property {module:orders_v2026_01_01/model/PointsGranted}
      */
   PointsGranted,
+
+  /**
+     * The PreFulfillmentStatus model constructor.
+     * @property {module:orders_v2026_01_01/model/PreFulfillmentStatus}
+     */
+  PreFulfillmentStatus,
 
   /**
      * The PreferredDeliveryTime model constructor.
@@ -514,6 +577,30 @@ export {
   TimeWindow,
 
   /**
+     * The TradeIn model constructor.
+     * @property {module:orders_v2026_01_01/model/TradeIn}
+     */
+  TradeIn,
+
+  /**
+     * The TradeInCondition model constructor.
+     * @property {module:orders_v2026_01_01/model/TradeInCondition}
+     */
+  TradeInCondition,
+
+  /**
+     * The TradeInProduct model constructor.
+     * @property {module:orders_v2026_01_01/model/TradeInProduct}
+     */
+  TradeInProduct,
+
+  /**
+     * The TradeInValuation model constructor.
+     * @property {module:orders_v2026_01_01/model/TradeInValuation}
+     */
+  TradeInValuation,
+
+  /**
      * The TransitTimeInput model constructor.
      * @property {module:orders_v2026_01_01/model/TransitTimeInput}
      */
@@ -524,6 +611,24 @@ export {
      * @property {module:orders_v2026_01_01/model/TransitTimeInputDetails}
      */
   TransitTimeInputDetails,
+
+  /**
+     * The UsageMeasurement model constructor.
+     * @property {module:orders_v2026_01_01/model/UsageMeasurement}
+     */
+  UsageMeasurement,
+
+  /**
+     * The UsageReading model constructor.
+     * @property {module:orders_v2026_01_01/model/UsageReading}
+     */
+  UsageReading,
+
+  /**
+    * The CancelOrderApi service constructor.
+    * @property {module:orders_v2026_01_01/api/CancelOrderApi}
+    */
+  CancelOrderApi,
 
   /**
     * The GetOrderApi service constructor.

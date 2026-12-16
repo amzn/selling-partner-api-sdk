@@ -24,7 +24,7 @@ export declare class ContainerItem {
      * Carton/Pallet level details for the item.
      * @alias module:vendorshipments_v1/model/ContainerItem
      * @class
-     * @param itemReference {String} The reference number for the item. Please provide the itemSequenceNumber from the 'items' segment to refer to that item's details here.
+     * @param itemReference {String} The reference number for the item. Provide the `itemSequenceNumber` from the 'items' segment to refer to that item's details here.
      * @param shippedQuantity {ItemQuantity}
      */
     constructor(itemReference: string, shippedQuantity: ItemQuantity);

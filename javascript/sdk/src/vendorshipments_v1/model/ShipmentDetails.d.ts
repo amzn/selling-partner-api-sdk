@@ -18,7 +18,7 @@
 export declare class ShipmentDetails {
     /**
      * Constructs a new <code>ShipmentDetails</code>.
-     * The request schema for the GetShipmentDetails operation.
+     * The request schema for the &#x60;GetShipmentDetails&#x60; operation.
      * @alias module:vendorshipments_v1/model/ShipmentDetails
      * @class
      */

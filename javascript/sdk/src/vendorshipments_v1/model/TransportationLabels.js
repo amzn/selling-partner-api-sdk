@@ -23,7 +23,7 @@ import { TransportLabel } from './TransportLabel.js'
 export class TransportationLabels {
   /**
    * Constructs a new <code>TransportationLabels</code>.
-   * The request schema for the GetShipmentLabels operation.
+   * The request schema for the &#x60;GetShipmentLabels&#x60; operation.
    * @alias module:vendorshipments_v1/model/TransportationLabels
    * @class
    */
@@ -65,7 +65,7 @@ export class TransportationLabels {
 TransportationLabels.prototype.pagination = undefined
 
 /**
- * A list of one or more ShipmentLabels.
+ * A list of one or more shipment labels.
  * @member {TransportLabel[]} transportLabels
  * @type {TransportLabel[]}
  */

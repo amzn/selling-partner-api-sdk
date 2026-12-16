@@ -121,7 +121,19 @@ RelatedIdentifier.RelatedIdentifierNameEnum = {
      * value: "SETTLEMENT_ID"
      * @const
      */
-  SETTLEMENT_ID: 'SETTLEMENT_ID'
+  SETTLEMENT_ID: 'SETTLEMENT_ID',
+
+  /**
+     * value: "ADJUSTMENT_EVENT_ID"
+     * @const
+     */
+  ADJUSTMENT_EVENT_ID: 'ADJUSTMENT_EVENT_ID',
+
+  /**
+     * value: "SELLER_REMOVAL_ORDER_ID"
+     * @const
+     */
+  SELLER_REMOVAL_ORDER_ID: 'SELLER_REMOVAL_ORDER_ID'
 }
 /**
  * An enumerated set of related business identifier names.

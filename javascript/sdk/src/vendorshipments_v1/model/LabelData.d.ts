@@ -18,7 +18,7 @@
 export declare class LabelData {
     /**
      * Constructs a new <code>LabelData</code>.
-     * Label details as part of the transport label response
+     * Label details included in the transport label response.
      * @alias module:vendorshipments_v1/model/LabelData
      * @class
      */

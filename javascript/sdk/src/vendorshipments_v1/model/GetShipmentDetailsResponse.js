@@ -23,7 +23,7 @@ import { ShipmentDetails } from './ShipmentDetails.js'
 export class GetShipmentDetailsResponse {
   /**
    * Constructs a new <code>GetShipmentDetailsResponse</code>.
-   * The response schema for the GetShipmentDetails operation.
+   * The errors response schema for the &#x60;GetShipmentDetails&#x60; operation.
    * @alias module:vendorshipments_v1/model/GetShipmentDetailsResponse
    * @class
    */

@@ -22,7 +22,7 @@ export declare class CartonReferenceDetails {
      * Carton reference details.
      * @alias module:vendorshipments_v1/model/CartonReferenceDetails
      * @class
-     * @param cartonReferenceNumbers {String[]} Array of reference numbers for the carton that are part of this pallet/shipment. Please provide the cartonSequenceNumber from the 'cartons' segment to refer to that carton's details here.
+     * @param cartonReferenceNumbers {String[]} Array of reference numbers for the cartons that are part of this pallet or shipment. Provide the `cartonSequenceNumber` from the 'cartons' segment to refer to that carton's details here.
      */
     constructor(cartonReferenceNumbers: string[]);
     /**

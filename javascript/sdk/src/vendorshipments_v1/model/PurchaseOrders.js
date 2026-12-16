@@ -67,7 +67,7 @@ export class PurchaseOrders {
 PurchaseOrders.prototype.purchaseOrderNumber = undefined
 
 /**
- * Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment.
+ * The date the purchase order was placed in ISO 8601 date-time format.
  * @member {Date} purchaseOrderDate
  * @type {Date}
  */

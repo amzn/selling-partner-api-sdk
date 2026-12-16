@@ -18,7 +18,7 @@
 export declare class ItemDetails {
     /**
      * Constructs a new <code>ItemDetails</code>.
-     * Item details for be provided for every item in shipment at either the item or carton or pallet level, whichever is appropriate.
+     * Item details to be provided for every item in shipment at either the item or carton or pallet level, whichever is appropriate.
      * @alias module:vendorshipments_v1/model/ItemDetails
      * @class
      */
