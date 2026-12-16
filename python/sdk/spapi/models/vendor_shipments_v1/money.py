@@ -84,7 +84,7 @@ class Money(object):
     def amount(self):
         """Gets the amount of this Money.  # noqa: E501
 
-        A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\d*))(\\.\\d+)?([eE][+-]?\\d+)?$`.  # noqa: E501
+        A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\\\d*))(\\\\.\\\\d+)?([eE][+-]?\\\\d+)?$`.  # noqa: E501
 
         :return: The amount of this Money.  # noqa: E501
         :rtype: str
@@ -95,7 +95,7 @@ class Money(object):
     def amount(self, amount):
         """Sets the amount of this Money.
 
-        A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\d*))(\\.\\d+)?([eE][+-]?\\d+)?$`.  # noqa: E501
+        A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\\\d*))(\\\\.\\\\d+)?([eE][+-]?\\\\d+)?$`.  # noqa: E501
 
         :param amount: The amount of this Money.  # noqa: E501
         :type: str

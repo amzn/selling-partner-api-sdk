@@ -94,7 +94,7 @@ class PurchaseOrders(object):
     def purchase_order_date(self):
         """Gets the purchase_order_date of this PurchaseOrders.  # noqa: E501
 
-        Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment.  # noqa: E501
+        The date the purchase order was placed in ISO 8601 date-time format.  # noqa: E501
 
         :return: The purchase_order_date of this PurchaseOrders.  # noqa: E501
         :rtype: datetime
@@ -105,7 +105,7 @@ class PurchaseOrders(object):
     def purchase_order_date(self, purchase_order_date):
         """Sets the purchase_order_date of this PurchaseOrders.
 
-        Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment.  # noqa: E501
+        The date the purchase order was placed in ISO 8601 date-time format.  # noqa: E501
 
         :param purchase_order_date: The purchase_order_date of this PurchaseOrders.  # noqa: E501
         :type: datetime

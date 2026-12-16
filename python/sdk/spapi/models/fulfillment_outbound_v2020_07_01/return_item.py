@@ -82,7 +82,8 @@ class ReturnItem(object):
         self.seller_return_item_id = seller_return_item_id
         self.seller_fulfillment_order_item_id = seller_fulfillment_order_item_id
         self.amazon_shipment_id = amazon_shipment_id
-        self.seller_return_reason_code = seller_return_reason_code
+        if seller_return_reason_code is not None:
+            self.seller_return_reason_code = seller_return_reason_code
         if return_comment is not None:
             self.return_comment = return_comment
         if amazon_return_reason_code is not None:
@@ -191,8 +192,6 @@ class ReturnItem(object):
         :param seller_return_reason_code: The seller_return_reason_code of this ReturnItem.  # noqa: E501
         :type: str
         """
-        if self._configuration.client_side_validation and seller_return_reason_code is None:
-            raise ValueError("Invalid value for `seller_return_reason_code`, must not be `None`")  # noqa: E501
 
         self._seller_return_reason_code = seller_return_reason_code
 

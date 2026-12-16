@@ -112,7 +112,7 @@ class CollectFreightPickupDetails(object):
     def carrier_assignment_date(self):
         """Gets the carrier_assignment_date of this CollectFreightPickupDetails.  # noqa: E501
 
-        Date on which the carrier is being scheduled to pickup items from vendor warehouse by Byer used for WePay/Collect vendors.  # noqa: E501
+        Date on which the carrier is being scheduled to pickup items from vendor warehouse by the buyer used for WePay/Collect vendors.  # noqa: E501
 
         :return: The carrier_assignment_date of this CollectFreightPickupDetails.  # noqa: E501
         :rtype: datetime
@@ -123,7 +123,7 @@ class CollectFreightPickupDetails(object):
     def carrier_assignment_date(self, carrier_assignment_date):
         """Sets the carrier_assignment_date of this CollectFreightPickupDetails.
 
-        Date on which the carrier is being scheduled to pickup items from vendor warehouse by Byer used for WePay/Collect vendors.  # noqa: E501
+        Date on which the carrier is being scheduled to pickup items from vendor warehouse by the buyer used for WePay/Collect vendors.  # noqa: E501
 
         :param carrier_assignment_date: The carrier_assignment_date of this CollectFreightPickupDetails.  # noqa: E501
         :type: datetime

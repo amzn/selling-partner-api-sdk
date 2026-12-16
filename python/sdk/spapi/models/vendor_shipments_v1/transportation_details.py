@@ -236,7 +236,7 @@ class TransportationDetails(object):
     def bill_of_lading_number(self):
         """Gets the bill_of_lading_number of this TransportationDetails.  # noqa: E501
 
-        The Bill of Lading (BOL) number is a unique number assigned to each shipment of goods by the vendor or shipper during the creation of the Bill of Lading. This number must be unique for every shipment and cannot be a date/time or single character. The BOL numer is mandatory in Shipment Confirmation message for FTL and LTL shipments, and must match the paper BOL provided with the shipment. Instead of BOL, an alternative reference number (like Delivery Note Number) for the shipment can also be sent in this field.  # noqa: E501
+        The Bill of Lading (BOL) number is a unique number assigned to each shipment of goods by the vendor or shipper during the creation of the Bill of Lading. This number must be unique for every shipment and cannot be a date/time or single character. The BOL number is mandatory in Shipment Confirmation message for FTL and LTL shipments, and must match the paper BOL provided with the shipment. Instead of BOL, an alternative reference number (like Delivery Note Number) for the shipment can also be sent in this field.  # noqa: E501
 
         :return: The bill_of_lading_number of this TransportationDetails.  # noqa: E501
         :rtype: str
@@ -247,7 +247,7 @@ class TransportationDetails(object):
     def bill_of_lading_number(self, bill_of_lading_number):
         """Sets the bill_of_lading_number of this TransportationDetails.
 
-        The Bill of Lading (BOL) number is a unique number assigned to each shipment of goods by the vendor or shipper during the creation of the Bill of Lading. This number must be unique for every shipment and cannot be a date/time or single character. The BOL numer is mandatory in Shipment Confirmation message for FTL and LTL shipments, and must match the paper BOL provided with the shipment. Instead of BOL, an alternative reference number (like Delivery Note Number) for the shipment can also be sent in this field.  # noqa: E501
+        The Bill of Lading (BOL) number is a unique number assigned to each shipment of goods by the vendor or shipper during the creation of the Bill of Lading. This number must be unique for every shipment and cannot be a date/time or single character. The BOL number is mandatory in Shipment Confirmation message for FTL and LTL shipments, and must match the paper BOL provided with the shipment. Instead of BOL, an alternative reference number (like Delivery Note Number) for the shipment can also be sent in this field.  # noqa: E501
 
         :param bill_of_lading_number: The bill_of_lading_number of this TransportationDetails.  # noqa: E501
         :type: str

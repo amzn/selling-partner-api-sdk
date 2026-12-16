@@ -49,6 +49,7 @@ from spapi.api.messaging_v2026_04_20.automation_configurations_api import Automa
 from spapi.api.notifications_v1.notifications_api import NotificationsApi
 from spapi.api.orders_v0.orders_v0_api import OrdersV0Api
 from spapi.api.orders_v0.shipment_api import ShipmentApi
+from spapi.api.orders_v2026_01_01.cancel_order_api import CancelOrderApi
 from spapi.api.orders_v2026_01_01.get_order_api import GetOrderApi
 from spapi.api.orders_v2026_01_01.search_orders_api import SearchOrdersApi
 from spapi.api.product_fees_v0.fees_api import FeesApi

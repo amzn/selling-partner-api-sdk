@@ -15,10 +15,13 @@
 # import models into model package
 from spapi.models.orders_v2026_01_01.address_extended_fields import AddressExtendedFields
 from spapi.models.orders_v2026_01_01.alias import Alias
+from spapi.models.orders_v2026_01_01.applicant import Applicant
 from spapi.models.orders_v2026_01_01.associated_order import AssociatedOrder
 from spapi.models.orders_v2026_01_01.associated_order_item import AssociatedOrderItem
 from spapi.models.orders_v2026_01_01.business_hour import BusinessHour
 from spapi.models.orders_v2026_01_01.buyer import Buyer
+from spapi.models.orders_v2026_01_01.cancel_order_request import CancelOrderRequest
+from spapi.models.orders_v2026_01_01.cancel_reason_code import CancelReasonCode
 from spapi.models.orders_v2026_01_01.constraint_type import ConstraintType
 from spapi.models.orders_v2026_01_01.customer_address import CustomerAddress
 from spapi.models.orders_v2026_01_01.date_time_range import DateTimeRange
@@ -38,6 +41,7 @@ from spapi.models.orders_v2026_01_01.item_condition import ItemCondition
 from spapi.models.orders_v2026_01_01.item_customization import ItemCustomization
 from spapi.models.orders_v2026_01_01.item_expense import ItemExpense
 from spapi.models.orders_v2026_01_01.item_fulfillment import ItemFulfillment
+from spapi.models.orders_v2026_01_01.item_identifier import ItemIdentifier
 from spapi.models.orders_v2026_01_01.item_international_shipping import ItemInternationalShipping
 from spapi.models.orders_v2026_01_01.item_packing import ItemPacking
 from spapi.models.orders_v2026_01_01.item_picking import ItemPicking
@@ -64,6 +68,7 @@ from spapi.models.orders_v2026_01_01.order_fulfillment import OrderFulfillment
 from spapi.models.orders_v2026_01_01.order_item import OrderItem
 from spapi.models.orders_v2026_01_01.order_package import OrderPackage
 from spapi.models.orders_v2026_01_01.order_payment import OrderPayment
+from spapi.models.orders_v2026_01_01.order_pre_fulfillment import OrderPreFulfillment
 from spapi.models.orders_v2026_01_01.order_proceeds import OrderProceeds
 from spapi.models.orders_v2026_01_01.order_proceeds_breakdown import OrderProceedsBreakdown
 from spapi.models.orders_v2026_01_01.order_tax import OrderTax
@@ -72,8 +77,11 @@ from spapi.models.orders_v2026_01_01.order_tax_registration import OrderTaxRegis
 from spapi.models.orders_v2026_01_01.package_item import PackageItem
 from spapi.models.orders_v2026_01_01.package_status import PackageStatus
 from spapi.models.orders_v2026_01_01.pagination import Pagination
+from spapi.models.orders_v2026_01_01.payment_application import PaymentApplication
 from spapi.models.orders_v2026_01_01.payment_execution import PaymentExecution
+from spapi.models.orders_v2026_01_01.payment_preferences import PaymentPreferences
 from spapi.models.orders_v2026_01_01.points_granted import PointsGranted
+from spapi.models.orders_v2026_01_01.pre_fulfillment_status import PreFulfillmentStatus
 from spapi.models.orders_v2026_01_01.preferred_delivery_time import PreferredDeliveryTime
 from spapi.models.orders_v2026_01_01.promise_calculation_inputs import PromiseCalculationInputs
 from spapi.models.orders_v2026_01_01.recipient import Recipient
@@ -82,5 +90,11 @@ from spapi.models.orders_v2026_01_01.search_orders_response import SearchOrdersR
 from spapi.models.orders_v2026_01_01.serial_number_requirement import SerialNumberRequirement
 from spapi.models.orders_v2026_01_01.tax_registration_attribute import TaxRegistrationAttribute
 from spapi.models.orders_v2026_01_01.time_window import TimeWindow
+from spapi.models.orders_v2026_01_01.trade_in import TradeIn
+from spapi.models.orders_v2026_01_01.trade_in_condition import TradeInCondition
+from spapi.models.orders_v2026_01_01.trade_in_product import TradeInProduct
+from spapi.models.orders_v2026_01_01.trade_in_valuation import TradeInValuation
 from spapi.models.orders_v2026_01_01.transit_time_input import TransitTimeInput
 from spapi.models.orders_v2026_01_01.transit_time_input_details import TransitTimeInputDetails
+from spapi.models.orders_v2026_01_01.usage_measurement import UsageMeasurement
+from spapi.models.orders_v2026_01_01.usage_reading import UsageReading

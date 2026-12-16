@@ -177,7 +177,7 @@ class ShipmentInformation(object):
     def warehouse_id(self):
         """Gets the warehouse_id of this ShipmentInformation.  # noqa: E501
 
-        Vendor Warehouse ID from where the shipment is scheduled to be picked up by buyer / Carrier.  # noqa: E501
+        Vendor warehouse ID from which the shipment is scheduled to be picked up by the buyer or carrier.  # noqa: E501
 
         :return: The warehouse_id of this ShipmentInformation.  # noqa: E501
         :rtype: str
@@ -188,7 +188,7 @@ class ShipmentInformation(object):
     def warehouse_id(self, warehouse_id):
         """Sets the warehouse_id of this ShipmentInformation.
 
-        Vendor Warehouse ID from where the shipment is scheduled to be picked up by buyer / Carrier.  # noqa: E501
+        Vendor warehouse ID from which the shipment is scheduled to be picked up by the buyer or carrier.  # noqa: E501
 
         :param warehouse_id: The warehouse_id of this ShipmentInformation.  # noqa: E501
         :type: str
@@ -200,7 +200,7 @@ class ShipmentInformation(object):
     def master_tracking_id(self):
         """Gets the master_tracking_id of this ShipmentInformation.  # noqa: E501
 
-        Unique Id with  which  the shipment can be tracked for Small Parcels.  # noqa: E501
+        Unique Id with which the shipment can be tracked for Small Parcels.  # noqa: E501
 
         :return: The master_tracking_id of this ShipmentInformation.  # noqa: E501
         :rtype: str
@@ -211,7 +211,7 @@ class ShipmentInformation(object):
     def master_tracking_id(self, master_tracking_id):
         """Sets the master_tracking_id of this ShipmentInformation.
 
-        Unique Id with  which  the shipment can be tracked for Small Parcels.  # noqa: E501
+        Unique Id with which the shipment can be tracked for Small Parcels.  # noqa: E501
 
         :param master_tracking_id: The master_tracking_id of this ShipmentInformation.  # noqa: E501
         :type: str
