@@ -39,7 +39,7 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         /// <summary>
         /// Initializes a new instance of the <see cref="ContainerItem" /> class.
         /// </summary>
-        /// <param name="itemReference">The reference number for the item. Please provide the itemSequenceNumber from the &#39;items&#39; segment to refer to that item&#39;s details here. (required).</param>
+        /// <param name="itemReference">The reference number for the item. Provide the &#x60;itemSequenceNumber&#x60; from the &#39;items&#39; segment to refer to that item&#39;s details here. (required).</param>
         /// <param name="shippedQuantity">shippedQuantity (required).</param>
         /// <param name="itemDetails">itemDetails.</param>
         public ContainerItem(string itemReference = default(string), ItemQuantity shippedQuantity = default(ItemQuantity), ItemDetails? itemDetails = default(ItemDetails?))
@@ -60,9 +60,9 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         }
 
         /// <summary>
-        /// The reference number for the item. Please provide the itemSequenceNumber from the &#39;items&#39; segment to refer to that item&#39;s details here.
+        /// The reference number for the item. Provide the &#x60;itemSequenceNumber&#x60; from the &#39;items&#39; segment to refer to that item&#39;s details here.
         /// </summary>
-        /// <value>The reference number for the item. Please provide the itemSequenceNumber from the &#39;items&#39; segment to refer to that item&#39;s details here.</value>
+        /// <value>The reference number for the item. Provide the &#x60;itemSequenceNumber&#x60; from the &#39;items&#39; segment to refer to that item&#39;s details here.</value>
         [DataMember(Name = "itemReference", IsRequired = true, EmitDefaultValue = true)]
         public string ItemReference { get; set; }
 

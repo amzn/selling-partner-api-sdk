@@ -37,19 +37,25 @@ namespace software.amzn.spapi.Model.orders.v2026_01_01
         /// <param name="asin">The Amazon Standard Identification Number (ASIN), which uniquely identifies a product (catalog item)..</param>
         /// <param name="title">The product name or title as displayed to customers in the marketplace..</param>
         /// <param name="sellerSku">The seller SKU of a product (catalog item). This is a unique number assigned by the seller when listing an item..</param>
+        /// <param name="harmonizedSystemCode">The tariff classification for the product offer when the order was placed, in the nomenclature the order&#39;s marketplace uses: the World Customs Organization&#39;s Harmonized System (HS) or a country-specific extension of it, such as the US Harmonized Tariff Schedule (HTS) or Turkiye&#39;s GTIP. For example, 8518210000..</param>
+        /// <param name="countryOfOrigin">The country in which the product was manufactured or produced, captured from the product offer when the order was placed. An ISO 3166-1 alpha-2 country code. For example, CN..</param>
         /// <param name="condition">condition.</param>
         /// <param name="price">price.</param>
         /// <param name="serialNumbers">Unique serial numbers for products that require individual tracking, typically provided for FBA orders..</param>
         /// <param name="customization">customization.</param>
-        public ItemProduct(string? asin = default(string?), string? title = default(string?), string? sellerSku = default(string?), ItemCondition? condition = default(ItemCondition?), ItemPrice? price = default(ItemPrice?), List<string>? serialNumbers = default(List<string>?), ItemCustomization? customization = default(ItemCustomization?))
+        /// <param name="itemIdentifiers">Additional identifiers associated with this product..</param>
+        public ItemProduct(string? asin = default(string?), string? title = default(string?), string? sellerSku = default(string?), string? harmonizedSystemCode = default(string?), string? countryOfOrigin = default(string?), ItemCondition? condition = default(ItemCondition?), ItemPrice? price = default(ItemPrice?), List<string>? serialNumbers = default(List<string>?), ItemCustomization? customization = default(ItemCustomization?), List<ItemIdentifier>? itemIdentifiers = default(List<ItemIdentifier>?))
         {
             this.Asin = asin;
             this.Title = title;
             this.SellerSku = sellerSku;
+            this.HarmonizedSystemCode = harmonizedSystemCode;
+            this.CountryOfOrigin = countryOfOrigin;
             this.Condition = condition;
             this.Price = price;
             this.SerialNumbers = serialNumbers;
             this.Customization = customization;
+            this.ItemIdentifiers = itemIdentifiers;
         }
 
         /// <summary>
@@ -72,6 +78,20 @@ namespace software.amzn.spapi.Model.orders.v2026_01_01
         /// <value>The seller SKU of a product (catalog item). This is a unique number assigned by the seller when listing an item.</value>
         [DataMember(Name = "sellerSku", EmitDefaultValue = false)]
         public string? SellerSku { get; set; }
+
+        /// <summary>
+        /// The tariff classification for the product offer when the order was placed, in the nomenclature the order&#39;s marketplace uses: the World Customs Organization&#39;s Harmonized System (HS) or a country-specific extension of it, such as the US Harmonized Tariff Schedule (HTS) or Turkiye&#39;s GTIP. For example, 8518210000.
+        /// </summary>
+        /// <value>The tariff classification for the product offer when the order was placed, in the nomenclature the order&#39;s marketplace uses: the World Customs Organization&#39;s Harmonized System (HS) or a country-specific extension of it, such as the US Harmonized Tariff Schedule (HTS) or Turkiye&#39;s GTIP. For example, 8518210000.</value>
+        [DataMember(Name = "harmonizedSystemCode", EmitDefaultValue = false)]
+        public string? HarmonizedSystemCode { get; set; }
+
+        /// <summary>
+        /// The country in which the product was manufactured or produced, captured from the product offer when the order was placed. An ISO 3166-1 alpha-2 country code. For example, CN.
+        /// </summary>
+        /// <value>The country in which the product was manufactured or produced, captured from the product offer when the order was placed. An ISO 3166-1 alpha-2 country code. For example, CN.</value>
+        [DataMember(Name = "countryOfOrigin", EmitDefaultValue = false)]
+        public string? CountryOfOrigin { get; set; }
 
         /// <summary>
         /// Gets or Sets Condition
@@ -99,6 +119,13 @@ namespace software.amzn.spapi.Model.orders.v2026_01_01
         public ItemCustomization? Customization { get; set; }
 
         /// <summary>
+        /// Additional identifiers associated with this product.
+        /// </summary>
+        /// <value>Additional identifiers associated with this product.</value>
+        [DataMember(Name = "itemIdentifiers", EmitDefaultValue = false)]
+        public List<ItemIdentifier>? ItemIdentifiers { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -109,10 +136,13 @@ namespace software.amzn.spapi.Model.orders.v2026_01_01
             sb.Append("  Asin: ").Append(Asin).Append("\n");
             sb.Append("  Title: ").Append(Title).Append("\n");
             sb.Append("  SellerSku: ").Append(SellerSku).Append("\n");
+            sb.Append("  HarmonizedSystemCode: ").Append(HarmonizedSystemCode).Append("\n");
+            sb.Append("  CountryOfOrigin: ").Append(CountryOfOrigin).Append("\n");
             sb.Append("  Condition: ").Append(Condition).Append("\n");
             sb.Append("  Price: ").Append(Price).Append("\n");
             sb.Append("  SerialNumbers: ").Append(SerialNumbers).Append("\n");
             sb.Append("  Customization: ").Append(Customization).Append("\n");
+            sb.Append("  ItemIdentifiers: ").Append(ItemIdentifiers).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

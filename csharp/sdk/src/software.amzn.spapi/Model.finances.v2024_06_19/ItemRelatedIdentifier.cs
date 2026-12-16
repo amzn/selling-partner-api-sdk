@@ -60,7 +60,13 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
             /// Enum TRANSACTIONID for value: TRANSACTION_ID
             /// </summary>
             [EnumMember(Value = "TRANSACTION_ID")]
-            TRANSACTIONID = 4
+            TRANSACTIONID = 4,
+
+            /// <summary>
+            /// Enum INVOICEID for value: INVOICE_ID
+            /// </summary>
+            [EnumMember(Value = "INVOICE_ID")]
+            INVOICEID = 5
         }
 
 

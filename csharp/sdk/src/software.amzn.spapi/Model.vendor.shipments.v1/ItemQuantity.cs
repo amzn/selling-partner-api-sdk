@@ -66,7 +66,7 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         /// <summary>
         /// Initializes a new instance of the <see cref="ItemQuantity" /> class.
         /// </summary>
-        /// <param name="amount">Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, please provide this at the appropriate carton or pallet level. (required).</param>
+        /// <param name="amount">Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, provide this at the appropriate carton or pallet level. (required).</param>
         /// <param name="unitOfMeasure">Unit of measure for the shipped quantity. (required).</param>
         /// <param name="unitSize">The case size, in the event that we ordered using cases. Otherwise, 1..</param>
         /// <param name="totalWeight">totalWeight.</param>
@@ -79,9 +79,9 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         }
 
         /// <summary>
-        /// Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, please provide this at the appropriate carton or pallet level.
+        /// Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, provide this at the appropriate carton or pallet level.
         /// </summary>
-        /// <value>Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, please provide this at the appropriate carton or pallet level.</value>
+        /// <value>Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, provide this at the appropriate carton or pallet level.</value>
         [DataMember(Name = "amount", IsRequired = true, EmitDefaultValue = true)]
         public int Amount { get; set; }
 

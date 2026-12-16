@@ -41,7 +41,7 @@ namespace software.amzn.spapi.Model.merchantFulfillment.v0
         /// </summary>
         /// <param name="currencyCode">Three-digit currency code in ISO 4217 format. (required).</param>
         /// <param name="amount">The currency amount. (required).</param>
-        public CurrencyAmount(string currencyCode = default(string), double amount = default(double))
+        public CurrencyAmount(string currencyCode = default(string), decimal amount = default(decimal))
         {
             // to ensure "currencyCode" is required (not null)
             if (currencyCode == null)
@@ -64,7 +64,7 @@ namespace software.amzn.spapi.Model.merchantFulfillment.v0
         /// </summary>
         /// <value>The currency amount.</value>
         [DataMember(Name = "Amount", IsRequired = true, EmitDefaultValue = true)]
-        public double Amount { get; set; }
+        public decimal Amount { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

@@ -34,16 +34,16 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         /// <summary>
         /// Initializes a new instance of the <see cref="Pagination" /> class.
         /// </summary>
-        /// <param name="nextToken">A generated string used to pass information to your next request. If NextToken is returned, pass the value of NextToken to the next request. If NextToken is not returned, there are no more shipment items to return..</param>
+        /// <param name="nextToken">A generated string used to pass information to your next request. If &#x60;nextToken&#x60; is returned, pass the value of the &#x60;nextToken&#x60; to the next request. If &#x60;nextToken&#x60; is not returned, there are no more shipment items to return..</param>
         public Pagination(string? nextToken = default(string?))
         {
             this.NextToken = nextToken;
         }
 
         /// <summary>
-        /// A generated string used to pass information to your next request. If NextToken is returned, pass the value of NextToken to the next request. If NextToken is not returned, there are no more shipment items to return.
+        /// A generated string used to pass information to your next request. If &#x60;nextToken&#x60; is returned, pass the value of the &#x60;nextToken&#x60; to the next request. If &#x60;nextToken&#x60; is not returned, there are no more shipment items to return.
         /// </summary>
-        /// <value>A generated string used to pass information to your next request. If NextToken is returned, pass the value of NextToken to the next request. If NextToken is not returned, there are no more shipment items to return.</value>
+        /// <value>A generated string used to pass information to your next request. If &#x60;nextToken&#x60; is returned, pass the value of the &#x60;nextToken&#x60; to the next request. If &#x60;nextToken&#x60; is not returned, there are no more shipment items to return.</value>
         [DataMember(Name = "nextToken", EmitDefaultValue = false)]
         public string? NextToken { get; set; }
 

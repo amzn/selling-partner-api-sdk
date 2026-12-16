@@ -26,7 +26,7 @@ using OpenAPIDateConverter = software.amzn.spapi.Client.OpenAPIDateConverter;
 namespace software.amzn.spapi.Model.vendor.shipments.v1
 {
     /// <summary>
-    /// Label details as part of the transport label response
+    /// Label details included in the transport label response.
     /// </summary>
     [DataContract(Name = "LabelData")]
     public partial class LabelData : IValidatableObject
