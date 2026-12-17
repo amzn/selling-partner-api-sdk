@@ -33,7 +33,7 @@ public class ContainerItem {
     }
 
     /**
-     * The reference number for the item. Please provide the itemSequenceNumber from the &#39;items&#39; segment to
+     * The reference number for the item. Provide the &#x60;itemSequenceNumber&#x60; from the &#39;items&#39; segment to
      * refer to that item&#39;s details here.
      *
      * @return itemReference
@@ -41,7 +41,7 @@ public class ContainerItem {
     @io.swagger.v3.oas.annotations.media.Schema(
             required = true,
             description =
-                    "The reference number for the item. Please provide the itemSequenceNumber from the 'items' segment to refer to that item's details here.")
+                    "The reference number for the item. Provide the `itemSequenceNumber` from the 'items' segment to refer to that item's details here.")
     public String getItemReference() {
         return itemReference;
     }

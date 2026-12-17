@@ -13,6 +13,7 @@
 package software.amazon.spapi.models.merchantfulfillment.v0;
 
 import com.google.gson.annotations.SerializedName;
+import java.math.BigDecimal;
 import java.util.Objects;
 
 /** Currency type and amount. */
@@ -22,7 +23,7 @@ public class CurrencyAmount {
     private String currencyCode = null;
 
     @SerializedName("Amount")
-    private Double amount = null;
+    private BigDecimal amount = null;
 
     public CurrencyAmount currencyCode(String currencyCode) {
         this.currencyCode = currencyCode;
@@ -45,7 +46,7 @@ public class CurrencyAmount {
         this.currencyCode = currencyCode;
     }
 
-    public CurrencyAmount amount(Double amount) {
+    public CurrencyAmount amount(BigDecimal amount) {
         this.amount = amount;
         return this;
     }
@@ -56,11 +57,11 @@ public class CurrencyAmount {
      * @return amount
      */
     @io.swagger.v3.oas.annotations.media.Schema(required = true, description = "The currency amount.")
-    public Double getAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 
-    public void setAmount(Double amount) {
+    public void setAmount(BigDecimal amount) {
         this.amount = amount;
     }
 

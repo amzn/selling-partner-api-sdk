@@ -60,13 +60,12 @@ public class PurchaseOrders {
     }
 
     /**
-     * Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment.
+     * The date the purchase order was placed in ISO 8601 date-time format.
      *
      * @return purchaseOrderDate
      */
     @io.swagger.v3.oas.annotations.media.Schema(
-            description =
-                    "Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment.")
+            description = "The date the purchase order was placed in ISO 8601 date-time format.")
     public OffsetDateTime getPurchaseOrderDate() {
         return purchaseOrderDate;
     }

@@ -126,7 +126,6 @@ public class ReturnItem {
      * @return sellerReturnReasonCode
      */
     @io.swagger.v3.oas.annotations.media.Schema(
-            required = true,
             description = "The return reason code assigned to the return item by the seller.")
     public String getSellerReturnReasonCode() {
         return sellerReturnReasonCode;

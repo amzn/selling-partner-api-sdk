@@ -15,9 +15,9 @@ package software.amazon.spapi.models.vendor.shipments.v1;
 import com.google.gson.annotations.SerializedName;
 import java.util.Objects;
 
-/** Indicates the carrier details and their contact informations */
+/** Indicates the carrier details and their contact information. */
 @io.swagger.v3.oas.annotations.media.Schema(
-        description = "Indicates the carrier details and their contact informations")
+        description = "Indicates the carrier details and their contact information.")
 public class CarrierDetails {
     @SerializedName("name")
     private String name = null;

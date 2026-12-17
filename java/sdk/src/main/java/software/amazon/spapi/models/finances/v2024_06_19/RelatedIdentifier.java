@@ -45,7 +45,11 @@ public class RelatedIdentifier {
         @SerializedName("RELEASE_TRANSACTION_ID")
         RELEASE_TRANSACTION_ID("RELEASE_TRANSACTION_ID"),
         @SerializedName("SETTLEMENT_ID")
-        SETTLEMENT_ID("SETTLEMENT_ID");
+        SETTLEMENT_ID("SETTLEMENT_ID"),
+        @SerializedName("ADJUSTMENT_EVENT_ID")
+        ADJUSTMENT_EVENT_ID("ADJUSTMENT_EVENT_ID"),
+        @SerializedName("SELLER_REMOVAL_ORDER_ID")
+        SELLER_REMOVAL_ORDER_ID("SELLER_REMOVAL_ORDER_ID");
 
         private String value;
 

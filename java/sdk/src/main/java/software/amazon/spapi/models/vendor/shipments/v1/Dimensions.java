@@ -93,14 +93,14 @@ public class Dimensions {
     /**
      * A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies.
      * Follows RFC7159 for number representation. &lt;br&gt;**Pattern** :
-     * &#x60;^-?(0|([1-9]\\d*))(\\.\\d+)?([eE][+-]?\\d+)?$&#x60;.
+     * &#x60;^-?(0|([1-9]\\\\d*))(\\\\.\\\\d+)?([eE][+-]?\\\\d+)?$&#x60;.
      *
      * @return length
      */
     @io.swagger.v3.oas.annotations.media.Schema(
             required = true,
             description =
-                    "A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\d*))(\\.\\d+)?([eE][+-]?\\d+)?$`.")
+                    "A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\\\d*))(\\\\.\\\\d+)?([eE][+-]?\\\\d+)?$`.")
     public String getLength() {
         return length;
     }
@@ -117,14 +117,14 @@ public class Dimensions {
     /**
      * A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies.
      * Follows RFC7159 for number representation. &lt;br&gt;**Pattern** :
-     * &#x60;^-?(0|([1-9]\\d*))(\\.\\d+)?([eE][+-]?\\d+)?$&#x60;.
+     * &#x60;^-?(0|([1-9]\\\\d*))(\\\\.\\\\d+)?([eE][+-]?\\\\d+)?$&#x60;.
      *
      * @return width
      */
     @io.swagger.v3.oas.annotations.media.Schema(
             required = true,
             description =
-                    "A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\d*))(\\.\\d+)?([eE][+-]?\\d+)?$`.")
+                    "A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\\\d*))(\\\\.\\\\d+)?([eE][+-]?\\\\d+)?$`.")
     public String getWidth() {
         return width;
     }
@@ -141,14 +141,14 @@ public class Dimensions {
     /**
      * A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies.
      * Follows RFC7159 for number representation. &lt;br&gt;**Pattern** :
-     * &#x60;^-?(0|([1-9]\\d*))(\\.\\d+)?([eE][+-]?\\d+)?$&#x60;.
+     * &#x60;^-?(0|([1-9]\\\\d*))(\\\\.\\\\d+)?([eE][+-]?\\\\d+)?$&#x60;.
      *
      * @return height
      */
     @io.swagger.v3.oas.annotations.media.Schema(
             required = true,
             description =
-                    "A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\d*))(\\.\\d+)?([eE][+-]?\\d+)?$`.")
+                    "A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\\\d*))(\\\\.\\\\d+)?([eE][+-]?\\\\d+)?$`.")
     public String getHeight() {
         return height;
     }

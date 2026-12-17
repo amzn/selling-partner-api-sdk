@@ -29,6 +29,12 @@ public class ItemProduct {
     @SerializedName("sellerSku")
     private String sellerSku = null;
 
+    @SerializedName("harmonizedSystemCode")
+    private String harmonizedSystemCode = null;
+
+    @SerializedName("countryOfOrigin")
+    private String countryOfOrigin = null;
+
     @SerializedName("condition")
     private ItemCondition condition = null;
 
@@ -40,6 +46,9 @@ public class ItemProduct {
 
     @SerializedName("customization")
     private ItemCustomization customization = null;
+
+    @SerializedName("itemIdentifiers")
+    private List<ItemIdentifier> itemIdentifiers = null;
 
     public ItemProduct asin(String asin) {
         this.asin = asin;
@@ -101,6 +110,51 @@ public class ItemProduct {
 
     public void setSellerSku(String sellerSku) {
         this.sellerSku = sellerSku;
+    }
+
+    public ItemProduct harmonizedSystemCode(String harmonizedSystemCode) {
+        this.harmonizedSystemCode = harmonizedSystemCode;
+        return this;
+    }
+
+    /**
+     * The tariff classification for the product offer when the order was placed, in the nomenclature the order&#39;s
+     * marketplace uses: the World Customs Organization&#39;s Harmonized System (HS) or a country-specific extension of
+     * it, such as the US Harmonized Tariff Schedule (HTS) or Turkiye&#39;s GTIP. For example, 8518210000.
+     *
+     * @return harmonizedSystemCode
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description =
+                    "The tariff classification for the product offer when the order was placed, in the nomenclature the order's marketplace uses: the World Customs Organization's Harmonized System (HS) or a country-specific extension of it, such as the US Harmonized Tariff Schedule (HTS) or Turkiye's GTIP. For example, 8518210000.")
+    public String getHarmonizedSystemCode() {
+        return harmonizedSystemCode;
+    }
+
+    public void setHarmonizedSystemCode(String harmonizedSystemCode) {
+        this.harmonizedSystemCode = harmonizedSystemCode;
+    }
+
+    public ItemProduct countryOfOrigin(String countryOfOrigin) {
+        this.countryOfOrigin = countryOfOrigin;
+        return this;
+    }
+
+    /**
+     * The country in which the product was manufactured or produced, captured from the product offer when the order was
+     * placed. An ISO 3166-1 alpha-2 country code. For example, CN.
+     *
+     * @return countryOfOrigin
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description =
+                    "The country in which the product was manufactured or produced, captured from the product offer when the order was placed. An ISO 3166-1 alpha-2 country code. For example, CN.")
+    public String getCountryOfOrigin() {
+        return countryOfOrigin;
+    }
+
+    public void setCountryOfOrigin(String countryOfOrigin) {
+        this.countryOfOrigin = countryOfOrigin;
     }
 
     public ItemProduct condition(ItemCondition condition) {
@@ -189,6 +243,33 @@ public class ItemProduct {
         this.customization = customization;
     }
 
+    public ItemProduct itemIdentifiers(List<ItemIdentifier> itemIdentifiers) {
+        this.itemIdentifiers = itemIdentifiers;
+        return this;
+    }
+
+    public ItemProduct addItemIdentifiersItem(ItemIdentifier itemIdentifiersItem) {
+        if (this.itemIdentifiers == null) {
+            this.itemIdentifiers = new ArrayList<>();
+        }
+        this.itemIdentifiers.add(itemIdentifiersItem);
+        return this;
+    }
+
+    /**
+     * Additional identifiers associated with this product.
+     *
+     * @return itemIdentifiers
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(description = "Additional identifiers associated with this product.")
+    public List<ItemIdentifier> getItemIdentifiers() {
+        return itemIdentifiers;
+    }
+
+    public void setItemIdentifiers(List<ItemIdentifier> itemIdentifiers) {
+        this.itemIdentifiers = itemIdentifiers;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -201,15 +282,28 @@ public class ItemProduct {
         return Objects.equals(this.asin, itemProduct.asin)
                 && Objects.equals(this.title, itemProduct.title)
                 && Objects.equals(this.sellerSku, itemProduct.sellerSku)
+                && Objects.equals(this.harmonizedSystemCode, itemProduct.harmonizedSystemCode)
+                && Objects.equals(this.countryOfOrigin, itemProduct.countryOfOrigin)
                 && Objects.equals(this.condition, itemProduct.condition)
                 && Objects.equals(this.price, itemProduct.price)
                 && Objects.equals(this.serialNumbers, itemProduct.serialNumbers)
-                && Objects.equals(this.customization, itemProduct.customization);
+                && Objects.equals(this.customization, itemProduct.customization)
+                && Objects.equals(this.itemIdentifiers, itemProduct.itemIdentifiers);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(asin, title, sellerSku, condition, price, serialNumbers, customization);
+        return Objects.hash(
+                asin,
+                title,
+                sellerSku,
+                harmonizedSystemCode,
+                countryOfOrigin,
+                condition,
+                price,
+                serialNumbers,
+                customization,
+                itemIdentifiers);
     }
 
     @Override
@@ -219,10 +313,19 @@ public class ItemProduct {
         sb.append("    asin: ").append(toIndentedString(asin)).append("\n");
         sb.append("    title: ").append(toIndentedString(title)).append("\n");
         sb.append("    sellerSku: ").append(toIndentedString(sellerSku)).append("\n");
+        sb.append("    harmonizedSystemCode: ")
+                .append(toIndentedString(harmonizedSystemCode))
+                .append("\n");
+        sb.append("    countryOfOrigin: ")
+                .append(toIndentedString(countryOfOrigin))
+                .append("\n");
         sb.append("    condition: ").append(toIndentedString(condition)).append("\n");
         sb.append("    price: ").append(toIndentedString(price)).append("\n");
         sb.append("    serialNumbers: ").append(toIndentedString(serialNumbers)).append("\n");
         sb.append("    customization: ").append(toIndentedString(customization)).append("\n");
+        sb.append("    itemIdentifiers: ")
+                .append(toIndentedString(itemIdentifiers))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }

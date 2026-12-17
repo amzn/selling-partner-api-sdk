@@ -77,14 +77,14 @@ public class CollectFreightPickupDetails {
     }
 
     /**
-     * Date on which the carrier is being scheduled to pickup items from vendor warehouse by Byer used for WePay/Collect
-     * vendors.
+     * Date on which the carrier is being scheduled to pickup items from vendor warehouse by the buyer used for
+     * WePay/Collect vendors.
      *
      * @return carrierAssignmentDate
      */
     @io.swagger.v3.oas.annotations.media.Schema(
             description =
-                    "Date on which the carrier is being scheduled to pickup items from vendor warehouse by Byer used for WePay/Collect vendors.")
+                    "Date on which the carrier is being scheduled to pickup items from vendor warehouse by the buyer used for WePay/Collect vendors.")
     public OffsetDateTime getCarrierAssignmentDate() {
         return carrierAssignmentDate;
     }
