@@ -37,7 +37,7 @@ use SpApi\Model\ModelInterface;
  * CarrierDetails Class Doc Comment
  *
  * @category Class
- * @description Indicates the carrier details and their contact informations
+ * @description Indicates the carrier details and their contact information.
  * @package  SpApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

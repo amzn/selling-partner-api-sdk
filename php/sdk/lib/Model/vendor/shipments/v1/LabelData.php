@@ -37,7 +37,7 @@ use SpApi\Model\ModelInterface;
  * LabelData Class Doc Comment
  *
  * @category Class
- * @description Label details as part of the transport label response
+ * @description Label details included in the transport label response.
  * @package  SpApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

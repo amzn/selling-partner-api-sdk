@@ -37,7 +37,7 @@ use SpApi\Model\ModelInterface;
  * TransportationLabels Class Doc Comment
  *
  * @category Class
- * @description The request schema for the GetShipmentLabels operation.
+ * @description The request schema for the &#x60;GetShipmentLabels&#x60; operation.
  * @package  SpApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -345,7 +345,7 @@ class TransportationLabels implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets transport_labels
      *
-     * @param array|null $transport_labels A list of one or more ShipmentLabels.
+     * @param array|null $transport_labels A list of one or more shipment labels.
      *
      * @return self
      */

@@ -513,7 +513,7 @@ class ShipmentInformation implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets warehouse_id
      *
-     * @param string|null $warehouse_id Vendor Warehouse ID from where the shipment is scheduled to be picked up by buyer / Carrier.
+     * @param string|null $warehouse_id Vendor warehouse ID from which the shipment is scheduled to be picked up by the buyer or carrier.
      *
      * @return self
      */
@@ -547,7 +547,7 @@ class ShipmentInformation implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets master_tracking_id
      *
-     * @param string|null $master_tracking_id Unique Id with  which  the shipment can be tracked for Small Parcels.
+     * @param string|null $master_tracking_id Unique Id with which the shipment can be tracked for Small Parcels.
      *
      * @return self
      */

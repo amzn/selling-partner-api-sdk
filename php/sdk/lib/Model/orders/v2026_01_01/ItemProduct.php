@@ -64,10 +64,13 @@ class ItemProduct implements ModelInterface, \ArrayAccess, \JsonSerializable
         'asin' => 'string',
         'title' => 'string',
         'seller_sku' => 'string',
+        'harmonized_system_code' => 'string',
+        'country_of_origin' => 'string',
         'condition' => '\SpApi\Model\orders\v2026_01_01\ItemCondition',
         'price' => '\SpApi\Model\orders\v2026_01_01\ItemPrice',
         'serial_numbers' => 'string[]',
-        'customization' => '\SpApi\Model\orders\v2026_01_01\ItemCustomization'];
+        'customization' => '\SpApi\Model\orders\v2026_01_01\ItemCustomization',
+        'item_identifiers' => '\SpApi\Model\orders\v2026_01_01\ItemIdentifier[]'];
 
     /**
      * Array of property to format mappings. Used for (de)serialization.
@@ -82,10 +85,13 @@ class ItemProduct implements ModelInterface, \ArrayAccess, \JsonSerializable
         'asin' => null,
         'title' => null,
         'seller_sku' => null,
+        'harmonized_system_code' => null,
+        'country_of_origin' => null,
         'condition' => null,
         'price' => null,
         'serial_numbers' => null,
-        'customization' => null];
+        'customization' => null,
+        'item_identifiers' => null];
 
     /**
      * Array of nullable properties. Used for (de)serialization.
@@ -96,10 +102,13 @@ class ItemProduct implements ModelInterface, \ArrayAccess, \JsonSerializable
         'asin' => true,
         'title' => true,
         'seller_sku' => true,
+        'harmonized_system_code' => true,
+        'country_of_origin' => true,
         'condition' => true,
         'price' => true,
         'serial_numbers' => true,
         'customization' => true,
+        'item_identifiers' => true,
     ];
 
     /**
@@ -119,10 +128,13 @@ class ItemProduct implements ModelInterface, \ArrayAccess, \JsonSerializable
         'asin' => 'asin',
         'title' => 'title',
         'seller_sku' => 'sellerSku',
+        'harmonized_system_code' => 'harmonizedSystemCode',
+        'country_of_origin' => 'countryOfOrigin',
         'condition' => 'condition',
         'price' => 'price',
         'serial_numbers' => 'serialNumbers',
         'customization' => 'customization',
+        'item_identifiers' => 'itemIdentifiers',
     ];
 
     /**
@@ -134,10 +146,13 @@ class ItemProduct implements ModelInterface, \ArrayAccess, \JsonSerializable
         'asin' => 'setAsin',
         'title' => 'setTitle',
         'seller_sku' => 'setSellerSku',
+        'harmonized_system_code' => 'setHarmonizedSystemCode',
+        'country_of_origin' => 'setCountryOfOrigin',
         'condition' => 'setCondition',
         'price' => 'setPrice',
         'serial_numbers' => 'setSerialNumbers',
         'customization' => 'setCustomization',
+        'item_identifiers' => 'setItemIdentifiers',
     ];
 
     /**
@@ -149,10 +164,13 @@ class ItemProduct implements ModelInterface, \ArrayAccess, \JsonSerializable
         'asin' => 'getAsin',
         'title' => 'getTitle',
         'seller_sku' => 'getSellerSku',
+        'harmonized_system_code' => 'getHarmonizedSystemCode',
+        'country_of_origin' => 'getCountryOfOrigin',
         'condition' => 'getCondition',
         'price' => 'getPrice',
         'serial_numbers' => 'getSerialNumbers',
         'customization' => 'getCustomization',
+        'item_identifiers' => 'getItemIdentifiers',
     ];
 
     /**
@@ -171,10 +189,13 @@ class ItemProduct implements ModelInterface, \ArrayAccess, \JsonSerializable
         $this->setIfExists('asin', $data ?? [], null);
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('seller_sku', $data ?? [], null);
+        $this->setIfExists('harmonized_system_code', $data ?? [], null);
+        $this->setIfExists('country_of_origin', $data ?? [], null);
         $this->setIfExists('condition', $data ?? [], null);
         $this->setIfExists('price', $data ?? [], null);
         $this->setIfExists('serial_numbers', $data ?? [], null);
         $this->setIfExists('customization', $data ?? [], null);
+        $this->setIfExists('item_identifiers', $data ?? [], null);
     }
 
     /**
@@ -367,6 +388,66 @@ class ItemProduct implements ModelInterface, \ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets harmonized_system_code.
+     */
+    public function getHarmonizedSystemCode(): ?string
+    {
+        return $this->container['harmonized_system_code'];
+    }
+
+    /**
+     * Sets harmonized_system_code.
+     *
+     * @param null|string $harmonized_system_code The tariff classification for the product offer when the order was placed, in the nomenclature the order's marketplace uses: the World Customs Organization's Harmonized System (HS) or a country-specific extension of it, such as the US Harmonized Tariff Schedule (HTS) or Turkiye's GTIP. For example, 8518210000.
+     */
+    public function setHarmonizedSystemCode(?string $harmonized_system_code): self
+    {
+        if (is_null($harmonized_system_code)) {
+            array_push($this->openAPINullablesSetToNull, 'harmonized_system_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('harmonized_system_code', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['harmonized_system_code'] = $harmonized_system_code;
+
+        return $this;
+    }
+
+    /**
+     * Gets country_of_origin.
+     */
+    public function getCountryOfOrigin(): ?string
+    {
+        return $this->container['country_of_origin'];
+    }
+
+    /**
+     * Sets country_of_origin.
+     *
+     * @param null|string $country_of_origin The country in which the product was manufactured or produced, captured from the product offer when the order was placed. An ISO 3166-1 alpha-2 country code. For example, CN.
+     */
+    public function setCountryOfOrigin(?string $country_of_origin): self
+    {
+        if (is_null($country_of_origin)) {
+            array_push($this->openAPINullablesSetToNull, 'country_of_origin');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('country_of_origin', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['country_of_origin'] = $country_of_origin;
+
+        return $this;
+    }
+
+    /**
      * Gets condition.
      */
     public function getCondition(): ?ItemCondition
@@ -482,6 +563,36 @@ class ItemProduct implements ModelInterface, \ArrayAccess, \JsonSerializable
             }
         }
         $this->container['customization'] = $customization;
+
+        return $this;
+    }
+
+    /**
+     * Gets item_identifiers.
+     */
+    public function getItemIdentifiers(): ?array
+    {
+        return $this->container['item_identifiers'];
+    }
+
+    /**
+     * Sets item_identifiers.
+     *
+     * @param null|array $item_identifiers additional identifiers associated with this product
+     */
+    public function setItemIdentifiers(?array $item_identifiers): self
+    {
+        if (is_null($item_identifiers)) {
+            array_push($this->openAPINullablesSetToNull, 'item_identifiers');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('item_identifiers', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['item_identifiers'] = $item_identifiers;
 
         return $this;
     }

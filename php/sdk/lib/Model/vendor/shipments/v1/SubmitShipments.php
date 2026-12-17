@@ -37,7 +37,7 @@ use SpApi\Model\ModelInterface;
  * SubmitShipments Class Doc Comment
  *
  * @category Class
- * @description The request schema for the SubmitShipments operation.
+ * @description The request schema for the &#x60;SubmitShipments&#x60; operation.
  * @package  SpApi
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

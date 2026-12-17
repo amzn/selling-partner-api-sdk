@@ -60,6 +60,8 @@ class RelatedIdentifier implements ModelInterface, \ArrayAccess, \JsonSerializab
     public const RELATED_IDENTIFIER_NAME_DEFERRED_TRANSACTION_ID = 'DEFERRED_TRANSACTION_ID';
     public const RELATED_IDENTIFIER_NAME_RELEASE_TRANSACTION_ID = 'RELEASE_TRANSACTION_ID';
     public const RELATED_IDENTIFIER_NAME_SETTLEMENT_ID = 'SETTLEMENT_ID';
+    public const RELATED_IDENTIFIER_NAME_ADJUSTMENT_EVENT_ID = 'ADJUSTMENT_EVENT_ID';
+    public const RELATED_IDENTIFIER_NAME_SELLER_REMOVAL_ORDER_ID = 'SELLER_REMOVAL_ORDER_ID';
 
     /**
      * The original name of the model.
@@ -249,6 +251,8 @@ class RelatedIdentifier implements ModelInterface, \ArrayAccess, \JsonSerializab
             self::RELATED_IDENTIFIER_NAME_DEFERRED_TRANSACTION_ID,
             self::RELATED_IDENTIFIER_NAME_RELEASE_TRANSACTION_ID,
             self::RELATED_IDENTIFIER_NAME_SETTLEMENT_ID,
+            self::RELATED_IDENTIFIER_NAME_ADJUSTMENT_EVENT_ID,
+            self::RELATED_IDENTIFIER_NAME_SELLER_REMOVAL_ORDER_ID,
         ];
     }
 

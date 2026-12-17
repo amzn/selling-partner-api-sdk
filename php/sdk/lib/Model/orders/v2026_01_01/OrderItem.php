@@ -72,7 +72,9 @@ class OrderItem implements ModelInterface, \ArrayAccess, \JsonSerializable
         'promotion' => '\SpApi\Model\orders\v2026_01_01\ItemPromotion',
         'cancellation' => '\SpApi\Model\orders\v2026_01_01\ItemCancellation',
         'fulfillment' => '\SpApi\Model\orders\v2026_01_01\ItemFulfillment',
-        'tax' => '\SpApi\Model\orders\v2026_01_01\ItemTax'];
+        'tax' => '\SpApi\Model\orders\v2026_01_01\ItemTax',
+        'trade_ins' => '\SpApi\Model\orders\v2026_01_01\TradeIn[]',
+        'payment_application' => '\SpApi\Model\orders\v2026_01_01\PaymentApplication'];
 
     /**
      * Array of property to format mappings. Used for (de)serialization.
@@ -95,7 +97,9 @@ class OrderItem implements ModelInterface, \ArrayAccess, \JsonSerializable
         'promotion' => null,
         'cancellation' => null,
         'fulfillment' => null,
-        'tax' => null];
+        'tax' => null,
+        'trade_ins' => null,
+        'payment_application' => null];
 
     /**
      * Array of nullable properties. Used for (de)serialization.
@@ -115,6 +119,8 @@ class OrderItem implements ModelInterface, \ArrayAccess, \JsonSerializable
         'cancellation' => true,
         'fulfillment' => true,
         'tax' => true,
+        'trade_ins' => true,
+        'payment_application' => true,
     ];
 
     /**
@@ -143,6 +149,8 @@ class OrderItem implements ModelInterface, \ArrayAccess, \JsonSerializable
         'cancellation' => 'cancellation',
         'fulfillment' => 'fulfillment',
         'tax' => 'tax',
+        'trade_ins' => 'tradeIns',
+        'payment_application' => 'paymentApplication',
     ];
 
     /**
@@ -163,6 +171,8 @@ class OrderItem implements ModelInterface, \ArrayAccess, \JsonSerializable
         'cancellation' => 'setCancellation',
         'fulfillment' => 'setFulfillment',
         'tax' => 'setTax',
+        'trade_ins' => 'setTradeIns',
+        'payment_application' => 'setPaymentApplication',
     ];
 
     /**
@@ -183,6 +193,8 @@ class OrderItem implements ModelInterface, \ArrayAccess, \JsonSerializable
         'cancellation' => 'getCancellation',
         'fulfillment' => 'getFulfillment',
         'tax' => 'getTax',
+        'trade_ins' => 'getTradeIns',
+        'payment_application' => 'getPaymentApplication',
     ];
 
     /**
@@ -210,6 +222,8 @@ class OrderItem implements ModelInterface, \ArrayAccess, \JsonSerializable
         $this->setIfExists('cancellation', $data ?? [], null);
         $this->setIfExists('fulfillment', $data ?? [], null);
         $this->setIfExists('tax', $data ?? [], null);
+        $this->setIfExists('trade_ins', $data ?? [], null);
+        $this->setIfExists('payment_application', $data ?? [], null);
     }
 
     /**
@@ -658,6 +672,66 @@ class OrderItem implements ModelInterface, \ArrayAccess, \JsonSerializable
             }
         }
         $this->container['tax'] = $tax;
+
+        return $this;
+    }
+
+    /**
+     * Gets trade_ins.
+     */
+    public function getTradeIns(): ?array
+    {
+        return $this->container['trade_ins'];
+    }
+
+    /**
+     * Sets trade_ins.
+     *
+     * @param null|array $trade_ins Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program, where the list is empty if the customer didn't trade anything in. For orders outside of Amazon Autos, this property isn't returned.
+     */
+    public function setTradeIns(?array $trade_ins): self
+    {
+        if (is_null($trade_ins)) {
+            array_push($this->openAPINullablesSetToNull, 'trade_ins');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('trade_ins', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['trade_ins'] = $trade_ins;
+
+        return $this;
+    }
+
+    /**
+     * Gets payment_application.
+     */
+    public function getPaymentApplication(): ?PaymentApplication
+    {
+        return $this->container['payment_application'];
+    }
+
+    /**
+     * Sets payment_application.
+     *
+     * @param null|PaymentApplication $payment_application payment_application
+     */
+    public function setPaymentApplication(?PaymentApplication $payment_application): self
+    {
+        if (is_null($payment_application)) {
+            array_push($this->openAPINullablesSetToNull, 'payment_application');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('payment_application', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['payment_application'] = $payment_application;
 
         return $this;
     }

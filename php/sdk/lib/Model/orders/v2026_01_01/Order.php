@@ -74,6 +74,7 @@ class Order implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment' => '\SpApi\Model\orders\v2026_01_01\OrderPayment',
         'tax' => '\SpApi\Model\orders\v2026_01_01\OrderTax',
         'fulfillment' => '\SpApi\Model\orders\v2026_01_01\OrderFulfillment',
+        'pre_fulfillment' => '\SpApi\Model\orders\v2026_01_01\OrderPreFulfillment',
         'order_items' => '\SpApi\Model\orders\v2026_01_01\OrderItem[]',
         'packages' => '\SpApi\Model\orders\v2026_01_01\OrderPackage[]',
         'fulfillment_orders' => '\SpApi\Model\orders\v2026_01_01\FulfillmentOrder[]'];
@@ -101,6 +102,7 @@ class Order implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment' => null,
         'tax' => null,
         'fulfillment' => null,
+        'pre_fulfillment' => null,
         'order_items' => null,
         'packages' => null,
         'fulfillment_orders' => null];
@@ -124,6 +126,7 @@ class Order implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment' => true,
         'tax' => true,
         'fulfillment' => true,
+        'pre_fulfillment' => true,
         'order_items' => false,
         'packages' => true,
         'fulfillment_orders' => true,
@@ -156,6 +159,7 @@ class Order implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment' => 'payment',
         'tax' => 'tax',
         'fulfillment' => 'fulfillment',
+        'pre_fulfillment' => 'preFulfillment',
         'order_items' => 'orderItems',
         'packages' => 'packages',
         'fulfillment_orders' => 'fulfillmentOrders',
@@ -180,6 +184,7 @@ class Order implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment' => 'setPayment',
         'tax' => 'setTax',
         'fulfillment' => 'setFulfillment',
+        'pre_fulfillment' => 'setPreFulfillment',
         'order_items' => 'setOrderItems',
         'packages' => 'setPackages',
         'fulfillment_orders' => 'setFulfillmentOrders',
@@ -204,6 +209,7 @@ class Order implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment' => 'getPayment',
         'tax' => 'getTax',
         'fulfillment' => 'getFulfillment',
+        'pre_fulfillment' => 'getPreFulfillment',
         'order_items' => 'getOrderItems',
         'packages' => 'getPackages',
         'fulfillment_orders' => 'getFulfillmentOrders',
@@ -235,6 +241,7 @@ class Order implements ModelInterface, \ArrayAccess, \JsonSerializable
         $this->setIfExists('payment', $data ?? [], null);
         $this->setIfExists('tax', $data ?? [], null);
         $this->setIfExists('fulfillment', $data ?? [], null);
+        $this->setIfExists('pre_fulfillment', $data ?? [], null);
         $this->setIfExists('order_items', $data ?? [], null);
         $this->setIfExists('packages', $data ?? [], null);
         $this->setIfExists('fulfillment_orders', $data ?? [], null);
@@ -467,7 +474,7 @@ class Order implements ModelInterface, \ArrayAccess, \JsonSerializable
     /**
      * Sets programs.
      *
-     * @param null|array $programs Special programs associated with this order that may affect fulfillment or customer experience.   **Possible values**: `AMAZON_BAZAAR`, `AMAZON_BUSINESS`, `AMAZON_EASY_SHIP`, `AMAZON_HAUL`, `DELIVERY_BY_AMAZON`, `FBM_SHIP_PLUS`, `INVOICE_BY_AMAZON`, `IN_STORE_PICK_UP`, `PREMIUM`, `PREORDER`, `PRIME`
+     * @param null|array $programs Special programs associated with this order that may affect fulfillment or customer experience.   **Possible values**: `AMAZON_BAZAAR`, `AMAZON_BUSINESS`, `AMAZON_EASY_SHIP`, `AMAZON_GLOBAL_STORE`, `AMAZON_HAUL`, `DELIVERY_BY_AMAZON`, `FBM_SHIP_PLUS`, `INVOICE_BY_AMAZON`, `IN_STORE_PICK_UP`, `PREMIUM`, `PREORDER`, `PRIME`
      */
     public function setPrograms(?array $programs): self
     {
@@ -715,6 +722,36 @@ class Order implements ModelInterface, \ArrayAccess, \JsonSerializable
             }
         }
         $this->container['fulfillment'] = $fulfillment;
+
+        return $this;
+    }
+
+    /**
+     * Gets pre_fulfillment.
+     */
+    public function getPreFulfillment(): ?OrderPreFulfillment
+    {
+        return $this->container['pre_fulfillment'];
+    }
+
+    /**
+     * Sets pre_fulfillment.
+     *
+     * @param null|OrderPreFulfillment $pre_fulfillment pre_fulfillment
+     */
+    public function setPreFulfillment(?OrderPreFulfillment $pre_fulfillment): self
+    {
+        if (is_null($pre_fulfillment)) {
+            array_push($this->openAPINullablesSetToNull, 'pre_fulfillment');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('pre_fulfillment', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['pre_fulfillment'] = $pre_fulfillment;
 
         return $this;
     }

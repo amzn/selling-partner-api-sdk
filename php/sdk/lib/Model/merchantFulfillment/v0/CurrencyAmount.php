@@ -75,7 +75,7 @@ class CurrencyAmount implements ModelInterface, \ArrayAccess, \JsonSerializable
      */
     protected static array $openAPIFormats = [
         'currency_code' => null,
-        'amount' => 'double'];
+        'amount' => null];
 
     /**
      * Array of nullable properties. Used for (de)serialization.
