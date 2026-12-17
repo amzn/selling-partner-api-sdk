@@ -25,7 +25,7 @@ export class Weight {
    * @alias module:vendorshipments_v1/model/Weight
    * @class
    * @param unitOfMeasure {String} The unit of measurement.
-   * @param value {String} A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\d*))(\\.\\d+)?([eE][+-]?\\d+)?$`.
+   * @param value {String} A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\\\d*))(\\\\.\\\\d+)?([eE][+-]?\\\\d+)?$`.
    */
   constructor (unitOfMeasure, value) {
     this.unitOfMeasure = unitOfMeasure
@@ -99,7 +99,7 @@ Weight.UnitOfMeasureEnum = {
 Weight.prototype.unitOfMeasure = undefined
 
 /**
- * A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\d*))(\\.\\d+)?([eE][+-]?\\d+)?$`.
+ * A decimal number with no loss of precision. Useful when precision loss is unacceptable, as with currencies. Follows RFC7159 for number representation. <br>**Pattern** : `^-?(0|([1-9]\\\\d*))(\\\\.\\\\d+)?([eE][+-]?\\\\d+)?$`.
  * @member {String} value
  * @type {String}
  */

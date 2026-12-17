@@ -23,7 +23,7 @@ export declare class ItemQuantity {
      * Details of item quantity.
      * @alias module:vendorshipments_v1/model/ItemQuantity
      * @class
-     * @param amount {Number} Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, please provide this at the appropriate carton or pallet level.
+     * @param amount {Number} Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, provide this at the appropriate carton or pallet level.
      * @param unitOfMeasure {String} Unit of measure for the shipped quantity.
      */
     constructor(amount: number, unitOfMeasure: string);

@@ -84,6 +84,16 @@ export declare namespace RelatedIdentifier {
            * @const
            */
         SETTLEMENT_ID: string;
+        /**
+           * value: "ADJUSTMENT_EVENT_ID"
+           * @const
+           */
+        ADJUSTMENT_EVENT_ID: string;
+        /**
+           * value: "SELLER_REMOVAL_ORDER_ID"
+           * @const
+           */
+        SELLER_REMOVAL_ORDER_ID: string;
     };
 }
 //# sourceMappingURL=RelatedIdentifier.d.ts.map

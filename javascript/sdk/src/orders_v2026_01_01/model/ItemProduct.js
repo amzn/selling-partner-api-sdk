@@ -14,6 +14,7 @@
 import { ApiClient } from '../ApiClient.js'
 import { ItemCondition } from './ItemCondition.js'
 import { ItemCustomization } from './ItemCustomization.js'
+import { ItemIdentifier } from './ItemIdentifier.js'
 import { ItemPrice } from './ItemPrice.js'
 
 /**
@@ -55,10 +56,13 @@ export class ItemProduct {
       if (data.hasOwnProperty('asin')) { obj.asin = ApiClient.convertToType(data.asin, 'String') }
       if (data.hasOwnProperty('title')) { obj.title = ApiClient.convertToType(data.title, 'String') }
       if (data.hasOwnProperty('sellerSku')) { obj.sellerSku = ApiClient.convertToType(data.sellerSku, 'String') }
+      if (data.hasOwnProperty('harmonizedSystemCode')) { obj.harmonizedSystemCode = ApiClient.convertToType(data.harmonizedSystemCode, 'String') }
+      if (data.hasOwnProperty('countryOfOrigin')) { obj.countryOfOrigin = ApiClient.convertToType(data.countryOfOrigin, 'String') }
       if (data.hasOwnProperty('condition')) { obj.condition = ItemCondition.constructFromObject(data.condition) }
       if (data.hasOwnProperty('price')) { obj.price = ItemPrice.constructFromObject(data.price) }
       if (data.hasOwnProperty('serialNumbers')) { obj.serialNumbers = ApiClient.convertToType(data.serialNumbers, ['String']) }
       if (data.hasOwnProperty('customization')) { obj.customization = ItemCustomization.constructFromObject(data.customization) }
+      if (data.hasOwnProperty('itemIdentifiers')) { obj.itemIdentifiers = ApiClient.convertToType(data.itemIdentifiers, [ItemIdentifier]) }
     }
     return obj
   }
@@ -86,6 +90,20 @@ ItemProduct.prototype.title = undefined
 ItemProduct.prototype.sellerSku = undefined
 
 /**
+ * The tariff classification for the product offer when the order was placed, in the nomenclature the order's marketplace uses: the World Customs Organization's Harmonized System (HS) or a country-specific extension of it, such as the US Harmonized Tariff Schedule (HTS) or Turkiye's GTIP. For example, 8518210000.
+ * @member {String} harmonizedSystemCode
+ * @type {String}
+ */
+ItemProduct.prototype.harmonizedSystemCode = undefined
+
+/**
+ * The country in which the product was manufactured or produced, captured from the product offer when the order was placed. An ISO 3166-1 alpha-2 country code. For example, CN.
+ * @member {String} countryOfOrigin
+ * @type {String}
+ */
+ItemProduct.prototype.countryOfOrigin = undefined
+
+/**
  * @member {ItemCondition} condition
  * @type {ItemCondition}
  */
@@ -109,3 +127,10 @@ ItemProduct.prototype.serialNumbers = undefined
  * @type {ItemCustomization}
  */
 ItemProduct.prototype.customization = undefined
+
+/**
+ * Additional identifiers associated with this product.
+ * @member {ItemIdentifier[]} itemIdentifiers
+ * @type {ItemIdentifier[]}
+ */
+ItemProduct.prototype.itemIdentifiers = undefined

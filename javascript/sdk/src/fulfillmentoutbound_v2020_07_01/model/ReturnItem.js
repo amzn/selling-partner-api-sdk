@@ -29,15 +29,13 @@ export class ReturnItem {
    * @param sellerReturnItemId {String} An identifier the seller assigns to the return item.
    * @param sellerFulfillmentOrderItemId {String} The identifier assigned to the item by the seller when the fulfillment order was created.
    * @param amazonShipmentId {String} The identifier for the shipment that is associated with the return item.
-   * @param sellerReturnReasonCode {String} The return reason code assigned to the return item by the seller.
    * @param status {FulfillmentReturnItemStatus}
    * @param statusChangedDate {Date} Date timestamp
    */
-  constructor (sellerReturnItemId, sellerFulfillmentOrderItemId, amazonShipmentId, sellerReturnReasonCode, status, statusChangedDate) {
+  constructor (sellerReturnItemId, sellerFulfillmentOrderItemId, amazonShipmentId, status, statusChangedDate) {
     this.sellerReturnItemId = sellerReturnItemId
     this.sellerFulfillmentOrderItemId = sellerFulfillmentOrderItemId
     this.amazonShipmentId = amazonShipmentId
-    this.sellerReturnReasonCode = sellerReturnReasonCode
     this.status = status
     this.statusChangedDate = statusChangedDate
   }

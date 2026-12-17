@@ -20,6 +20,7 @@ import { OrderFulfillment } from './OrderFulfillment.js'
 import { OrderItem } from './OrderItem.js'
 import { OrderPackage } from './OrderPackage.js'
 import { OrderPayment } from './OrderPayment.js'
+import { OrderPreFulfillment } from './OrderPreFulfillment.js'
 import { OrderProceeds } from './OrderProceeds.js'
 import { OrderTax } from './OrderTax.js'
 import { Recipient } from './Recipient.js'
@@ -84,6 +85,7 @@ export class Order {
       if (data.hasOwnProperty('payment')) { obj.payment = OrderPayment.constructFromObject(data.payment) }
       if (data.hasOwnProperty('tax')) { obj.tax = OrderTax.constructFromObject(data.tax) }
       if (data.hasOwnProperty('fulfillment')) { obj.fulfillment = OrderFulfillment.constructFromObject(data.fulfillment) }
+      if (data.hasOwnProperty('preFulfillment')) { obj.preFulfillment = OrderPreFulfillment.constructFromObject(data.preFulfillment) }
       if (data.hasOwnProperty('orderItems')) { obj.orderItems = ApiClient.convertToType(data.orderItems, [OrderItem]) }
       if (data.hasOwnProperty('packages')) { obj.packages = ApiClient.convertToType(data.packages, [OrderPackage]) }
       if (data.hasOwnProperty('fulfillmentOrders')) { obj.fulfillmentOrders = ApiClient.convertToType(data.fulfillmentOrders, [FulfillmentOrder]) }
@@ -121,7 +123,7 @@ Order.prototype.createdTime = undefined
 Order.prototype.lastUpdatedTime = undefined
 
 /**
- * Special programs associated with this order that may affect fulfillment or customer experience.   **Possible values**: `AMAZON_BAZAAR`, `AMAZON_BUSINESS`, `AMAZON_EASY_SHIP`, `AMAZON_HAUL`, `DELIVERY_BY_AMAZON`, `FBM_SHIP_PLUS`, `INVOICE_BY_AMAZON`, `IN_STORE_PICK_UP`, `PREMIUM`, `PREORDER`, `PRIME`
+ * Special programs associated with this order that may affect fulfillment or customer experience.   **Possible values**: `AMAZON_BAZAAR`, `AMAZON_BUSINESS`, `AMAZON_EASY_SHIP`, `AMAZON_GLOBAL_STORE`, `AMAZON_HAUL`, `DELIVERY_BY_AMAZON`, `FBM_SHIP_PLUS`, `INVOICE_BY_AMAZON`, `IN_STORE_PICK_UP`, `PREMIUM`, `PREORDER`, `PRIME`
  * @member {String[]} programs
  * @type {String[]}
  */
@@ -175,6 +177,12 @@ Order.prototype.tax = undefined
  * @type {OrderFulfillment}
  */
 Order.prototype.fulfillment = undefined
+
+/**
+ * @member {OrderPreFulfillment} preFulfillment
+ * @type {OrderPreFulfillment}
+ */
+Order.prototype.preFulfillment = undefined
 
 /**
  * The list of all order items included in this order.

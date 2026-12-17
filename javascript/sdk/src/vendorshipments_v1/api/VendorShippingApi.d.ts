@@ -45,30 +45,30 @@ export declare class VendorShippingApi {
        * GetShipmentDetails
        * Returns the Details about Shipment, Carrier Details,  status of the shipment, container details and other details related to shipment based on the filter parameters value that you specify.  **Usage Plan:**  | Rate (requests per second) | Burst | | ---- | ---- | | 10 | 10 |  The &#x60;x-amzn-RateLimit-Limit&#x60; response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
        * @param {Object} [opts] Optional parameters
-       * @param {Number} [opts.limit] The limit to the number of records returned. Default value is 50 records.
+       * @param {Number} [opts.limit] The limit to the number of records returned. The default value is 50 records.
        * @param {String} [opts.sortOrder] Sort in ascending or descending order by purchase order creation date.
        * @param {String} [opts.nextToken] Used for pagination when there are more shipments than the specified result size limit.
-       * @param {Date} [opts.createdAfter] Get Shipment Details that became available after this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.createdBefore] Get Shipment Details that became available before this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.shipmentConfirmedBefore] Get Shipment Details by passing Shipment confirmed create Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.shipmentConfirmedAfter] Get Shipment Details by passing Shipment confirmed create Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.packageLabelCreatedBefore] Get Shipment Details by passing Package label create Date by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.packageLabelCreatedAfter] Get Shipment Details by passing Package label create Date After by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.shippedBefore] Get Shipment Details by passing Shipped Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.shippedAfter] Get Shipment Details by passing Shipped Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.estimatedDeliveryBefore] Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.estimatedDeliveryAfter] Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.shipmentDeliveryBefore] Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.shipmentDeliveryAfter] Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.requestedPickUpBefore] Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.requestedPickUpAfter] Get Shipment Details by passing After Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.scheduledPickUpBefore] Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.scheduledPickUpAfter] Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {String} [opts.currentShipmentStatus] Get Shipment Details by passing Current shipment status.
-       * @param {String} [opts.vendorShipmentIdentifier] Get Shipment Details by passing Vendor Shipment ID
-       * @param {String} [opts.buyerReferenceNumber] Get Shipment Details by passing buyer Reference ID
-       * @param {String} [opts.buyerWarehouseCode] Get Shipping Details based on buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the Shipment.
-       * @param {String} [opts.sellerWarehouseCode] Get Shipping Details based on vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the Shipment.
+       * @param {Date} [opts.createdAfter] Filters results to shipments that became available after the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.createdBefore] Filters results to shipments that became available before the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.shipmentConfirmedBefore] Filters results to shipments with a confirmation date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.shipmentConfirmedAfter] Filters results to shipments with a confirmation date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.packageLabelCreatedBefore] Filters results to shipments with a buyer-created package label date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.packageLabelCreatedAfter] Filters results to shipments with a buyer-created package label date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.shippedBefore] Filters results to shipments shipped before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.shippedAfter] Filters results to shipments shipped after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.estimatedDeliveryBefore] Filters results to shipments with an estimated delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.estimatedDeliveryAfter] Filters results to shipments with an estimated delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.shipmentDeliveryBefore] Filters results to shipments with a shipment delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.shipmentDeliveryAfter] Filters results to shipments with a shipment delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.requestedPickUpBefore] Filters results to shipments with a requested pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.requestedPickUpAfter] Filters results to shipments with a requested pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.scheduledPickUpBefore] Filters results to shipments with a scheduled pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.scheduledPickUpAfter] Filters results to shipments with a scheduled pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {String} [opts.currentShipmentStatus] Filters results to shipments with the specified shipment status.
+       * @param {String} [opts.vendorShipmentIdentifier] Filters results to shipments with the specified vendor shipment identifier.
+       * @param {String} [opts.buyerReferenceNumber] Filters results to shipments with the specified buyer reference identifier.
+       * @param {String} [opts.buyerWarehouseCode] Filters results to shipments with the specified buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the shipment.
+       * @param {String} [opts.sellerWarehouseCode] Filters results to shipments with the specified vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the shipment.
        * @return {Promise<GetShipmentDetailsResponse>}
        */
     getShipmentDetailsWithHttpInfo(opts?: {
@@ -101,30 +101,30 @@ export declare class VendorShippingApi {
        * GetShipmentDetails
        * Returns the Details about Shipment, Carrier Details,  status of the shipment, container details and other details related to shipment based on the filter parameters value that you specify.  **Usage Plan:**  | Rate (requests per second) | Burst | | ---- | ---- | | 10 | 10 |  The &#x60;x-amzn-RateLimit-Limit&#x60; response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
        * @param {Object} [opts] Optional parameters
-       * @param {Number} [opts.limit] The limit to the number of records returned. Default value is 50 records.
+       * @param {Number} [opts.limit] The limit to the number of records returned. The default value is 50 records.
        * @param {String} [opts.sortOrder] Sort in ascending or descending order by purchase order creation date.
        * @param {String} [opts.nextToken] Used for pagination when there are more shipments than the specified result size limit.
-       * @param {Date} [opts.createdAfter] Get Shipment Details that became available after this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.createdBefore] Get Shipment Details that became available before this timestamp will be included in the result. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.shipmentConfirmedBefore] Get Shipment Details by passing Shipment confirmed create Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.shipmentConfirmedAfter] Get Shipment Details by passing Shipment confirmed create Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.packageLabelCreatedBefore] Get Shipment Details by passing Package label create Date by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.packageLabelCreatedAfter] Get Shipment Details by passing Package label create Date After by buyer. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.shippedBefore] Get Shipment Details by passing Shipped Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.shippedAfter] Get Shipment Details by passing Shipped Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.estimatedDeliveryBefore] Get Shipment Details by passing Estimated Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.estimatedDeliveryAfter] Get Shipment Details by passing Estimated Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.shipmentDeliveryBefore] Get Shipment Details by passing Shipment Delivery Date Before. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.shipmentDeliveryAfter] Get Shipment Details by passing Shipment Delivery Date After. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.requestedPickUpBefore] Get Shipment Details by passing Before Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.requestedPickUpAfter] Get Shipment Details by passing After Requested pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.scheduledPickUpBefore] Get Shipment Details by passing Before scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {Date} [opts.scheduledPickUpAfter] Get Shipment Details by passing After Scheduled pickup date. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
-       * @param {String} [opts.currentShipmentStatus] Get Shipment Details by passing Current shipment status.
-       * @param {String} [opts.vendorShipmentIdentifier] Get Shipment Details by passing Vendor Shipment ID
-       * @param {String} [opts.buyerReferenceNumber] Get Shipment Details by passing buyer Reference ID
-       * @param {String} [opts.buyerWarehouseCode] Get Shipping Details based on buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the Shipment.
-       * @param {String} [opts.sellerWarehouseCode] Get Shipping Details based on vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the Shipment.
+       * @param {Date} [opts.createdAfter] Filters results to shipments that became available after the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.createdBefore] Filters results to shipments that became available before the specified date-time. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.shipmentConfirmedBefore] Filters results to shipments with a confirmation date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.shipmentConfirmedAfter] Filters results to shipments with a confirmation date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.packageLabelCreatedBefore] Filters results to shipments with a buyer-created package label date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.packageLabelCreatedAfter] Filters results to shipments with a buyer-created package label date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.shippedBefore] Filters results to shipments shipped before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.shippedAfter] Filters results to shipments shipped after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.estimatedDeliveryBefore] Filters results to shipments with an estimated delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.estimatedDeliveryAfter] Filters results to shipments with an estimated delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.shipmentDeliveryBefore] Filters results to shipments with a shipment delivery date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.shipmentDeliveryAfter] Filters results to shipments with a shipment delivery date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.requestedPickUpBefore] Filters results to shipments with a requested pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.requestedPickUpAfter] Filters results to shipments with a requested pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.scheduledPickUpBefore] Filters results to shipments with a scheduled pickup date before the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {Date} [opts.scheduledPickUpAfter] Filters results to shipments with a scheduled pickup date after the specified value. Must be in &lt;a href&#x3D;&#39;https://developer-docs.amazon.com/sp-api/docs/iso-8601&#39;&gt;ISO 8601&lt;/a&gt; format.
+       * @param {String} [opts.currentShipmentStatus] Filters results to shipments with the specified shipment status.
+       * @param {String} [opts.vendorShipmentIdentifier] Filters results to shipments with the specified vendor shipment identifier.
+       * @param {String} [opts.buyerReferenceNumber] Filters results to shipments with the specified buyer reference identifier.
+       * @param {String} [opts.buyerWarehouseCode] Filters results to shipments with the specified buyer warehouse code. This value should be same as &#39;shipToParty.partyId&#39; in the shipment.
+       * @param {String} [opts.sellerWarehouseCode] Filters results to shipments with the specified vendor warehouse code. This value should be same as &#39;sellingParty.partyId&#39; in the shipment.
        * @return {Promise<GetShipmentDetailsResponse>}
        */
     getShipmentDetails(opts?: {
@@ -159,11 +159,11 @@ export declare class VendorShippingApi {
        * @param {Number} [opts.limit] The limit to the number of records returned. Default value is 50 records.
        * @param {String} [opts.sortOrder] Sort the list by shipment label creation date in ascending or descending order.
        * @param {String} [opts.nextToken] A token that you use to retrieve the next page of results. The response includes &#x60;nextToken&#x60; when the number of results exceeds the specified &#x60;pageSize&#x60; value. To get the next page of results, call the operation with this token and include the same arguments as the call that produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note that this operation can return empty pages.
-       * @param {Date} [opts.labelCreatedAfter] Shipment labels created after this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format.
-       * @param {Date} [opts.labelCreatedBefore] Shipment labels created before this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format.
-       * @param {String} [opts.buyerReferenceNumber] Get Shipment labels by passing buyer reference number.
-       * @param {String} [opts.vendorShipmentIdentifier] Get Shipment labels by passing vendor shipment identifier.
-       * @param {String} [opts.sellerWarehouseCode] Get Shipping labels based on vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment.
+       * @param {Date} [opts.labelCreatedAfter] Filters results to shipment labels created after the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
+       * @param {Date} [opts.labelCreatedBefore] Filters results to shipment labels created before the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
+       * @param {String} [opts.buyerReferenceNumber] Filters results to shipment labels with the specified buyer reference number.
+       * @param {String} [opts.vendorShipmentIdentifier] Filters results to shipment labels with the specified vendor shipment identifier.
+       * @param {String} [opts.sellerWarehouseCode] Filters results to shipment labels with the specified vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment.
        * @return {Promise<GetShipmentLabels>}
        */
     getShipmentLabelsWithHttpInfo(opts?: {
@@ -182,11 +182,11 @@ export declare class VendorShippingApi {
        * @param {Number} [opts.limit] The limit to the number of records returned. Default value is 50 records.
        * @param {String} [opts.sortOrder] Sort the list by shipment label creation date in ascending or descending order.
        * @param {String} [opts.nextToken] A token that you use to retrieve the next page of results. The response includes &#x60;nextToken&#x60; when the number of results exceeds the specified &#x60;pageSize&#x60; value. To get the next page of results, call the operation with this token and include the same arguments as the call that produced the token. To get a complete list, call this operation until &#x60;nextToken&#x60; is null. Note that this operation can return empty pages.
-       * @param {Date} [opts.labelCreatedAfter] Shipment labels created after this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format.
-       * @param {Date} [opts.labelCreatedBefore] Shipment labels created before this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format.
-       * @param {String} [opts.buyerReferenceNumber] Get Shipment labels by passing buyer reference number.
-       * @param {String} [opts.vendorShipmentIdentifier] Get Shipment labels by passing vendor shipment identifier.
-       * @param {String} [opts.sellerWarehouseCode] Get Shipping labels based on vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment.
+       * @param {Date} [opts.labelCreatedAfter] Filters results to shipment labels created after the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
+       * @param {Date} [opts.labelCreatedBefore] Filters results to shipment labels created before the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
+       * @param {String} [opts.buyerReferenceNumber] Filters results to shipment labels with the specified buyer reference number.
+       * @param {String} [opts.vendorShipmentIdentifier] Filters results to shipment labels with the specified vendor shipment identifier.
+       * @param {String} [opts.sellerWarehouseCode] Filters results to shipment labels with the specified vendor warehouse code. This value must be same as the &#x60;sellingParty.partyId&#x60; in the shipment.
        * @return {Promise<GetShipmentLabels>}
        */
     getShipmentLabels(opts?: {
@@ -215,15 +215,15 @@ export declare class VendorShippingApi {
     submitShipmentConfirmations(body: SubmitShipmentConfirmationsRequest): Promise<SubmitShipmentConfirmationsResponse>;
     /**
        * SubmitShipments
-       * Submits one or more shipment request for vendor Orders.  **Usage Plan:**  | Rate (requests per second) | Burst | | ---- | ---- | | 10 | 10 |  The &#x60;x-amzn-RateLimit-Limit&#x60; response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
-       * @param {SubmitShipments} body A request to submit shipment request.
+       * Submits one or more shipment requests for vendor orders.  **Usage Plan:**  | Rate (requests per second) | Burst | | ---- | ---- | | 10 | 10 |  The &#x60;x-amzn-RateLimit-Limit&#x60; response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
+       * @param {SubmitShipments} body A request to submit a shipment request.
        * @return {Promise<SubmitShipmentConfirmationsResponse>}
        */
     submitShipmentsWithHttpInfo(body: SubmitShipments): Promise<SubmitShipmentConfirmationsResponse>;
     /**
        * SubmitShipments
-       * Submits one or more shipment request for vendor Orders.  **Usage Plan:**  | Rate (requests per second) | Burst | | ---- | ---- | | 10 | 10 |  The &#x60;x-amzn-RateLimit-Limit&#x60; response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
-       * @param {SubmitShipments} body A request to submit shipment request.
+       * Submits one or more shipment requests for vendor orders.  **Usage Plan:**  | Rate (requests per second) | Burst | | ---- | ---- | | 10 | 10 |  The &#x60;x-amzn-RateLimit-Limit&#x60; response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).
+       * @param {SubmitShipments} body A request to submit a shipment request.
        * @return {Promise<SubmitShipmentConfirmationsResponse>}
        */
     submitShipments(body: SubmitShipments): Promise<SubmitShipmentConfirmationsResponse>;

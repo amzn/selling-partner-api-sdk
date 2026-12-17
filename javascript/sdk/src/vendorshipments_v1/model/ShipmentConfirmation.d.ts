@@ -30,8 +30,8 @@ export declare class ShipmentConfirmation {
      * A list of one or more shipment confirmations.
      * @alias module:vendorshipments_v1/model/ShipmentConfirmation
      * @class
-     * @param shipmentIdentifier {String} Unique shipment ID (not used over the last 365 days).
-     * @param shipmentConfirmationType {String} Indicates if this shipment confirmation is the initial confirmation, or intended to replace an already posted shipment confirmation. If replacing an existing shipment confirmation, be sure to provide the identical shipmentIdentifier and sellingParty information as in the previous confirmation.
+     * @param shipmentIdentifier {String} Unique shipment identifier (not used over the last 365 days).
+     * @param shipmentConfirmationType {String} Indicates if this shipment confirmation is the initial confirmation, or intended to replace an already posted shipment confirmation. If replacing an existing shipment confirmation, provide the identical `shipmentIdentifier` and `sellingParty` information as the original.
      * @param shipmentConfirmationDate {Date} Date on which the shipment confirmation was submitted.
      * @param sellingParty {PartyIdentification}
      * @param shipFromParty {PartyIdentification}

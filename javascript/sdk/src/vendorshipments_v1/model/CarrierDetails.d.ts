@@ -18,7 +18,7 @@
 export declare class CarrierDetails {
     /**
      * Constructs a new <code>CarrierDetails</code>.
-     * Indicates the carrier details and their contact informations
+     * Indicates the carrier details and their contact information.
      * @alias module:vendorshipments_v1/model/CarrierDetails
      * @class
      */

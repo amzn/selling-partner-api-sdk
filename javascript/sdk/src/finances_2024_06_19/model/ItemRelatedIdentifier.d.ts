@@ -54,6 +54,11 @@ export declare namespace ItemRelatedIdentifier {
            * @const
            */
         TRANSACTION_ID: string;
+        /**
+           * value: "INVOICE_ID"
+           * @const
+           */
+        INVOICE_ID: string;
     };
 }
 //# sourceMappingURL=ItemRelatedIdentifier.d.ts.map

@@ -20,7 +20,6 @@ export declare class ReturnItem {
     sellerReturnItemId: string;
     sellerFulfillmentOrderItemId: string;
     amazonShipmentId: string;
-    sellerReturnReasonCode: string;
     status: FulfillmentReturnItemStatus;
     statusChangedDate: Date;
     /**
@@ -31,11 +30,10 @@ export declare class ReturnItem {
      * @param sellerReturnItemId {String} An identifier the seller assigns to the return item.
      * @param sellerFulfillmentOrderItemId {String} The identifier assigned to the item by the seller when the fulfillment order was created.
      * @param amazonShipmentId {String} The identifier for the shipment that is associated with the return item.
-     * @param sellerReturnReasonCode {String} The return reason code assigned to the return item by the seller.
      * @param status {FulfillmentReturnItemStatus}
      * @param statusChangedDate {Date} Date timestamp
      */
-    constructor(sellerReturnItemId: string, sellerFulfillmentOrderItemId: string, amazonShipmentId: string, sellerReturnReasonCode: string, status: FulfillmentReturnItemStatus, statusChangedDate: Date);
+    constructor(sellerReturnItemId: string, sellerFulfillmentOrderItemId: string, amazonShipmentId: string, status: FulfillmentReturnItemStatus, statusChangedDate: Date);
     /**
      * Constructs a <code>ReturnItem</code> from a plain JavaScript object, optionally creating a new instance.
      * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.

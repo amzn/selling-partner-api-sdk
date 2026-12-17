@@ -56,7 +56,7 @@ export class Pagination {
 }
 
 /**
- * A generated string used to pass information to your next request. If NextToken is returned, pass the value of NextToken to the next request. If NextToken is not returned, there are no more shipment items to return.
+ * A generated string used to pass information to your next request. If `nextToken` is returned, pass the value of the `nextToken` to the next request. If `nextToken` is not returned, there are no more shipment items to return.
  * @member {String} nextToken
  * @type {String}
  */

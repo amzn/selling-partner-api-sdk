@@ -18,7 +18,7 @@
 export declare class SubmitShipments {
     /**
      * Constructs a new <code>SubmitShipments</code>.
-     * The request schema for the SubmitShipments operation.
+     * The request schema for the &#x60;SubmitShipments&#x60; operation.
      * @alias module:vendorshipments_v1/model/SubmitShipments
      * @class
      */

@@ -18,7 +18,7 @@
 export declare class GetShipmentLabels {
     /**
      * Constructs a new <code>GetShipmentLabels</code>.
-     * The response schema for the GetShipmentLabels operation.
+     * The errors response schema for the &#x60;GetShipmentLabels&#x60; operation.
      * @alias module:vendorshipments_v1/model/GetShipmentLabels
      * @class
      */

@@ -28,8 +28,8 @@ export declare class Shipment {
      * A list of one or more shipments with respective details.
      * @alias module:vendorshipments_v1/model/Shipment
      * @class
-     * @param vendorShipmentIdentifier {String} Unique Transportation ID created by Vendor (Should not be used over the last 365 days).
-     * @param transactionType {String} Indicates the type of transportation request (for example, `New` or `Cancel`). Each `transactionType` has a unique set of operations and there are corresponding details to be populated for each operation.
+     * @param vendorShipmentIdentifier {String} Unique transportation identifier created by the vendor (Should not be used over the last 365 days).
+     * @param transactionType {String} Indicates the type of transportation request (for example, `New` or `Cancel`). Each `transactionType` has a unique set of operations with corresponding details for each operation.
      * @param transactionDate {Date} Date on which the transportation request was submitted.
      * @param sellingParty {PartyIdentification}
      * @param shipFromParty {PartyIdentification}

@@ -22,7 +22,7 @@ import { Duration } from './Duration.js'
 export class Expiry {
   /**
    * Constructs a new <code>Expiry</code>.
-   * Expiry refers to the collection of dates required  for certain items. These could be either expiryDate or mfgDate and expiryAfterDuration. These are mandatory for perishable items.
+   * Expiry refers to the collection of dates required for certain items. These could be either expiryDate or mfgDate and expiryAfterDuration. These are mandatory for perishable items.
    * @alias module:vendorshipments_v1/model/Expiry
    * @class
    */

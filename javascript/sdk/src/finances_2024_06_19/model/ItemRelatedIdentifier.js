@@ -85,7 +85,13 @@ ItemRelatedIdentifier.ItemRelatedIdentifierNameEnum = {
      * value: "TRANSACTION_ID"
      * @const
      */
-  TRANSACTION_ID: 'TRANSACTION_ID'
+  TRANSACTION_ID: 'TRANSACTION_ID',
+
+  /**
+     * value: "INVOICE_ID"
+     * @const
+     */
+  INVOICE_ID: 'INVOICE_ID'
 }
 /**
  * Enumerated set of related item identifier names for the item.

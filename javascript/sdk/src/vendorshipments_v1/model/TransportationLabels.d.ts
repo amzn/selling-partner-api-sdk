@@ -18,7 +18,7 @@
 export declare class TransportationLabels {
     /**
      * Constructs a new <code>TransportationLabels</code>.
-     * The request schema for the GetShipmentLabels operation.
+     * The request schema for the &#x60;GetShipmentLabels&#x60; operation.
      * @alias module:vendorshipments_v1/model/TransportationLabels
      * @class
      */

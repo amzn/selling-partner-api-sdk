@@ -18,7 +18,7 @@
 export declare class SubmitShipmentConfirmationsRequest {
     /**
      * Constructs a new <code>SubmitShipmentConfirmationsRequest</code>.
-     * The request schema for the SubmitShipmentConfirmations operation.
+     * The request schema for the &#x60;SubmitShipmentConfirmations&#x60; operation.
      * @alias module:vendorshipments_v1/model/SubmitShipmentConfirmationsRequest
      * @class
      */

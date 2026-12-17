@@ -21,6 +21,8 @@ import { ItemProduct } from './ItemProduct.js'
 import { ItemPromotion } from './ItemPromotion.js'
 import { ItemTax } from './ItemTax.js'
 import { Measurement } from './Measurement.js'
+import { PaymentApplication } from './PaymentApplication.js'
+import { TradeIn } from './TradeIn.js'
 
 /**
  * The OrderItem model module.
@@ -76,6 +78,8 @@ export class OrderItem {
       if (data.hasOwnProperty('cancellation')) { obj.cancellation = ItemCancellation.constructFromObject(data.cancellation) }
       if (data.hasOwnProperty('fulfillment')) { obj.fulfillment = ItemFulfillment.constructFromObject(data.fulfillment) }
       if (data.hasOwnProperty('tax')) { obj.tax = ItemTax.constructFromObject(data.tax) }
+      if (data.hasOwnProperty('tradeIns')) { obj.tradeIns = ApiClient.convertToType(data.tradeIns, [TradeIn]) }
+      if (data.hasOwnProperty('paymentApplication')) { obj.paymentApplication = PaymentApplication.constructFromObject(data.paymentApplication) }
     }
     return obj
   }
@@ -156,3 +160,16 @@ OrderItem.prototype.fulfillment = undefined
  * @type {ItemTax}
  */
 OrderItem.prototype.tax = undefined
+
+/**
+ * Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program, where the list is empty if the customer didn't trade anything in. For orders outside of Amazon Autos, this property isn't returned.
+ * @member {TradeIn[]} tradeIns
+ * @type {TradeIn[]}
+ */
+OrderItem.prototype.tradeIns = undefined
+
+/**
+ * @member {PaymentApplication} paymentApplication
+ * @type {PaymentApplication}
+ */
+OrderItem.prototype.paymentApplication = undefined

@@ -18,7 +18,7 @@
 export declare class VendorDetails {
     /**
      * Constructs a new <code>VendorDetails</code>.
-     * Vendor Details as part of Label response.
+     * Vendor details included in the label response.
      * @alias module:vendorshipments_v1/model/VendorDetails
      * @class
      */
