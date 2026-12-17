@@ -26,7 +26,7 @@ using OpenAPIDateConverter = software.amzn.spapi.Client.OpenAPIDateConverter;
 namespace software.amzn.spapi.Model.vendor.shipments.v1
 {
     /// <summary>
-    /// The request schema for the SubmitShipmentConfirmations operation.
+    /// The request schema for the &#x60;SubmitShipmentConfirmations&#x60; operation.
     /// </summary>
     [DataContract(Name = "SubmitShipmentConfirmationsRequest")]
     public partial class SubmitShipmentConfirmationsRequest : IValidatableObject

@@ -51,7 +51,9 @@ namespace software.amzn.spapi.Model.orders.v2026_01_01
         /// <param name="cancellation">cancellation.</param>
         /// <param name="fulfillment">fulfillment.</param>
         /// <param name="tax">tax.</param>
-        public OrderItem(string orderItemId = default(string), int quantityOrdered = default(int), Measurement? measurement = default(Measurement?), List<AssociatedOrderItem>? associatedOrderItems = default(List<AssociatedOrderItem>?), List<string>? programs = default(List<string>?), ItemProduct product = default(ItemProduct), ItemProceeds? proceeds = default(ItemProceeds?), ItemExpense? expense = default(ItemExpense?), ItemPromotion? promotion = default(ItemPromotion?), ItemCancellation? cancellation = default(ItemCancellation?), ItemFulfillment? fulfillment = default(ItemFulfillment?), ItemTax? tax = default(ItemTax?))
+        /// <param name="tradeIns">Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program, where the list is empty if the customer didn&#39;t trade anything in. For orders outside of Amazon Autos, this property isn&#39;t returned..</param>
+        /// <param name="paymentApplication">paymentApplication.</param>
+        public OrderItem(string orderItemId = default(string), int quantityOrdered = default(int), Measurement? measurement = default(Measurement?), List<AssociatedOrderItem>? associatedOrderItems = default(List<AssociatedOrderItem>?), List<string>? programs = default(List<string>?), ItemProduct product = default(ItemProduct), ItemProceeds? proceeds = default(ItemProceeds?), ItemExpense? expense = default(ItemExpense?), ItemPromotion? promotion = default(ItemPromotion?), ItemCancellation? cancellation = default(ItemCancellation?), ItemFulfillment? fulfillment = default(ItemFulfillment?), ItemTax? tax = default(ItemTax?), List<TradeIn>? tradeIns = default(List<TradeIn>?), PaymentApplication? paymentApplication = default(PaymentApplication?))
         {
             // to ensure "orderItemId" is required (not null)
             if (orderItemId == null)
@@ -75,6 +77,8 @@ namespace software.amzn.spapi.Model.orders.v2026_01_01
             this.Cancellation = cancellation;
             this.Fulfillment = fulfillment;
             this.Tax = tax;
+            this.TradeIns = tradeIns;
+            this.PaymentApplication = paymentApplication;
         }
 
         /// <summary>
@@ -157,6 +161,19 @@ namespace software.amzn.spapi.Model.orders.v2026_01_01
         public ItemTax? Tax { get; set; }
 
         /// <summary>
+        /// Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program, where the list is empty if the customer didn&#39;t trade anything in. For orders outside of Amazon Autos, this property isn&#39;t returned.
+        /// </summary>
+        /// <value>Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program, where the list is empty if the customer didn&#39;t trade anything in. For orders outside of Amazon Autos, this property isn&#39;t returned.</value>
+        [DataMember(Name = "tradeIns", EmitDefaultValue = false)]
+        public List<TradeIn>? TradeIns { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PaymentApplication
+        /// </summary>
+        [DataMember(Name = "paymentApplication", EmitDefaultValue = false)]
+        public PaymentApplication? PaymentApplication { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -176,6 +193,8 @@ namespace software.amzn.spapi.Model.orders.v2026_01_01
             sb.Append("  Cancellation: ").Append(Cancellation).Append("\n");
             sb.Append("  Fulfillment: ").Append(Fulfillment).Append("\n");
             sb.Append("  Tax: ").Append(Tax).Append("\n");
+            sb.Append("  TradeIns: ").Append(TradeIns).Append("\n");
+            sb.Append("  PaymentApplication: ").Append(PaymentApplication).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

@@ -26,7 +26,7 @@ using OpenAPIDateConverter = software.amzn.spapi.Client.OpenAPIDateConverter;
 namespace software.amzn.spapi.Model.vendor.shipments.v1
 {
     /// <summary>
-    /// Vendor Details as part of Label response.
+    /// Vendor details included in the label response.
     /// </summary>
     [DataContract(Name = "VendorDetails")]
     public partial class VendorDetails : IValidatableObject
@@ -35,7 +35,7 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         /// Initializes a new instance of the <see cref="VendorDetails" /> class.
         /// </summary>
         /// <param name="sellingParty">sellingParty.</param>
-        /// <param name="vendorShipmentIdentifier">Unique vendor shipment id which is not used in last 365 days.</param>
+        /// <param name="vendorShipmentIdentifier">Unique vendor shipment ID that has not been used in the last 365 days..</param>
         public VendorDetails(PartyIdentification? sellingParty = default(PartyIdentification?), string? vendorShipmentIdentifier = default(string?))
         {
             this.SellingParty = sellingParty;
@@ -49,9 +49,9 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         public PartyIdentification? SellingParty { get; set; }
 
         /// <summary>
-        /// Unique vendor shipment id which is not used in last 365 days
+        /// Unique vendor shipment ID that has not been used in the last 365 days.
         /// </summary>
-        /// <value>Unique vendor shipment id which is not used in last 365 days</value>
+        /// <value>Unique vendor shipment ID that has not been used in the last 365 days.</value>
         [DataMember(Name = "vendorShipmentIdentifier", EmitDefaultValue = false)]
         public string? VendorShipmentIdentifier { get; set; }
 

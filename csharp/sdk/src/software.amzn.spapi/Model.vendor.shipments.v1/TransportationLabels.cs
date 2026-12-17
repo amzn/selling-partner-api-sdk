@@ -26,7 +26,7 @@ using OpenAPIDateConverter = software.amzn.spapi.Client.OpenAPIDateConverter;
 namespace software.amzn.spapi.Model.vendor.shipments.v1
 {
     /// <summary>
-    /// The request schema for the GetShipmentLabels operation.
+    /// The request schema for the &#x60;GetShipmentLabels&#x60; operation.
     /// </summary>
     [DataContract(Name = "TransportationLabels")]
     public partial class TransportationLabels : IValidatableObject
@@ -35,7 +35,7 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         /// Initializes a new instance of the <see cref="TransportationLabels" /> class.
         /// </summary>
         /// <param name="pagination">pagination.</param>
-        /// <param name="transportLabels">A list of one or more ShipmentLabels..</param>
+        /// <param name="transportLabels">A list of one or more shipment labels..</param>
         public TransportationLabels(Pagination? pagination = default(Pagination?), List<TransportLabel>? transportLabels = default(List<TransportLabel>?))
         {
             this.Pagination = pagination;
@@ -49,9 +49,9 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         public Pagination? Pagination { get; set; }
 
         /// <summary>
-        /// A list of one or more ShipmentLabels.
+        /// A list of one or more shipment labels.
         /// </summary>
-        /// <value>A list of one or more ShipmentLabels.</value>
+        /// <value>A list of one or more shipment labels.</value>
         [DataMember(Name = "transportLabels", EmitDefaultValue = false)]
         public List<TransportLabel>? TransportLabels { get; set; }
 

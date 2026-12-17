@@ -36,7 +36,7 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         /// </summary>
         /// <param name="requestedPickUp">Date on which the items can be picked up from vendor warehouse by Buyer used for WePay/Collect vendors..</param>
         /// <param name="scheduledPickUp">Date on which the items are scheduled to be picked from vendor warehouse by Buyer used for WePay/Collect vendors..</param>
-        /// <param name="carrierAssignmentDate">Date on which the carrier is being scheduled to pickup items from vendor warehouse by Byer used for WePay/Collect vendors..</param>
+        /// <param name="carrierAssignmentDate">Date on which the carrier is being scheduled to pickup items from vendor warehouse by the buyer used for WePay/Collect vendors..</param>
         public CollectFreightPickupDetails(DateTime? requestedPickUp = default(DateTime?), DateTime? scheduledPickUp = default(DateTime?), DateTime? carrierAssignmentDate = default(DateTime?))
         {
             this.RequestedPickUp = requestedPickUp;
@@ -59,9 +59,9 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         public DateTime? ScheduledPickUp { get; set; }
 
         /// <summary>
-        /// Date on which the carrier is being scheduled to pickup items from vendor warehouse by Byer used for WePay/Collect vendors.
+        /// Date on which the carrier is being scheduled to pickup items from vendor warehouse by the buyer used for WePay/Collect vendors.
         /// </summary>
-        /// <value>Date on which the carrier is being scheduled to pickup items from vendor warehouse by Byer used for WePay/Collect vendors.</value>
+        /// <value>Date on which the carrier is being scheduled to pickup items from vendor warehouse by the buyer used for WePay/Collect vendors.</value>
         [DataMember(Name = "carrierAssignmentDate", EmitDefaultValue = false)]
         public DateTime? CarrierAssignmentDate { get; set; }
 

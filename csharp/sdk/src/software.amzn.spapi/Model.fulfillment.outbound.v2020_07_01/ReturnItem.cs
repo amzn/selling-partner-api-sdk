@@ -54,7 +54,7 @@ namespace software.amzn.spapi.Model.fulfillment.outbound.v2020_07_01
         /// <param name="sellerReturnItemId">An identifier the seller assigns to the return item. (required).</param>
         /// <param name="sellerFulfillmentOrderItemId">The identifier assigned to the item by the seller when the fulfillment order was created. (required).</param>
         /// <param name="amazonShipmentId">The identifier for the shipment that is associated with the return item. (required).</param>
-        /// <param name="sellerReturnReasonCode">The return reason code assigned to the return item by the seller. (required).</param>
+        /// <param name="sellerReturnReasonCode">The return reason code assigned to the return item by the seller..</param>
         /// <param name="returnComment">An optional comment about the return item..</param>
         /// <param name="amazonReturnReasonCode">The return reason code that the Amazon fulfillment center assigned to the return item..</param>
         /// <param name="status">status (required).</param>
@@ -62,7 +62,7 @@ namespace software.amzn.spapi.Model.fulfillment.outbound.v2020_07_01
         /// <param name="returnAuthorizationId">Identifies the return authorization used to return this item. Refer to &#x60;ReturnAuthorization&#x60;..</param>
         /// <param name="returnReceivedCondition">returnReceivedCondition.</param>
         /// <param name="fulfillmentCenterId">The identifier for the Amazon fulfillment center that processed the return item..</param>
-        public ReturnItem(string sellerReturnItemId = default(string), string sellerFulfillmentOrderItemId = default(string), string amazonShipmentId = default(string), string sellerReturnReasonCode = default(string), string? returnComment = default(string?), string? amazonReturnReasonCode = default(string?), FulfillmentReturnItemStatus status = default(FulfillmentReturnItemStatus), DateTime statusChangedDate = default(DateTime), string? returnAuthorizationId = default(string?), ReturnItemDisposition? returnReceivedCondition = default(ReturnItemDisposition?), string? fulfillmentCenterId = default(string?))
+        public ReturnItem(string sellerReturnItemId = default(string), string sellerFulfillmentOrderItemId = default(string), string amazonShipmentId = default(string), string? sellerReturnReasonCode = default(string?), string? returnComment = default(string?), string? amazonReturnReasonCode = default(string?), FulfillmentReturnItemStatus status = default(FulfillmentReturnItemStatus), DateTime statusChangedDate = default(DateTime), string? returnAuthorizationId = default(string?), ReturnItemDisposition? returnReceivedCondition = default(ReturnItemDisposition?), string? fulfillmentCenterId = default(string?))
         {
             // to ensure "sellerReturnItemId" is required (not null)
             if (sellerReturnItemId == null)
@@ -82,14 +82,9 @@ namespace software.amzn.spapi.Model.fulfillment.outbound.v2020_07_01
                 throw new ArgumentNullException("amazonShipmentId is a required property for ReturnItem and cannot be null");
             }
             this.AmazonShipmentId = amazonShipmentId;
-            // to ensure "sellerReturnReasonCode" is required (not null)
-            if (sellerReturnReasonCode == null)
-            {
-                throw new ArgumentNullException("sellerReturnReasonCode is a required property for ReturnItem and cannot be null");
-            }
-            this.SellerReturnReasonCode = sellerReturnReasonCode;
             this.Status = status;
             this.StatusChangedDate = statusChangedDate;
+            this.SellerReturnReasonCode = sellerReturnReasonCode;
             this.ReturnComment = returnComment;
             this.AmazonReturnReasonCode = amazonReturnReasonCode;
             this.ReturnAuthorizationId = returnAuthorizationId;
@@ -122,8 +117,8 @@ namespace software.amzn.spapi.Model.fulfillment.outbound.v2020_07_01
         /// The return reason code assigned to the return item by the seller.
         /// </summary>
         /// <value>The return reason code assigned to the return item by the seller.</value>
-        [DataMember(Name = "sellerReturnReasonCode", IsRequired = true, EmitDefaultValue = true)]
-        public string SellerReturnReasonCode { get; set; }
+        [DataMember(Name = "sellerReturnReasonCode", EmitDefaultValue = false)]
+        public string? SellerReturnReasonCode { get; set; }
 
         /// <summary>
         /// An optional comment about the return item.

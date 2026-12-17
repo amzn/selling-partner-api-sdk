@@ -35,7 +35,7 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         /// Initializes a new instance of the <see cref="PurchaseOrders" /> class.
         /// </summary>
         /// <param name="purchaseOrderNumber">Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment..</param>
-        /// <param name="purchaseOrderDate">Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment..</param>
+        /// <param name="purchaseOrderDate">The date the purchase order was placed in ISO 8601 date-time format..</param>
         /// <param name="shipWindow">Date range in which shipment is expected for these purchase orders..</param>
         /// <param name="items">A list of the items that are associated to the PO in this transport and their associated details..</param>
         public PurchaseOrders(string? purchaseOrderNumber = default(string?), DateTime? purchaseOrderDate = default(DateTime?), string? shipWindow = default(string?), List<PurchaseOrderItems>? items = default(List<PurchaseOrderItems>?))
@@ -54,9 +54,9 @@ namespace software.amzn.spapi.Model.vendor.shipments.v1
         public string? PurchaseOrderNumber { get; set; }
 
         /// <summary>
-        /// Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment.
+        /// The date the purchase order was placed in ISO 8601 date-time format.
         /// </summary>
-        /// <value>Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment.</value>
+        /// <value>The date the purchase order was placed in ISO 8601 date-time format.</value>
         [DataMember(Name = "purchaseOrderDate", EmitDefaultValue = false)]
         public DateTime? PurchaseOrderDate { get; set; }
 

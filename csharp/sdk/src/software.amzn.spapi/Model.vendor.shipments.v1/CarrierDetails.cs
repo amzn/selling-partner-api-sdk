@@ -26,7 +26,7 @@ using OpenAPIDateConverter = software.amzn.spapi.Client.OpenAPIDateConverter;
 namespace software.amzn.spapi.Model.vendor.shipments.v1
 {
     /// <summary>
-    /// Indicates the carrier details and their contact informations
+    /// Indicates the carrier details and their contact information.
     /// </summary>
     [DataContract(Name = "CarrierDetails")]
     public partial class CarrierDetails : IValidatableObject
