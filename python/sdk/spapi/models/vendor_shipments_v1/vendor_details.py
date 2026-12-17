@@ -82,7 +82,7 @@ class VendorDetails(object):
     def vendor_shipment_identifier(self):
         """Gets the vendor_shipment_identifier of this VendorDetails.  # noqa: E501
 
-        Unique vendor shipment id which is not used in last 365 days  # noqa: E501
+        Unique vendor shipment ID that has not been used in the last 365 days.  # noqa: E501
 
         :return: The vendor_shipment_identifier of this VendorDetails.  # noqa: E501
         :rtype: str
@@ -93,7 +93,7 @@ class VendorDetails(object):
     def vendor_shipment_identifier(self, vendor_shipment_identifier):
         """Sets the vendor_shipment_identifier of this VendorDetails.
 
-        Unique vendor shipment id which is not used in last 365 days  # noqa: E501
+        Unique vendor shipment ID that has not been used in the last 365 days.  # noqa: E501
 
         :param vendor_shipment_identifier: The vendor_shipment_identifier of this VendorDetails.  # noqa: E501
         :type: str

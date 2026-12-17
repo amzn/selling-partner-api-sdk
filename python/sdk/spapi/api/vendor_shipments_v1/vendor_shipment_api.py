@@ -45,30 +45,30 @@ class VendorShipmentApi(object):
         >>> result = thread.get()
 
         :param async_req bool
-        :param int limit: The limit to the number of records returned. Default value is 50 records.
+        :param int limit: The limit to the number of records returned. The default value is 50 records.
         :param str sort_order: Sort in ascending or descending order by purchase order creation date.
         :param str next_token: Used for pagination when there are more shipments than the specified result size limit.
-        :param datetime created_after: Get Shipment Details that became available after this timestamp will be included in the result. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime created_before: Get Shipment Details that became available before this timestamp will be included in the result. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime shipment_confirmed_before: Get Shipment Details by passing Shipment confirmed create Date Before. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime shipment_confirmed_after: Get Shipment Details by passing Shipment confirmed create Date After. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime package_label_created_before: Get Shipment Details by passing Package label create Date by buyer. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime package_label_created_after: Get Shipment Details by passing Package label create Date After by buyer. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime shipped_before: Get Shipment Details by passing Shipped Date Before. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime shipped_after: Get Shipment Details by passing Shipped Date After. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime estimated_delivery_before: Get Shipment Details by passing Estimated Delivery Date Before. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime estimated_delivery_after: Get Shipment Details by passing Estimated Delivery Date After. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime shipment_delivery_before: Get Shipment Details by passing Shipment Delivery Date Before. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime shipment_delivery_after: Get Shipment Details by passing Shipment Delivery Date After. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime requested_pick_up_before: Get Shipment Details by passing Before Requested pickup date. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime requested_pick_up_after: Get Shipment Details by passing After Requested pickup date. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime scheduled_pick_up_before: Get Shipment Details by passing Before scheduled pickup date. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime scheduled_pick_up_after: Get Shipment Details by passing After Scheduled pickup date. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param str current_shipment_status: Get Shipment Details by passing Current shipment status.
-        :param str vendor_shipment_identifier: Get Shipment Details by passing Vendor Shipment ID
-        :param str buyer_reference_number: Get Shipment Details by passing buyer Reference ID
-        :param str buyer_warehouse_code: Get Shipping Details based on buyer warehouse code. This value should be same as 'shipToParty.partyId' in the Shipment.
-        :param str seller_warehouse_code: Get Shipping Details based on vendor warehouse code. This value should be same as 'sellingParty.partyId' in the Shipment.
+        :param datetime created_after: Filters results to shipments that became available after the specified date-time. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime created_before: Filters results to shipments that became available before the specified date-time. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime shipment_confirmed_before: Filters results to shipments with a confirmation date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime shipment_confirmed_after: Filters results to shipments with a confirmation date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime package_label_created_before: Filters results to shipments with a buyer-created package label date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime package_label_created_after: Filters results to shipments with a buyer-created package label date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime shipped_before: Filters results to shipments shipped before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime shipped_after: Filters results to shipments shipped after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime estimated_delivery_before: Filters results to shipments with an estimated delivery date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime estimated_delivery_after: Filters results to shipments with an estimated delivery date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime shipment_delivery_before: Filters results to shipments with a shipment delivery date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime shipment_delivery_after: Filters results to shipments with a shipment delivery date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime requested_pick_up_before: Filters results to shipments with a requested pickup date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime requested_pick_up_after: Filters results to shipments with a requested pickup date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime scheduled_pick_up_before: Filters results to shipments with a scheduled pickup date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime scheduled_pick_up_after: Filters results to shipments with a scheduled pickup date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param str current_shipment_status: Filters results to shipments with the specified shipment status.
+        :param str vendor_shipment_identifier: Filters results to shipments with the specified vendor shipment identifier.
+        :param str buyer_reference_number: Filters results to shipments with the specified buyer reference identifier.
+        :param str buyer_warehouse_code: Filters results to shipments with the specified buyer warehouse code. This value should be same as 'shipToParty.partyId' in the shipment.
+        :param str seller_warehouse_code: Filters results to shipments with the specified vendor warehouse code. This value should be same as 'sellingParty.partyId' in the shipment.
         :return: GetShipmentDetailsResponse
                  If the method is called asynchronously,
                  returns the request thread.
@@ -90,30 +90,30 @@ class VendorShipmentApi(object):
         >>> result = thread.get()
 
         :param async_req bool
-        :param int limit: The limit to the number of records returned. Default value is 50 records.
+        :param int limit: The limit to the number of records returned. The default value is 50 records.
         :param str sort_order: Sort in ascending or descending order by purchase order creation date.
         :param str next_token: Used for pagination when there are more shipments than the specified result size limit.
-        :param datetime created_after: Get Shipment Details that became available after this timestamp will be included in the result. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime created_before: Get Shipment Details that became available before this timestamp will be included in the result. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime shipment_confirmed_before: Get Shipment Details by passing Shipment confirmed create Date Before. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime shipment_confirmed_after: Get Shipment Details by passing Shipment confirmed create Date After. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime package_label_created_before: Get Shipment Details by passing Package label create Date by buyer. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime package_label_created_after: Get Shipment Details by passing Package label create Date After by buyer. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime shipped_before: Get Shipment Details by passing Shipped Date Before. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime shipped_after: Get Shipment Details by passing Shipped Date After. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime estimated_delivery_before: Get Shipment Details by passing Estimated Delivery Date Before. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime estimated_delivery_after: Get Shipment Details by passing Estimated Delivery Date After. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime shipment_delivery_before: Get Shipment Details by passing Shipment Delivery Date Before. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime shipment_delivery_after: Get Shipment Details by passing Shipment Delivery Date After. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime requested_pick_up_before: Get Shipment Details by passing Before Requested pickup date. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime requested_pick_up_after: Get Shipment Details by passing After Requested pickup date. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime scheduled_pick_up_before: Get Shipment Details by passing Before scheduled pickup date. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param datetime scheduled_pick_up_after: Get Shipment Details by passing After Scheduled pickup date. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
-        :param str current_shipment_status: Get Shipment Details by passing Current shipment status.
-        :param str vendor_shipment_identifier: Get Shipment Details by passing Vendor Shipment ID
-        :param str buyer_reference_number: Get Shipment Details by passing buyer Reference ID
-        :param str buyer_warehouse_code: Get Shipping Details based on buyer warehouse code. This value should be same as 'shipToParty.partyId' in the Shipment.
-        :param str seller_warehouse_code: Get Shipping Details based on vendor warehouse code. This value should be same as 'sellingParty.partyId' in the Shipment.
+        :param datetime created_after: Filters results to shipments that became available after the specified date-time. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime created_before: Filters results to shipments that became available before the specified date-time. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime shipment_confirmed_before: Filters results to shipments with a confirmation date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime shipment_confirmed_after: Filters results to shipments with a confirmation date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime package_label_created_before: Filters results to shipments with a buyer-created package label date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime package_label_created_after: Filters results to shipments with a buyer-created package label date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime shipped_before: Filters results to shipments shipped before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime shipped_after: Filters results to shipments shipped after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime estimated_delivery_before: Filters results to shipments with an estimated delivery date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime estimated_delivery_after: Filters results to shipments with an estimated delivery date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime shipment_delivery_before: Filters results to shipments with a shipment delivery date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime shipment_delivery_after: Filters results to shipments with a shipment delivery date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime requested_pick_up_before: Filters results to shipments with a requested pickup date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime requested_pick_up_after: Filters results to shipments with a requested pickup date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime scheduled_pick_up_before: Filters results to shipments with a scheduled pickup date before the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param datetime scheduled_pick_up_after: Filters results to shipments with a scheduled pickup date after the specified value. Must be in <a href='https://developer-docs.amazon.com/sp-api/docs/iso-8601'>ISO 8601</a> format.
+        :param str current_shipment_status: Filters results to shipments with the specified shipment status.
+        :param str vendor_shipment_identifier: Filters results to shipments with the specified vendor shipment identifier.
+        :param str buyer_reference_number: Filters results to shipments with the specified buyer reference identifier.
+        :param str buyer_warehouse_code: Filters results to shipments with the specified buyer warehouse code. This value should be same as 'shipToParty.partyId' in the shipment.
+        :param str seller_warehouse_code: Filters results to shipments with the specified vendor warehouse code. This value should be same as 'sellingParty.partyId' in the shipment.
         :return: GetShipmentDetailsResponse
                  If the method is called asynchronously,
                  returns the request thread.
@@ -235,11 +235,11 @@ class VendorShipmentApi(object):
         :param int limit: The limit to the number of records returned. Default value is 50 records.
         :param str sort_order: Sort the list by shipment label creation date in ascending or descending order.
         :param str next_token: A token that you use to retrieve the next page of results. The response includes `nextToken` when the number of results exceeds the specified `pageSize` value. To get the next page of results, call the operation with this token and include the same arguments as the call that produced the token. To get a complete list, call this operation until `nextToken` is null. Note that this operation can return empty pages.
-        :param datetime label_created_after: Shipment labels created after this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format.
-        :param datetime label_created_before: Shipment labels created before this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format.
-        :param str buyer_reference_number: Get Shipment labels by passing buyer reference number.
-        :param str vendor_shipment_identifier: Get Shipment labels by passing vendor shipment identifier.
-        :param str seller_warehouse_code: Get Shipping labels based on vendor warehouse code. This value must be same as the `sellingParty.partyId` in the shipment.
+        :param datetime label_created_after: Filters results to shipment labels created after the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
+        :param datetime label_created_before: Filters results to shipment labels created before the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
+        :param str buyer_reference_number: Filters results to shipment labels with the specified buyer reference number.
+        :param str vendor_shipment_identifier: Filters results to shipment labels with the specified vendor shipment identifier.
+        :param str seller_warehouse_code: Filters results to shipment labels with the specified vendor warehouse code. This value must be same as the `sellingParty.partyId` in the shipment.
         :return: GetShipmentLabels
                  If the method is called asynchronously,
                  returns the request thread.
@@ -264,11 +264,11 @@ class VendorShipmentApi(object):
         :param int limit: The limit to the number of records returned. Default value is 50 records.
         :param str sort_order: Sort the list by shipment label creation date in ascending or descending order.
         :param str next_token: A token that you use to retrieve the next page of results. The response includes `nextToken` when the number of results exceeds the specified `pageSize` value. To get the next page of results, call the operation with this token and include the same arguments as the call that produced the token. To get a complete list, call this operation until `nextToken` is null. Note that this operation can return empty pages.
-        :param datetime label_created_after: Shipment labels created after this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format.
-        :param datetime label_created_before: Shipment labels created before this time will be included in the result. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) datetime format.
-        :param str buyer_reference_number: Get Shipment labels by passing buyer reference number.
-        :param str vendor_shipment_identifier: Get Shipment labels by passing vendor shipment identifier.
-        :param str seller_warehouse_code: Get Shipping labels based on vendor warehouse code. This value must be same as the `sellingParty.partyId` in the shipment.
+        :param datetime label_created_after: Filters results to shipment labels created after the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
+        :param datetime label_created_before: Filters results to shipment labels created before the specified value. This field must be in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
+        :param str buyer_reference_number: Filters results to shipment labels with the specified buyer reference number.
+        :param str vendor_shipment_identifier: Filters results to shipment labels with the specified vendor shipment identifier.
+        :param str seller_warehouse_code: Filters results to shipment labels with the specified vendor warehouse code. This value must be same as the `sellingParty.partyId` in the shipment.
         :return: GetShipmentLabels
                  If the method is called asynchronously,
                  returns the request thread.
@@ -447,14 +447,14 @@ class VendorShipmentApi(object):
     def submit_shipments(self, body, **kwargs):  # noqa: E501
         """SubmitShipments  # noqa: E501
 
-        Submits one or more shipment request for vendor Orders.  **Usage Plan:**  | Rate (requests per second) | Burst | | ---- | ---- | | 10 | 10 |  The `x-amzn-RateLimit-Limit` response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).  # noqa: E501
+        Submits one or more shipment requests for vendor orders.  **Usage Plan:**  | Rate (requests per second) | Burst | | ---- | ---- | | 10 | 10 |  The `x-amzn-RateLimit-Limit` response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.submit_shipments(body, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
-        :param SubmitShipments body: A request to submit shipment request. (required)
+        :param SubmitShipments body: A request to submit a shipment request. (required)
         :return: SubmitShipmentConfirmationsResponse
                  If the method is called asynchronously,
                  returns the request thread.
@@ -469,14 +469,14 @@ class VendorShipmentApi(object):
     def submit_shipments_with_http_info(self, body, **kwargs):  # noqa: E501
         """SubmitShipments  # noqa: E501
 
-        Submits one or more shipment request for vendor Orders.  **Usage Plan:**  | Rate (requests per second) | Burst | | ---- | ---- | | 10 | 10 |  The `x-amzn-RateLimit-Limit` response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).  # noqa: E501
+        Submits one or more shipment requests for vendor orders.  **Usage Plan:**  | Rate (requests per second) | Burst | | ---- | ---- | | 10 | 10 |  The `x-amzn-RateLimit-Limit` response header returns the usage plan rate limits that were applied to the requested operation, when available. The table above indicates the default rate and burst values for this operation. Selling partners whose business demands require higher throughput may see higher rate and burst values than those shown here. For more information, see [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.submit_shipments_with_http_info(body, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
-        :param SubmitShipments body: A request to submit shipment request. (required)
+        :param SubmitShipments body: A request to submit a shipment request. (required)
         :return: SubmitShipmentConfirmationsResponse
                  If the method is called asynchronously,
                  returns the request thread.

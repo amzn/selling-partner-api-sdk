@@ -69,7 +69,7 @@ class ItemQuantity(object):
     def amount(self):
         """Gets the amount of this ItemQuantity.  # noqa: E501
 
-        Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, please provide this at the appropriate carton or pallet level.  # noqa: E501
+        Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, provide this at the appropriate carton or pallet level.  # noqa: E501
 
         :return: The amount of this ItemQuantity.  # noqa: E501
         :rtype: int
@@ -80,7 +80,7 @@ class ItemQuantity(object):
     def amount(self, amount):
         """Sets the amount of this ItemQuantity.
 
-        Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, please provide this at the appropriate carton or pallet level.  # noqa: E501
+        Amount of units shipped for a specific item at a shipment level. If the item is present only in certain cartons or pallets within the shipment, provide this at the appropriate carton or pallet level.  # noqa: E501
 
         :param amount: The amount of this ItemQuantity.  # noqa: E501
         :type: int

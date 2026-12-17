@@ -46,6 +46,7 @@ class Order(object):
         'payment': 'OrderPayment',
         'tax': 'OrderTax',
         'fulfillment': 'OrderFulfillment',
+        'pre_fulfillment': 'OrderPreFulfillment',
         'order_items': 'List[OrderItem]',
         'packages': 'List[OrderPackage]',
         'fulfillment_orders': 'List[FulfillmentOrder]',
@@ -65,12 +66,13 @@ class Order(object):
         'payment': 'payment',
         'tax': 'tax',
         'fulfillment': 'fulfillment',
+        'pre_fulfillment': 'preFulfillment',
         'order_items': 'orderItems',
         'packages': 'packages',
         'fulfillment_orders': 'fulfillmentOrders',
     }
 
-    def __init__(self, order_id=None, order_aliases=None, created_time=None, last_updated_time=None, programs=None, associated_orders=None, sales_channel=None, buyer=None, recipient=None, proceeds=None, payment=None, tax=None, fulfillment=None, order_items=None, packages=None, fulfillment_orders=None, _configuration=None):  # noqa: E501
+    def __init__(self, order_id=None, order_aliases=None, created_time=None, last_updated_time=None, programs=None, associated_orders=None, sales_channel=None, buyer=None, recipient=None, proceeds=None, payment=None, tax=None, fulfillment=None, pre_fulfillment=None, order_items=None, packages=None, fulfillment_orders=None, _configuration=None):  # noqa: E501
         """Order - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -89,6 +91,7 @@ class Order(object):
         self._payment = None
         self._tax = None
         self._fulfillment = None
+        self._pre_fulfillment = None
         self._order_items = None
         self._packages = None
         self._fulfillment_orders = None
@@ -116,6 +119,8 @@ class Order(object):
             self.tax = tax
         if fulfillment is not None:
             self.fulfillment = fulfillment
+        if pre_fulfillment is not None:
+            self.pre_fulfillment = pre_fulfillment
         self.order_items = order_items
         if packages is not None:
             self.packages = packages
@@ -224,7 +229,7 @@ class Order(object):
     def programs(self):
         """Gets the programs of this Order.  # noqa: E501
 
-        Special programs associated with this order that may affect fulfillment or customer experience.   **Possible values**: `AMAZON_BAZAAR`, `AMAZON_BUSINESS`, `AMAZON_EASY_SHIP`, `AMAZON_HAUL`, `DELIVERY_BY_AMAZON`, `FBM_SHIP_PLUS`, `INVOICE_BY_AMAZON`, `IN_STORE_PICK_UP`, `PREMIUM`, `PREORDER`, `PRIME`  # noqa: E501
+        Special programs associated with this order that may affect fulfillment or customer experience.   **Possible values**: `AMAZON_BAZAAR`, `AMAZON_BUSINESS`, `AMAZON_EASY_SHIP`, `AMAZON_GLOBAL_STORE`, `AMAZON_HAUL`, `DELIVERY_BY_AMAZON`, `FBM_SHIP_PLUS`, `INVOICE_BY_AMAZON`, `IN_STORE_PICK_UP`, `PREMIUM`, `PREORDER`, `PRIME`  # noqa: E501
 
         :return: The programs of this Order.  # noqa: E501
         :rtype: List[str]
@@ -235,7 +240,7 @@ class Order(object):
     def programs(self, programs):
         """Sets the programs of this Order.
 
-        Special programs associated with this order that may affect fulfillment or customer experience.   **Possible values**: `AMAZON_BAZAAR`, `AMAZON_BUSINESS`, `AMAZON_EASY_SHIP`, `AMAZON_HAUL`, `DELIVERY_BY_AMAZON`, `FBM_SHIP_PLUS`, `INVOICE_BY_AMAZON`, `IN_STORE_PICK_UP`, `PREMIUM`, `PREORDER`, `PRIME`  # noqa: E501
+        Special programs associated with this order that may affect fulfillment or customer experience.   **Possible values**: `AMAZON_BAZAAR`, `AMAZON_BUSINESS`, `AMAZON_EASY_SHIP`, `AMAZON_GLOBAL_STORE`, `AMAZON_HAUL`, `DELIVERY_BY_AMAZON`, `FBM_SHIP_PLUS`, `INVOICE_BY_AMAZON`, `IN_STORE_PICK_UP`, `PREMIUM`, `PREORDER`, `PRIME`  # noqa: E501
 
         :param programs: The programs of this Order.  # noqa: E501
         :type: List[str]
@@ -414,6 +419,27 @@ class Order(object):
         """
 
         self._fulfillment = fulfillment
+
+    @property
+    def pre_fulfillment(self):
+        """Gets the pre_fulfillment of this Order.  # noqa: E501
+
+
+        :return: The pre_fulfillment of this Order.  # noqa: E501
+        :rtype: OrderPreFulfillment
+        """
+        return self._pre_fulfillment
+
+    @pre_fulfillment.setter
+    def pre_fulfillment(self, pre_fulfillment):
+        """Sets the pre_fulfillment of this Order.
+
+
+        :param pre_fulfillment: The pre_fulfillment of this Order.  # noqa: E501
+        :type: OrderPreFulfillment
+        """
+
+        self._pre_fulfillment = pre_fulfillment
 
     @property
     def order_items(self):

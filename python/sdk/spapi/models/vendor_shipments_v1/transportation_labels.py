@@ -82,7 +82,7 @@ class TransportationLabels(object):
     def transport_labels(self):
         """Gets the transport_labels of this TransportationLabels.  # noqa: E501
 
-        A list of one or more ShipmentLabels.  # noqa: E501
+        A list of one or more shipment labels.  # noqa: E501
 
         :return: The transport_labels of this TransportationLabels.  # noqa: E501
         :rtype: List[TransportLabel]
@@ -93,7 +93,7 @@ class TransportationLabels(object):
     def transport_labels(self, transport_labels):
         """Sets the transport_labels of this TransportationLabels.
 
-        A list of one or more ShipmentLabels.  # noqa: E501
+        A list of one or more shipment labels.  # noqa: E501
 
         :param transport_labels: The transport_labels of this TransportationLabels.  # noqa: E501
         :type: List[TransportLabel]

@@ -45,6 +45,8 @@ class OrderItem(object):
         'cancellation': 'ItemCancellation',
         'fulfillment': 'ItemFulfillment',
         'tax': 'ItemTax',
+        'trade_ins': 'List[TradeIn]',
+        'payment_application': 'PaymentApplication',
     }
 
     attribute_map = {
@@ -60,9 +62,11 @@ class OrderItem(object):
         'cancellation': 'cancellation',
         'fulfillment': 'fulfillment',
         'tax': 'tax',
+        'trade_ins': 'tradeIns',
+        'payment_application': 'paymentApplication',
     }
 
-    def __init__(self, order_item_id=None, quantity_ordered=None, measurement=None, associated_order_items=None, programs=None, product=None, proceeds=None, expense=None, promotion=None, cancellation=None, fulfillment=None, tax=None, _configuration=None):  # noqa: E501
+    def __init__(self, order_item_id=None, quantity_ordered=None, measurement=None, associated_order_items=None, programs=None, product=None, proceeds=None, expense=None, promotion=None, cancellation=None, fulfillment=None, tax=None, trade_ins=None, payment_application=None, _configuration=None):  # noqa: E501
         """OrderItem - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -80,6 +84,8 @@ class OrderItem(object):
         self._cancellation = None
         self._fulfillment = None
         self._tax = None
+        self._trade_ins = None
+        self._payment_application = None
         self.discriminator = None
 
         self.order_item_id = order_item_id
@@ -103,6 +109,10 @@ class OrderItem(object):
             self.fulfillment = fulfillment
         if tax is not None:
             self.tax = tax
+        if trade_ins is not None:
+            self.trade_ins = trade_ins
+        if payment_application is not None:
+            self.payment_application = payment_application
 
     @property
     def order_item_id(self):
@@ -369,6 +379,50 @@ class OrderItem(object):
         """
 
         self._tax = tax
+
+    @property
+    def trade_ins(self):
+        """Gets the trade_ins of this OrderItem.  # noqa: E501
+
+        Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program, where the list is empty if the customer didn't trade anything in. For orders outside of Amazon Autos, this property isn't returned.  # noqa: E501
+
+        :return: The trade_ins of this OrderItem.  # noqa: E501
+        :rtype: List[TradeIn]
+        """
+        return self._trade_ins
+
+    @trade_ins.setter
+    def trade_ins(self, trade_ins):
+        """Sets the trade_ins of this OrderItem.
+
+        Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program, where the list is empty if the customer didn't trade anything in. For orders outside of Amazon Autos, this property isn't returned.  # noqa: E501
+
+        :param trade_ins: The trade_ins of this OrderItem.  # noqa: E501
+        :type: List[TradeIn]
+        """
+
+        self._trade_ins = trade_ins
+
+    @property
+    def payment_application(self):
+        """Gets the payment_application of this OrderItem.  # noqa: E501
+
+
+        :return: The payment_application of this OrderItem.  # noqa: E501
+        :rtype: PaymentApplication
+        """
+        return self._payment_application
+
+    @payment_application.setter
+    def payment_application(self, payment_application):
+        """Sets the payment_application of this OrderItem.
+
+
+        :param payment_application: The payment_application of this OrderItem.  # noqa: E501
+        :type: PaymentApplication
+        """
+
+        self._payment_application = payment_application
 
     def to_dict(self):
         """Returns the model properties as a dict"""

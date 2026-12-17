@@ -83,7 +83,7 @@ class CartonReferenceDetails(object):
     def carton_reference_numbers(self):
         """Gets the carton_reference_numbers of this CartonReferenceDetails.  # noqa: E501
 
-        Array of reference numbers for the carton that are part of this pallet/shipment. Please provide the cartonSequenceNumber from the 'cartons' segment to refer to that carton's details here.  # noqa: E501
+        Array of reference numbers for the cartons that are part of this pallet or shipment. Provide the `cartonSequenceNumber` from the 'cartons' segment to refer to that carton's details here.  # noqa: E501
 
         :return: The carton_reference_numbers of this CartonReferenceDetails.  # noqa: E501
         :rtype: List[str]
@@ -94,7 +94,7 @@ class CartonReferenceDetails(object):
     def carton_reference_numbers(self, carton_reference_numbers):
         """Sets the carton_reference_numbers of this CartonReferenceDetails.
 
-        Array of reference numbers for the carton that are part of this pallet/shipment. Please provide the cartonSequenceNumber from the 'cartons' segment to refer to that carton's details here.  # noqa: E501
+        Array of reference numbers for the cartons that are part of this pallet or shipment. Provide the `cartonSequenceNumber` from the 'cartons' segment to refer to that carton's details here.  # noqa: E501
 
         :param carton_reference_numbers: The carton_reference_numbers of this CartonReferenceDetails.  # noqa: E501
         :type: List[str]

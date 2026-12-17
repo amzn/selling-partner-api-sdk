@@ -56,7 +56,7 @@ class Pagination(object):
     def next_token(self):
         """Gets the next_token of this Pagination.  # noqa: E501
 
-        A generated string used to pass information to your next request. If NextToken is returned, pass the value of NextToken to the next request. If NextToken is not returned, there are no more shipment items to return.  # noqa: E501
+        A generated string used to pass information to your next request. If `nextToken` is returned, pass the value of the `nextToken` to the next request. If `nextToken` is not returned, there are no more shipment items to return.  # noqa: E501
 
         :return: The next_token of this Pagination.  # noqa: E501
         :rtype: str
@@ -67,7 +67,7 @@ class Pagination(object):
     def next_token(self, next_token):
         """Sets the next_token of this Pagination.
 
-        A generated string used to pass information to your next request. If NextToken is returned, pass the value of NextToken to the next request. If NextToken is not returned, there are no more shipment items to return.  # noqa: E501
+        A generated string used to pass information to your next request. If `nextToken` is returned, pass the value of the `nextToken` to the next request. If `nextToken` is not returned, there are no more shipment items to return.  # noqa: E501
 
         :param next_token: The next_token of this Pagination.  # noqa: E501
         :type: str

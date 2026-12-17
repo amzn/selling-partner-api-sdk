@@ -36,23 +36,29 @@ class ItemProduct(object):
         'asin': 'str',
         'title': 'str',
         'seller_sku': 'str',
+        'harmonized_system_code': 'str',
+        'country_of_origin': 'str',
         'condition': 'ItemCondition',
         'price': 'ItemPrice',
         'serial_numbers': 'List[str]',
         'customization': 'ItemCustomization',
+        'item_identifiers': 'List[ItemIdentifier]',
     }
 
     attribute_map = {
         'asin': 'asin',
         'title': 'title',
         'seller_sku': 'sellerSku',
+        'harmonized_system_code': 'harmonizedSystemCode',
+        'country_of_origin': 'countryOfOrigin',
         'condition': 'condition',
         'price': 'price',
         'serial_numbers': 'serialNumbers',
         'customization': 'customization',
+        'item_identifiers': 'itemIdentifiers',
     }
 
-    def __init__(self, asin=None, title=None, seller_sku=None, condition=None, price=None, serial_numbers=None, customization=None, _configuration=None):  # noqa: E501
+    def __init__(self, asin=None, title=None, seller_sku=None, harmonized_system_code=None, country_of_origin=None, condition=None, price=None, serial_numbers=None, customization=None, item_identifiers=None, _configuration=None):  # noqa: E501
         """ItemProduct - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -61,10 +67,13 @@ class ItemProduct(object):
         self._asin = None
         self._title = None
         self._seller_sku = None
+        self._harmonized_system_code = None
+        self._country_of_origin = None
         self._condition = None
         self._price = None
         self._serial_numbers = None
         self._customization = None
+        self._item_identifiers = None
         self.discriminator = None
 
         if asin is not None:
@@ -73,6 +82,10 @@ class ItemProduct(object):
             self.title = title
         if seller_sku is not None:
             self.seller_sku = seller_sku
+        if harmonized_system_code is not None:
+            self.harmonized_system_code = harmonized_system_code
+        if country_of_origin is not None:
+            self.country_of_origin = country_of_origin
         if condition is not None:
             self.condition = condition
         if price is not None:
@@ -81,6 +94,8 @@ class ItemProduct(object):
             self.serial_numbers = serial_numbers
         if customization is not None:
             self.customization = customization
+        if item_identifiers is not None:
+            self.item_identifiers = item_identifiers
 
     @property
     def asin(self):
@@ -150,6 +165,52 @@ class ItemProduct(object):
         """
 
         self._seller_sku = seller_sku
+
+    @property
+    def harmonized_system_code(self):
+        """Gets the harmonized_system_code of this ItemProduct.  # noqa: E501
+
+        The tariff classification for the product offer when the order was placed, in the nomenclature the order's marketplace uses: the World Customs Organization's Harmonized System (HS) or a country-specific extension of it, such as the US Harmonized Tariff Schedule (HTS) or Turkiye's GTIP. For example, 8518210000.  # noqa: E501
+
+        :return: The harmonized_system_code of this ItemProduct.  # noqa: E501
+        :rtype: str
+        """
+        return self._harmonized_system_code
+
+    @harmonized_system_code.setter
+    def harmonized_system_code(self, harmonized_system_code):
+        """Sets the harmonized_system_code of this ItemProduct.
+
+        The tariff classification for the product offer when the order was placed, in the nomenclature the order's marketplace uses: the World Customs Organization's Harmonized System (HS) or a country-specific extension of it, such as the US Harmonized Tariff Schedule (HTS) or Turkiye's GTIP. For example, 8518210000.  # noqa: E501
+
+        :param harmonized_system_code: The harmonized_system_code of this ItemProduct.  # noqa: E501
+        :type: str
+        """
+
+        self._harmonized_system_code = harmonized_system_code
+
+    @property
+    def country_of_origin(self):
+        """Gets the country_of_origin of this ItemProduct.  # noqa: E501
+
+        The country in which the product was manufactured or produced, captured from the product offer when the order was placed. An ISO 3166-1 alpha-2 country code. For example, CN.  # noqa: E501
+
+        :return: The country_of_origin of this ItemProduct.  # noqa: E501
+        :rtype: str
+        """
+        return self._country_of_origin
+
+    @country_of_origin.setter
+    def country_of_origin(self, country_of_origin):
+        """Sets the country_of_origin of this ItemProduct.
+
+        The country in which the product was manufactured or produced, captured from the product offer when the order was placed. An ISO 3166-1 alpha-2 country code. For example, CN.  # noqa: E501
+
+        :param country_of_origin: The country_of_origin of this ItemProduct.  # noqa: E501
+        :type: str
+        """
+
+        self._country_of_origin = country_of_origin
 
     @property
     def condition(self):
@@ -236,6 +297,29 @@ class ItemProduct(object):
         """
 
         self._customization = customization
+
+    @property
+    def item_identifiers(self):
+        """Gets the item_identifiers of this ItemProduct.  # noqa: E501
+
+        Additional identifiers associated with this product.  # noqa: E501
+
+        :return: The item_identifiers of this ItemProduct.  # noqa: E501
+        :rtype: List[ItemIdentifier]
+        """
+        return self._item_identifiers
+
+    @item_identifiers.setter
+    def item_identifiers(self, item_identifiers):
+        """Sets the item_identifiers of this ItemProduct.
+
+        Additional identifiers associated with this product.  # noqa: E501
+
+        :param item_identifiers: The item_identifiers of this ItemProduct.  # noqa: E501
+        :type: List[ItemIdentifier]
+        """
+
+        self._item_identifiers = item_identifiers
 
     def to_dict(self):
         """Returns the model properties as a dict"""

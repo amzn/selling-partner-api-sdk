@@ -64,7 +64,7 @@ class ContainerItem(object):
     def item_reference(self):
         """Gets the item_reference of this ContainerItem.  # noqa: E501
 
-        The reference number for the item. Please provide the itemSequenceNumber from the 'items' segment to refer to that item's details here.  # noqa: E501
+        The reference number for the item. Provide the `itemSequenceNumber` from the 'items' segment to refer to that item's details here.  # noqa: E501
 
         :return: The item_reference of this ContainerItem.  # noqa: E501
         :rtype: str
@@ -75,7 +75,7 @@ class ContainerItem(object):
     def item_reference(self, item_reference):
         """Sets the item_reference of this ContainerItem.
 
-        The reference number for the item. Please provide the itemSequenceNumber from the 'items' segment to refer to that item's details here.  # noqa: E501
+        The reference number for the item. Provide the `itemSequenceNumber` from the 'items' segment to refer to that item's details here.  # noqa: E501
 
         :param item_reference: The item_reference of this ContainerItem.  # noqa: E501
         :type: str
