@@ -64,7 +64,8 @@ class PaymentsContext implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment_type' => 'string',
         'payment_method' => 'string',
         'payment_reference' => 'string',
-        'payment_date' => '\DateTime'];
+        'payment_date' => '\DateTime',
+        'payments' => '\SpApi\Model\finances\v2024_06_19\Payment[]'];
 
     /**
      * Array of property to format mappings. Used for (de)serialization.
@@ -79,7 +80,8 @@ class PaymentsContext implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment_type' => null,
         'payment_method' => null,
         'payment_reference' => null,
-        'payment_date' => 'date-time'];
+        'payment_date' => 'date-time',
+        'payments' => null];
 
     /**
      * Array of nullable properties. Used for (de)serialization.
@@ -91,6 +93,7 @@ class PaymentsContext implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment_method' => true,
         'payment_reference' => true,
         'payment_date' => true,
+        'payments' => true,
     ];
 
     /**
@@ -111,6 +114,7 @@ class PaymentsContext implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment_method' => 'paymentMethod',
         'payment_reference' => 'paymentReference',
         'payment_date' => 'paymentDate',
+        'payments' => 'payments',
     ];
 
     /**
@@ -123,6 +127,7 @@ class PaymentsContext implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment_method' => 'setPaymentMethod',
         'payment_reference' => 'setPaymentReference',
         'payment_date' => 'setPaymentDate',
+        'payments' => 'setPayments',
     ];
 
     /**
@@ -135,6 +140,7 @@ class PaymentsContext implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment_method' => 'getPaymentMethod',
         'payment_reference' => 'getPaymentReference',
         'payment_date' => 'getPaymentDate',
+        'payments' => 'getPayments',
     ];
 
     /**
@@ -154,6 +160,7 @@ class PaymentsContext implements ModelInterface, \ArrayAccess, \JsonSerializable
         $this->setIfExists('payment_method', $data ?? [], null);
         $this->setIfExists('payment_reference', $data ?? [], null);
         $this->setIfExists('payment_date', $data ?? [], null);
+        $this->setIfExists('payments', $data ?? [], null);
     }
 
     /**
@@ -266,7 +273,7 @@ class PaymentsContext implements ModelInterface, \ArrayAccess, \JsonSerializable
     /**
      * Sets payment_type.
      *
-     * @param null|string $payment_type the type of payment
+     * @param null|string $payment_type **Deprecated.** Not returned. The type of payment.
      */
     public function setPaymentType(?string $payment_type): self
     {
@@ -296,7 +303,7 @@ class PaymentsContext implements ModelInterface, \ArrayAccess, \JsonSerializable
     /**
      * Sets payment_method.
      *
-     * @param null|string $payment_method the method of payment
+     * @param null|string $payment_method **Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.
      */
     public function setPaymentMethod(?string $payment_method): self
     {
@@ -326,7 +333,7 @@ class PaymentsContext implements ModelInterface, \ArrayAccess, \JsonSerializable
     /**
      * Sets payment_reference.
      *
-     * @param null|string $payment_reference the reference number of the payment
+     * @param null|string $payment_reference **Deprecated.** Not returned. The reference number of the payment.
      */
     public function setPaymentReference(?string $payment_reference): self
     {
@@ -371,6 +378,36 @@ class PaymentsContext implements ModelInterface, \ArrayAccess, \JsonSerializable
             }
         }
         $this->container['payment_date'] = $payment_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets payments.
+     */
+    public function getPayments(): ?array
+    {
+        return $this->container['payments'];
+    }
+
+    /**
+     * Sets payments.
+     *
+     * @param null|array $payments The payment instruments that were charged for the transaction. There is one entry per instrument.
+     */
+    public function setPayments(?array $payments): self
+    {
+        if (is_null($payments)) {
+            array_push($this->openAPINullablesSetToNull, 'payments');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('payments', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['payments'] = $payments;
 
         return $this;
     }
