@@ -36,15 +36,19 @@ class AmazonPayContext(object):
         'store_name': 'str',
         'order_type': 'str',
         'channel': 'str',
+        'seller_store_name': 'str',
+        'provider_id': 'str',
     }
 
     attribute_map = {
         'store_name': 'storeName',
         'order_type': 'orderType',
         'channel': 'channel',
+        'seller_store_name': 'sellerStoreName',
+        'provider_id': 'providerId',
     }
 
-    def __init__(self, store_name=None, order_type=None, channel=None, _configuration=None):  # noqa: E501
+    def __init__(self, store_name=None, order_type=None, channel=None, seller_store_name=None, provider_id=None, _configuration=None):  # noqa: E501
         """AmazonPayContext - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -53,6 +57,8 @@ class AmazonPayContext(object):
         self._store_name = None
         self._order_type = None
         self._channel = None
+        self._seller_store_name = None
+        self._provider_id = None
         self.discriminator = None
 
         if store_name is not None:
@@ -61,12 +67,16 @@ class AmazonPayContext(object):
             self.order_type = order_type
         if channel is not None:
             self.channel = channel
+        if seller_store_name is not None:
+            self.seller_store_name = seller_store_name
+        if provider_id is not None:
+            self.provider_id = provider_id
 
     @property
     def store_name(self):
         """Gets the store_name of this AmazonPayContext.  # noqa: E501
 
-        The name of the store that is related to the transaction.  # noqa: E501
+        **Deprecated.** Not returned. Use `sellerStoreName`. The name of the store that is related to the transaction.  # noqa: E501
 
         :return: The store_name of this AmazonPayContext.  # noqa: E501
         :rtype: str
@@ -77,7 +87,7 @@ class AmazonPayContext(object):
     def store_name(self, store_name):
         """Sets the store_name of this AmazonPayContext.
 
-        The name of the store that is related to the transaction.  # noqa: E501
+        **Deprecated.** Not returned. Use `sellerStoreName`. The name of the store that is related to the transaction.  # noqa: E501
 
         :param store_name: The store_name of this AmazonPayContext.  # noqa: E501
         :type: str
@@ -89,7 +99,7 @@ class AmazonPayContext(object):
     def order_type(self):
         """Gets the order_type of this AmazonPayContext.  # noqa: E501
 
-        The order type of the transaction.  # noqa: E501
+        **Deprecated.** Not returned. The order type of the transaction.  # noqa: E501
 
         :return: The order_type of this AmazonPayContext.  # noqa: E501
         :rtype: str
@@ -100,7 +110,7 @@ class AmazonPayContext(object):
     def order_type(self, order_type):
         """Sets the order_type of this AmazonPayContext.
 
-        The order type of the transaction.  # noqa: E501
+        **Deprecated.** Not returned. The order type of the transaction.  # noqa: E501
 
         :param order_type: The order_type of this AmazonPayContext.  # noqa: E501
         :type: str
@@ -112,7 +122,7 @@ class AmazonPayContext(object):
     def channel(self):
         """Gets the channel of this AmazonPayContext.  # noqa: E501
 
-        The channel of the transaction. For example: `MFN`.  # noqa: E501
+        The sales channel for the transaction.  # noqa: E501
 
         :return: The channel of this AmazonPayContext.  # noqa: E501
         :rtype: str
@@ -123,13 +133,59 @@ class AmazonPayContext(object):
     def channel(self, channel):
         """Sets the channel of this AmazonPayContext.
 
-        The channel of the transaction. For example: `MFN`.  # noqa: E501
+        The sales channel for the transaction.  # noqa: E501
 
         :param channel: The channel of this AmazonPayContext.  # noqa: E501
         :type: str
         """
 
         self._channel = channel
+
+    @property
+    def seller_store_name(self):
+        """Gets the seller_store_name of this AmazonPayContext.  # noqa: E501
+
+        The seller's store name where the payment event occurred.  # noqa: E501
+
+        :return: The seller_store_name of this AmazonPayContext.  # noqa: E501
+        :rtype: str
+        """
+        return self._seller_store_name
+
+    @seller_store_name.setter
+    def seller_store_name(self, seller_store_name):
+        """Sets the seller_store_name of this AmazonPayContext.
+
+        The seller's store name where the payment event occurred.  # noqa: E501
+
+        :param seller_store_name: The seller_store_name of this AmazonPayContext.  # noqa: E501
+        :type: str
+        """
+
+        self._seller_store_name = seller_store_name
+
+    @property
+    def provider_id(self):
+        """Gets the provider_id of this AmazonPayContext.  # noqa: E501
+
+        The Amazon-defined identifier of the solution provider.  # noqa: E501
+
+        :return: The provider_id of this AmazonPayContext.  # noqa: E501
+        :rtype: str
+        """
+        return self._provider_id
+
+    @provider_id.setter
+    def provider_id(self, provider_id):
+        """Sets the provider_id of this AmazonPayContext.
+
+        The Amazon-defined identifier of the solution provider.  # noqa: E501
+
+        :param provider_id: The provider_id of this AmazonPayContext.  # noqa: E501
+        :type: str
+        """
+
+        self._provider_id = provider_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

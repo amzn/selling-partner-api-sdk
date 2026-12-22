@@ -13,6 +13,7 @@
 """  # noqa: E501
 
 # import models into model package
+from spapi.models.finances_v2024_06_19.adjustment_context import AdjustmentContext
 from spapi.models.finances_v2024_06_19.amazon_pay_context import AmazonPayContext
 from spapi.models.finances_v2024_06_19.balance import Balance
 from spapi.models.finances_v2024_06_19.breakdown import Breakdown
@@ -27,9 +28,14 @@ from spapi.models.finances_v2024_06_19.item_related_identifier import ItemRelate
 from spapi.models.finances_v2024_06_19.list_balances_response import ListBalancesResponse
 from spapi.models.finances_v2024_06_19.list_transactions_response import ListTransactionsResponse
 from spapi.models.finances_v2024_06_19.marketplace_details import MarketplaceDetails
+from spapi.models.finances_v2024_06_19.order_context import OrderContext
 from spapi.models.finances_v2024_06_19.partner_metadata import PartnerMetadata
+from spapi.models.finances_v2024_06_19.payment import Payment
 from spapi.models.finances_v2024_06_19.payments_context import PaymentsContext
 from spapi.models.finances_v2024_06_19.product_context import ProductContext
+from spapi.models.finances_v2024_06_19.promotion import Promotion
+from spapi.models.finances_v2024_06_19.promotion_context import PromotionContext
+from spapi.models.finances_v2024_06_19.promotion_details import PromotionDetails
 from spapi.models.finances_v2024_06_19.related_identifier import RelatedIdentifier
 from spapi.models.finances_v2024_06_19.selling_partner_metadata import SellingPartnerMetadata
 from spapi.models.finances_v2024_06_19.summary import Summary

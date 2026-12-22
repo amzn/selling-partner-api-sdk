@@ -77,7 +77,7 @@ class ItemRelatedIdentifier(object):
         :param item_related_identifier_name: The item_related_identifier_name of this ItemRelatedIdentifier.  # noqa: E501
         :type: str
         """
-        allowed_values = ["ORDER_ADJUSTMENT_ITEM_ID", "COUPON_ID", "REMOVAL_SHIPMENT_ITEM_ID", "TRANSACTION_ID", "INVOICE_ID"]  # noqa: E501
+        allowed_values = ["ORDER_ADJUSTMENT_ITEM_ID", "COUPON_ID", "REMOVAL_SHIPMENT_ITEM_ID", "TRANSACTION_ID"]  # noqa: E501
         if (self._configuration.client_side_validation and
                 item_related_identifier_name not in allowed_values):
             raise ValueError(

@@ -36,6 +36,8 @@ class Context(object):
         'store_name': 'str',
         'order_type': 'str',
         'channel': 'str',
+        'seller_store_name': 'str',
+        'provider_id': 'str',
         'asin': 'str',
         'sku': 'str',
         'quantity_shipped': 'int',
@@ -44,10 +46,17 @@ class Context(object):
         'payment_method': 'str',
         'payment_reference': 'str',
         'payment_date': 'datetime',
+        'payments': 'List[Payment]',
         'deferral_reason': 'str',
         'maturity_date': 'datetime',
         'start_time': 'datetime',
         'end_time': 'datetime',
+        'promotions': 'List[Promotion]',
+        'adjustment_id': 'str',
+        'claim_id': 'str',
+        'reason_code': 'str',
+        'reason_description': 'str',
+        'seller_order_id': 'str',
         'context_type': 'str',
     }
 
@@ -55,6 +64,8 @@ class Context(object):
         'store_name': 'storeName',
         'order_type': 'orderType',
         'channel': 'channel',
+        'seller_store_name': 'sellerStoreName',
+        'provider_id': 'providerId',
         'asin': 'asin',
         'sku': 'sku',
         'quantity_shipped': 'quantityShipped',
@@ -63,14 +74,21 @@ class Context(object):
         'payment_method': 'paymentMethod',
         'payment_reference': 'paymentReference',
         'payment_date': 'paymentDate',
+        'payments': 'payments',
         'deferral_reason': 'deferralReason',
         'maturity_date': 'maturityDate',
         'start_time': 'startTime',
         'end_time': 'endTime',
+        'promotions': 'promotions',
+        'adjustment_id': 'adjustmentId',
+        'claim_id': 'claimId',
+        'reason_code': 'reasonCode',
+        'reason_description': 'reasonDescription',
+        'seller_order_id': 'sellerOrderId',
         'context_type': 'contextType',
     }
 
-    def __init__(self, store_name=None, order_type=None, channel=None, asin=None, sku=None, quantity_shipped=None, fulfillment_network=None, payment_type=None, payment_method=None, payment_reference=None, payment_date=None, deferral_reason=None, maturity_date=None, start_time=None, end_time=None, context_type=None, _configuration=None):  # noqa: E501
+    def __init__(self, store_name=None, order_type=None, channel=None, seller_store_name=None, provider_id=None, asin=None, sku=None, quantity_shipped=None, fulfillment_network=None, payment_type=None, payment_method=None, payment_reference=None, payment_date=None, payments=None, deferral_reason=None, maturity_date=None, start_time=None, end_time=None, promotions=None, adjustment_id=None, claim_id=None, reason_code=None, reason_description=None, seller_order_id=None, context_type=None, _configuration=None):  # noqa: E501
         """Context - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -79,6 +97,8 @@ class Context(object):
         self._store_name = None
         self._order_type = None
         self._channel = None
+        self._seller_store_name = None
+        self._provider_id = None
         self._asin = None
         self._sku = None
         self._quantity_shipped = None
@@ -87,10 +107,17 @@ class Context(object):
         self._payment_method = None
         self._payment_reference = None
         self._payment_date = None
+        self._payments = None
         self._deferral_reason = None
         self._maturity_date = None
         self._start_time = None
         self._end_time = None
+        self._promotions = None
+        self._adjustment_id = None
+        self._claim_id = None
+        self._reason_code = None
+        self._reason_description = None
+        self._seller_order_id = None
         self._context_type = None
         self.discriminator = None
 
@@ -100,6 +127,10 @@ class Context(object):
             self.order_type = order_type
         if channel is not None:
             self.channel = channel
+        if seller_store_name is not None:
+            self.seller_store_name = seller_store_name
+        if provider_id is not None:
+            self.provider_id = provider_id
         if asin is not None:
             self.asin = asin
         if sku is not None:
@@ -116,6 +147,8 @@ class Context(object):
             self.payment_reference = payment_reference
         if payment_date is not None:
             self.payment_date = payment_date
+        if payments is not None:
+            self.payments = payments
         if deferral_reason is not None:
             self.deferral_reason = deferral_reason
         if maturity_date is not None:
@@ -124,6 +157,18 @@ class Context(object):
             self.start_time = start_time
         if end_time is not None:
             self.end_time = end_time
+        if promotions is not None:
+            self.promotions = promotions
+        if adjustment_id is not None:
+            self.adjustment_id = adjustment_id
+        if claim_id is not None:
+            self.claim_id = claim_id
+        if reason_code is not None:
+            self.reason_code = reason_code
+        if reason_description is not None:
+            self.reason_description = reason_description
+        if seller_order_id is not None:
+            self.seller_order_id = seller_order_id
         self.context_type = context_type
 
     @property
@@ -160,7 +205,7 @@ class Context(object):
     def order_type(self):
         """Gets the order_type of this Context.  # noqa: E501
 
-        The order type of the transaction.  # noqa: E501
+        **Deprecated.** Not returned. The order type of the transaction.  # noqa: E501
 
         :return: The order_type of this Context.  # noqa: E501
         :rtype: str
@@ -171,7 +216,7 @@ class Context(object):
     def order_type(self, order_type):
         """Sets the order_type of this Context.
 
-        The order type of the transaction.  # noqa: E501
+        **Deprecated.** Not returned. The order type of the transaction.  # noqa: E501
 
         :param order_type: The order_type of this Context.  # noqa: E501
         :type: str
@@ -183,7 +228,7 @@ class Context(object):
     def channel(self):
         """Gets the channel of this Context.  # noqa: E501
 
-        The channel of the transaction. For example: `MFN`.  # noqa: E501
+        The sales channel for the transaction.  # noqa: E501
 
         :return: The channel of this Context.  # noqa: E501
         :rtype: str
@@ -194,13 +239,59 @@ class Context(object):
     def channel(self, channel):
         """Sets the channel of this Context.
 
-        The channel of the transaction. For example: `MFN`.  # noqa: E501
+        The sales channel for the transaction.  # noqa: E501
 
         :param channel: The channel of this Context.  # noqa: E501
         :type: str
         """
 
         self._channel = channel
+
+    @property
+    def seller_store_name(self):
+        """Gets the seller_store_name of this Context.  # noqa: E501
+
+        The seller's store name where the payment event occurred.  # noqa: E501
+
+        :return: The seller_store_name of this Context.  # noqa: E501
+        :rtype: str
+        """
+        return self._seller_store_name
+
+    @seller_store_name.setter
+    def seller_store_name(self, seller_store_name):
+        """Sets the seller_store_name of this Context.
+
+        The seller's store name where the payment event occurred.  # noqa: E501
+
+        :param seller_store_name: The seller_store_name of this Context.  # noqa: E501
+        :type: str
+        """
+
+        self._seller_store_name = seller_store_name
+
+    @property
+    def provider_id(self):
+        """Gets the provider_id of this Context.  # noqa: E501
+
+        The Amazon-defined identifier of the solution provider.  # noqa: E501
+
+        :return: The provider_id of this Context.  # noqa: E501
+        :rtype: str
+        """
+        return self._provider_id
+
+    @provider_id.setter
+    def provider_id(self, provider_id):
+        """Sets the provider_id of this Context.
+
+        The Amazon-defined identifier of the solution provider.  # noqa: E501
+
+        :param provider_id: The provider_id of this Context.  # noqa: E501
+        :type: str
+        """
+
+        self._provider_id = provider_id
 
     @property
     def asin(self):
@@ -298,7 +389,7 @@ class Context(object):
     def payment_type(self):
         """Gets the payment_type of this Context.  # noqa: E501
 
-        The type of payment.  # noqa: E501
+        **Deprecated.** Not returned. The type of payment.  # noqa: E501
 
         :return: The payment_type of this Context.  # noqa: E501
         :rtype: str
@@ -309,7 +400,7 @@ class Context(object):
     def payment_type(self, payment_type):
         """Sets the payment_type of this Context.
 
-        The type of payment.  # noqa: E501
+        **Deprecated.** Not returned. The type of payment.  # noqa: E501
 
         :param payment_type: The payment_type of this Context.  # noqa: E501
         :type: str
@@ -321,7 +412,7 @@ class Context(object):
     def payment_method(self):
         """Gets the payment_method of this Context.  # noqa: E501
 
-        The method of payment.  # noqa: E501
+        **Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.  # noqa: E501
 
         :return: The payment_method of this Context.  # noqa: E501
         :rtype: str
@@ -332,7 +423,7 @@ class Context(object):
     def payment_method(self, payment_method):
         """Sets the payment_method of this Context.
 
-        The method of payment.  # noqa: E501
+        **Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.  # noqa: E501
 
         :param payment_method: The payment_method of this Context.  # noqa: E501
         :type: str
@@ -344,7 +435,7 @@ class Context(object):
     def payment_reference(self):
         """Gets the payment_reference of this Context.  # noqa: E501
 
-        The reference number of the payment.  # noqa: E501
+        **Deprecated.** Not returned. The reference number of the payment.  # noqa: E501
 
         :return: The payment_reference of this Context.  # noqa: E501
         :rtype: str
@@ -355,7 +446,7 @@ class Context(object):
     def payment_reference(self, payment_reference):
         """Sets the payment_reference of this Context.
 
-        The reference number of the payment.  # noqa: E501
+        **Deprecated.** Not returned. The reference number of the payment.  # noqa: E501
 
         :param payment_reference: The payment_reference of this Context.  # noqa: E501
         :type: str
@@ -385,6 +476,29 @@ class Context(object):
         """
 
         self._payment_date = payment_date
+
+    @property
+    def payments(self):
+        """Gets the payments of this Context.  # noqa: E501
+
+        The payment instruments that were charged for the transaction. There is one entry per instrument.  # noqa: E501
+
+        :return: The payments of this Context.  # noqa: E501
+        :rtype: List[Payment]
+        """
+        return self._payments
+
+    @payments.setter
+    def payments(self, payments):
+        """Sets the payments of this Context.
+
+        The payment instruments that were charged for the transaction. There is one entry per instrument.  # noqa: E501
+
+        :param payments: The payments of this Context.  # noqa: E501
+        :type: List[Payment]
+        """
+
+        self._payments = payments
 
     @property
     def deferral_reason(self):
@@ -477,6 +591,144 @@ class Context(object):
         """
 
         self._end_time = end_time
+
+    @property
+    def promotions(self):
+        """Gets the promotions of this Context.  # noqa: E501
+
+        The promotions that are applied, with their details.  # noqa: E501
+
+        :return: The promotions of this Context.  # noqa: E501
+        :rtype: List[Promotion]
+        """
+        return self._promotions
+
+    @promotions.setter
+    def promotions(self, promotions):
+        """Sets the promotions of this Context.
+
+        The promotions that are applied, with their details.  # noqa: E501
+
+        :param promotions: The promotions of this Context.  # noqa: E501
+        :type: List[Promotion]
+        """
+
+        self._promotions = promotions
+
+    @property
+    def adjustment_id(self):
+        """Gets the adjustment_id of this Context.  # noqa: E501
+
+        The identifier of the adjustment or reimbursement.  # noqa: E501
+
+        :return: The adjustment_id of this Context.  # noqa: E501
+        :rtype: str
+        """
+        return self._adjustment_id
+
+    @adjustment_id.setter
+    def adjustment_id(self, adjustment_id):
+        """Sets the adjustment_id of this Context.
+
+        The identifier of the adjustment or reimbursement.  # noqa: E501
+
+        :param adjustment_id: The adjustment_id of this Context.  # noqa: E501
+        :type: str
+        """
+
+        self._adjustment_id = adjustment_id
+
+    @property
+    def claim_id(self):
+        """Gets the claim_id of this Context.  # noqa: E501
+
+        The identifier of the claim that led to the reimbursement, such as a SAFE-T claim or an Amazon Shipping claim.  # noqa: E501
+
+        :return: The claim_id of this Context.  # noqa: E501
+        :rtype: str
+        """
+        return self._claim_id
+
+    @claim_id.setter
+    def claim_id(self, claim_id):
+        """Sets the claim_id of this Context.
+
+        The identifier of the claim that led to the reimbursement, such as a SAFE-T claim or an Amazon Shipping claim.  # noqa: E501
+
+        :param claim_id: The claim_id of this Context.  # noqa: E501
+        :type: str
+        """
+
+        self._claim_id = claim_id
+
+    @property
+    def reason_code(self):
+        """Gets the reason_code of this Context.  # noqa: E501
+
+        The reason code for the adjustment.  # noqa: E501
+
+        :return: The reason_code of this Context.  # noqa: E501
+        :rtype: str
+        """
+        return self._reason_code
+
+    @reason_code.setter
+    def reason_code(self, reason_code):
+        """Sets the reason_code of this Context.
+
+        The reason code for the adjustment.  # noqa: E501
+
+        :param reason_code: The reason_code of this Context.  # noqa: E501
+        :type: str
+        """
+
+        self._reason_code = reason_code
+
+    @property
+    def reason_description(self):
+        """Gets the reason_description of this Context.  # noqa: E501
+
+        The description of the reason code.  # noqa: E501
+
+        :return: The reason_description of this Context.  # noqa: E501
+        :rtype: str
+        """
+        return self._reason_description
+
+    @reason_description.setter
+    def reason_description(self, reason_description):
+        """Sets the reason_description of this Context.
+
+        The description of the reason code.  # noqa: E501
+
+        :param reason_description: The reason_description of this Context.  # noqa: E501
+        :type: str
+        """
+
+        self._reason_description = reason_description
+
+    @property
+    def seller_order_id(self):
+        """Gets the seller_order_id of this Context.  # noqa: E501
+
+        The order identifier that the seller assigned to the order.  # noqa: E501
+
+        :return: The seller_order_id of this Context.  # noqa: E501
+        :rtype: str
+        """
+        return self._seller_order_id
+
+    @seller_order_id.setter
+    def seller_order_id(self, seller_order_id):
+        """Sets the seller_order_id of this Context.
+
+        The order identifier that the seller assigned to the order.  # noqa: E501
+
+        :param seller_order_id: The seller_order_id of this Context.  # noqa: E501
+        :type: str
+        """
+
+        self._seller_order_id = seller_order_id
 
     @property
     def context_type(self):
