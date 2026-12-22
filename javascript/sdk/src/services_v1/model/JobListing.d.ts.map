@@ -1,1 +1,1 @@
-{"version":3,"file":"JobListing.d.ts","sourceRoot":"","sources":["JobListing.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAKH;;;;GAIG;AACH,qBAAa,UAAU;IACrB;;;;;OAKG;IACH,cACC;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,UAG0B,GAFzB,UAAU,CAsBrB;CACF"}
+{"version":3,"file":"JobListing.d.ts","sources":["JobListing.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAKH;;;;GAIG;AACH,qBAAa,UAAU;IACrB;;;;;OAKG;IACH,cACC;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,UAG0B,GAFzB,UAAU,CAsBrB;CACF"}

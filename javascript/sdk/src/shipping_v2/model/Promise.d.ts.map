@@ -1,1 +1,1 @@
-{"version":3,"file":"Promise.d.ts","sourceRoot":"","sources":["Promise.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAKH;;;;GAIG;AACH,qBAAa,OAAO;IAClB;;;;;OAKG;IACH,cACC;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,OAG0B,GAFzB,OAAO,CAoBlB;CACF"}
+{"version":3,"file":"Promise.d.ts","sources":["Promise.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAKH;;;;GAIG;AACH,qBAAa,OAAO;IAClB;;;;;OAKG;IACH,cACC;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,OAG0B,GAFzB,OAAO,CAoBlB;CACF"}

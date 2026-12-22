@@ -12,6 +12,7 @@
  */
 
 import { ApiClient } from '../ApiClient.js'
+import { Payment } from './Payment.js'
 
 /**
  * The PaymentsContext model module.
@@ -53,27 +54,28 @@ export class PaymentsContext {
       if (data.hasOwnProperty('paymentMethod')) { obj.paymentMethod = ApiClient.convertToType(data.paymentMethod, 'String') }
       if (data.hasOwnProperty('paymentReference')) { obj.paymentReference = ApiClient.convertToType(data.paymentReference, 'String') }
       if (data.hasOwnProperty('paymentDate')) { obj.paymentDate = ApiClient.convertToType(data.paymentDate, 'Date') }
+      if (data.hasOwnProperty('payments')) { obj.payments = ApiClient.convertToType(data.payments, [Payment]) }
     }
     return obj
   }
 }
 
 /**
- * The type of payment.
+ * **Deprecated.** Not returned. The type of payment.
  * @member {String} paymentType
  * @type {String}
  */
 PaymentsContext.prototype.paymentType = undefined
 
 /**
- * The method of payment.
+ * **Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.
  * @member {String} paymentMethod
  * @type {String}
  */
 PaymentsContext.prototype.paymentMethod = undefined
 
 /**
- * The reference number of the payment.
+ * **Deprecated.** Not returned. The reference number of the payment.
  * @member {String} paymentReference
  * @type {String}
  */
@@ -85,3 +87,10 @@ PaymentsContext.prototype.paymentReference = undefined
  * @type {Date}
  */
 PaymentsContext.prototype.paymentDate = undefined
+
+/**
+ * The payment instruments that were charged for the transaction. There is one entry per instrument.
+ * @member {Payment[]} payments
+ * @type {Payment[]}
+ */
+PaymentsContext.prototype.payments = undefined

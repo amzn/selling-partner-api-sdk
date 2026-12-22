@@ -52,28 +52,44 @@ export class AmazonPayContext {
       if (data.hasOwnProperty('storeName')) { obj.storeName = ApiClient.convertToType(data.storeName, 'String') }
       if (data.hasOwnProperty('orderType')) { obj.orderType = ApiClient.convertToType(data.orderType, 'String') }
       if (data.hasOwnProperty('channel')) { obj.channel = ApiClient.convertToType(data.channel, 'String') }
+      if (data.hasOwnProperty('sellerStoreName')) { obj.sellerStoreName = ApiClient.convertToType(data.sellerStoreName, 'String') }
+      if (data.hasOwnProperty('providerId')) { obj.providerId = ApiClient.convertToType(data.providerId, 'String') }
     }
     return obj
   }
 }
 
 /**
- * The name of the store that is related to the transaction.
+ * **Deprecated.** Not returned. Use `sellerStoreName`. The name of the store that is related to the transaction.
  * @member {String} storeName
  * @type {String}
  */
 AmazonPayContext.prototype.storeName = undefined
 
 /**
- * The order type of the transaction.
+ * **Deprecated.** Not returned. The order type of the transaction.
  * @member {String} orderType
  * @type {String}
  */
 AmazonPayContext.prototype.orderType = undefined
 
 /**
- * The channel of the transaction. For example: `MFN`.
+ * The sales channel for the transaction.
  * @member {String} channel
  * @type {String}
  */
 AmazonPayContext.prototype.channel = undefined
+
+/**
+ * The seller's store name where the payment event occurred.
+ * @member {String} sellerStoreName
+ * @type {String}
+ */
+AmazonPayContext.prototype.sellerStoreName = undefined
+
+/**
+ * The Amazon-defined identifier of the solution provider.
+ * @member {String} providerId
+ * @type {String}
+ */
+AmazonPayContext.prototype.providerId = undefined

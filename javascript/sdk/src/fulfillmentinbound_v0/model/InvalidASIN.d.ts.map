@@ -1,1 +1,1 @@
-{"version":3,"file":"InvalidASIN.d.ts","sourceRoot":"","sources":["InvalidASIN.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAKH;;;;GAIG;AACH,qBAAa,WAAW;IACtB;;;;;OAKG;IACH,cACC;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,WAG0B,GAFzB,WAAW,CAoBtB;CACF"}
+{"version":3,"file":"InvalidASIN.d.ts","sources":["InvalidASIN.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAKH;;;;GAIG;AACH,qBAAa,WAAW;IACtB;;;;;OAKG;IACH,cACC;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,WAG0B,GAFzB,WAAW,CAoBtB;CACF"}

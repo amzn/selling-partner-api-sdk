@@ -11,6 +11,7 @@
  *
  */
 import { ApiClient } from './ApiClient.js';
+import { AdjustmentContext } from './model/AdjustmentContext.js';
 import { AmazonPayContext } from './model/AmazonPayContext.js';
 import { Balance } from './model/Balance.js';
 import { Breakdown } from './model/Breakdown.js';
@@ -25,9 +26,14 @@ import { ItemRelatedIdentifier } from './model/ItemRelatedIdentifier.js';
 import { ListBalancesResponse } from './model/ListBalancesResponse.js';
 import { ListTransactionsResponse } from './model/ListTransactionsResponse.js';
 import { MarketplaceDetails } from './model/MarketplaceDetails.js';
+import { OrderContext } from './model/OrderContext.js';
 import { PartnerMetadata } from './model/PartnerMetadata.js';
+import { Payment } from './model/Payment.js';
 import { PaymentsContext } from './model/PaymentsContext.js';
 import { ProductContext } from './model/ProductContext.js';
+import { Promotion } from './model/Promotion.js';
+import { PromotionContext } from './model/PromotionContext.js';
+import { PromotionDetails } from './model/PromotionDetails.js';
 import { RelatedIdentifier } from './model/RelatedIdentifier.js';
 import { SellingPartnerMetadata } from './model/SellingPartnerMetadata.js';
 import { Summary } from './model/Summary.js';
@@ -48,6 +54,11 @@ export {
    * @property {module:finances_2024_06_19/ApiClient}
    */
 ApiClient, 
+/**
+   * The AdjustmentContext model constructor.
+   * @property {module:finances_2024_06_19/model/AdjustmentContext}
+   */
+AdjustmentContext, 
 /**
    * The AmazonPayContext model constructor.
    * @property {module:finances_2024_06_19/model/AmazonPayContext}
@@ -119,10 +130,20 @@ ListTransactionsResponse,
    */
 MarketplaceDetails, 
 /**
+   * The OrderContext model constructor.
+   * @property {module:finances_2024_06_19/model/OrderContext}
+   */
+OrderContext, 
+/**
    * The PartnerMetadata model constructor.
    * @property {module:finances_2024_06_19/model/PartnerMetadata}
    */
 PartnerMetadata, 
+/**
+   * The Payment model constructor.
+   * @property {module:finances_2024_06_19/model/Payment}
+   */
+Payment, 
 /**
    * The PaymentsContext model constructor.
    * @property {module:finances_2024_06_19/model/PaymentsContext}
@@ -133,6 +154,21 @@ PaymentsContext,
    * @property {module:finances_2024_06_19/model/ProductContext}
    */
 ProductContext, 
+/**
+   * The Promotion model constructor.
+   * @property {module:finances_2024_06_19/model/Promotion}
+   */
+Promotion, 
+/**
+   * The PromotionContext model constructor.
+   * @property {module:finances_2024_06_19/model/PromotionContext}
+   */
+PromotionContext, 
+/**
+   * The PromotionDetails model constructor.
+   * @property {module:finances_2024_06_19/model/PromotionDetails}
+   */
+PromotionDetails, 
 /**
    * The RelatedIdentifier model constructor.
    * @property {module:finances_2024_06_19/model/RelatedIdentifier}

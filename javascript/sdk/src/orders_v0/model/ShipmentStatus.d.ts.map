@@ -1,1 +1,1 @@
-{"version":3,"file":"ShipmentStatus.d.ts","sourceRoot":"","sources":["ShipmentStatus.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAKA,YAAuD,cAAc,GAA3D,gBAAgB,GAAC,UAAU,GAAC,eAAe,CAAgB;AADxE;;GAEG;AACH,eAAO,MAAM,cAAc;;;;;CASvB,CAAA"}
+{"version":3,"file":"ShipmentStatus.d.ts","sources":["ShipmentStatus.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAKA,YAAuD,cAAc,GAA3D,gBAAgB,GAAC,UAAU,GAAC,eAAe,CAAgB;AADxE;;GAEG;AACH,eAAO,MAAM,cAAc;;;;;CASvB,CAAA"}
