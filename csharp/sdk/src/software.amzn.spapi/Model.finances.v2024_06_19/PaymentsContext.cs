@@ -34,36 +34,38 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
         /// <summary>
         /// Initializes a new instance of the <see cref="PaymentsContext" /> class.
         /// </summary>
-        /// <param name="paymentType">The type of payment..</param>
-        /// <param name="paymentMethod">The method of payment..</param>
-        /// <param name="paymentReference">The reference number of the payment..</param>
+        /// <param name="paymentType">**Deprecated.** Not returned. The type of payment..</param>
+        /// <param name="paymentMethod">**Deprecated.** Not returned. Use &#x60;payments[].paymentMethod&#x60;. The method of payment..</param>
+        /// <param name="paymentReference">**Deprecated.** Not returned. The reference number of the payment..</param>
         /// <param name="paymentDate">A date in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format..</param>
-        public PaymentsContext(string? paymentType = default(string?), string? paymentMethod = default(string?), string? paymentReference = default(string?), DateTime? paymentDate = default(DateTime?))
+        /// <param name="payments">The payment instruments that were charged for the transaction. There is one entry per instrument..</param>
+        public PaymentsContext(string? paymentType = default(string?), string? paymentMethod = default(string?), string? paymentReference = default(string?), DateTime? paymentDate = default(DateTime?), List<Payment>? payments = default(List<Payment>?))
         {
             this.PaymentType = paymentType;
             this.PaymentMethod = paymentMethod;
             this.PaymentReference = paymentReference;
             this.PaymentDate = paymentDate;
+            this.Payments = payments;
         }
 
         /// <summary>
-        /// The type of payment.
+        /// **Deprecated.** Not returned. The type of payment.
         /// </summary>
-        /// <value>The type of payment.</value>
+        /// <value>**Deprecated.** Not returned. The type of payment.</value>
         [DataMember(Name = "paymentType", EmitDefaultValue = false)]
         public string? PaymentType { get; set; }
 
         /// <summary>
-        /// The method of payment.
+        /// **Deprecated.** Not returned. Use &#x60;payments[].paymentMethod&#x60;. The method of payment.
         /// </summary>
-        /// <value>The method of payment.</value>
+        /// <value>**Deprecated.** Not returned. Use &#x60;payments[].paymentMethod&#x60;. The method of payment.</value>
         [DataMember(Name = "paymentMethod", EmitDefaultValue = false)]
         public string? PaymentMethod { get; set; }
 
         /// <summary>
-        /// The reference number of the payment.
+        /// **Deprecated.** Not returned. The reference number of the payment.
         /// </summary>
-        /// <value>The reference number of the payment.</value>
+        /// <value>**Deprecated.** Not returned. The reference number of the payment.</value>
         [DataMember(Name = "paymentReference", EmitDefaultValue = false)]
         public string? PaymentReference { get; set; }
 
@@ -73,6 +75,13 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
         /// <value>A date in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTime? PaymentDate { get; set; }
+
+        /// <summary>
+        /// The payment instruments that were charged for the transaction. There is one entry per instrument.
+        /// </summary>
+        /// <value>The payment instruments that were charged for the transaction. There is one entry per instrument.</value>
+        [DataMember(Name = "payments", EmitDefaultValue = false)]
+        public List<Payment>? Payments { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -86,6 +95,7 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
             sb.Append("  PaymentMethod: ").Append(PaymentMethod).Append("\n");
             sb.Append("  PaymentReference: ").Append(PaymentReference).Append("\n");
             sb.Append("  PaymentDate: ").Append(PaymentDate).Append("\n");
+            sb.Append("  Payments: ").Append(Payments).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

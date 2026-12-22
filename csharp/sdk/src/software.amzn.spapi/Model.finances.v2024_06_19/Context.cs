@@ -67,22 +67,31 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
         /// Initializes a new instance of the <see cref="Context" /> class.
         /// </summary>
         /// <param name="storeName">The store name associated with the transaction..</param>
-        /// <param name="orderType">The order type of the transaction..</param>
-        /// <param name="channel">The channel of the transaction. For example: &#x60;MFN&#x60;..</param>
+        /// <param name="orderType">**Deprecated.** Not returned. The order type of the transaction..</param>
+        /// <param name="channel">The sales channel for the transaction..</param>
+        /// <param name="sellerStoreName">The seller&#39;s store name where the payment event occurred..</param>
+        /// <param name="providerId">The Amazon-defined identifier of the solution provider..</param>
         /// <param name="asin">The Amazon Standard Identification Number (ASIN) of the item..</param>
         /// <param name="sku">The Stock Keeping Unit (SKU) of the item..</param>
         /// <param name="quantityShipped">The quantity of the item shipped..</param>
         /// <param name="fulfillmentNetwork">The fulfillment network of the item..</param>
-        /// <param name="paymentType">The type of payment..</param>
-        /// <param name="paymentMethod">The method of payment..</param>
-        /// <param name="paymentReference">The reference number of the payment..</param>
+        /// <param name="paymentType">**Deprecated.** Not returned. The type of payment..</param>
+        /// <param name="paymentMethod">**Deprecated.** Not returned. Use &#x60;payments[].paymentMethod&#x60;. The method of payment..</param>
+        /// <param name="paymentReference">**Deprecated.** Not returned. The reference number of the payment..</param>
         /// <param name="paymentDate">A date in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format..</param>
+        /// <param name="payments">The payment instruments that were charged for the transaction. There is one entry per instrument..</param>
         /// <param name="deferralReason">The deferral policy applied to the transaction.  **Examples:** &#x60;B2B&#x60; (invoiced orders), &#x60;DD7&#x60; (delivery date policy).</param>
         /// <param name="maturityDate">A date in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format..</param>
         /// <param name="startTime">A date in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format..</param>
         /// <param name="endTime">A date in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format..</param>
+        /// <param name="promotions">The promotions that are applied, with their details..</param>
+        /// <param name="adjustmentId">The identifier of the adjustment or reimbursement..</param>
+        /// <param name="claimId">The identifier of the claim that led to the reimbursement, such as a SAFE-T claim or an Amazon Shipping claim..</param>
+        /// <param name="reasonCode">The reason code for the adjustment..</param>
+        /// <param name="reasonDescription">The description of the reason code..</param>
+        /// <param name="sellerOrderId">The order identifier that the seller assigned to the order..</param>
         /// <param name="contextType">The type of context. (required).</param>
-        public Context(StoreNameEnum? storeName = default(StoreNameEnum?), string? orderType = default(string?), string? channel = default(string?), string? asin = default(string?), string? sku = default(string?), int? quantityShipped = default(int?), string? fulfillmentNetwork = default(string?), string? paymentType = default(string?), string? paymentMethod = default(string?), string? paymentReference = default(string?), DateTime? paymentDate = default(DateTime?), string? deferralReason = default(string?), DateTime? maturityDate = default(DateTime?), DateTime? startTime = default(DateTime?), DateTime? endTime = default(DateTime?), string contextType = default(string))
+        public Context(StoreNameEnum? storeName = default(StoreNameEnum?), string? orderType = default(string?), string? channel = default(string?), string? sellerStoreName = default(string?), string? providerId = default(string?), string? asin = default(string?), string? sku = default(string?), int? quantityShipped = default(int?), string? fulfillmentNetwork = default(string?), string? paymentType = default(string?), string? paymentMethod = default(string?), string? paymentReference = default(string?), DateTime? paymentDate = default(DateTime?), List<Payment>? payments = default(List<Payment>?), string? deferralReason = default(string?), DateTime? maturityDate = default(DateTime?), DateTime? startTime = default(DateTime?), DateTime? endTime = default(DateTime?), List<Promotion>? promotions = default(List<Promotion>?), string? adjustmentId = default(string?), string? claimId = default(string?), string? reasonCode = default(string?), string? reasonDescription = default(string?), string? sellerOrderId = default(string?), string contextType = default(string))
         {
             // to ensure "contextType" is required (not null)
             if (contextType == null)
@@ -93,6 +102,8 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
             this.StoreName = storeName;
             this.OrderType = orderType;
             this.Channel = channel;
+            this.SellerStoreName = sellerStoreName;
+            this.ProviderId = providerId;
             this.Asin = asin;
             this.Sku = sku;
             this.QuantityShipped = quantityShipped;
@@ -101,25 +112,46 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
             this.PaymentMethod = paymentMethod;
             this.PaymentReference = paymentReference;
             this.PaymentDate = paymentDate;
+            this.Payments = payments;
             this.DeferralReason = deferralReason;
             this.MaturityDate = maturityDate;
             this.StartTime = startTime;
             this.EndTime = endTime;
+            this.Promotions = promotions;
+            this.AdjustmentId = adjustmentId;
+            this.ClaimId = claimId;
+            this.ReasonCode = reasonCode;
+            this.ReasonDescription = reasonDescription;
+            this.SellerOrderId = sellerOrderId;
         }
 
         /// <summary>
-        /// The order type of the transaction.
+        /// **Deprecated.** Not returned. The order type of the transaction.
         /// </summary>
-        /// <value>The order type of the transaction.</value>
+        /// <value>**Deprecated.** Not returned. The order type of the transaction.</value>
         [DataMember(Name = "orderType", EmitDefaultValue = false)]
         public string? OrderType { get; set; }
 
         /// <summary>
-        /// The channel of the transaction. For example: &#x60;MFN&#x60;.
+        /// The sales channel for the transaction.
         /// </summary>
-        /// <value>The channel of the transaction. For example: &#x60;MFN&#x60;.</value>
+        /// <value>The sales channel for the transaction.</value>
         [DataMember(Name = "channel", EmitDefaultValue = false)]
         public string? Channel { get; set; }
+
+        /// <summary>
+        /// The seller&#39;s store name where the payment event occurred.
+        /// </summary>
+        /// <value>The seller&#39;s store name where the payment event occurred.</value>
+        [DataMember(Name = "sellerStoreName", EmitDefaultValue = false)]
+        public string? SellerStoreName { get; set; }
+
+        /// <summary>
+        /// The Amazon-defined identifier of the solution provider.
+        /// </summary>
+        /// <value>The Amazon-defined identifier of the solution provider.</value>
+        [DataMember(Name = "providerId", EmitDefaultValue = false)]
+        public string? ProviderId { get; set; }
 
         /// <summary>
         /// The Amazon Standard Identification Number (ASIN) of the item.
@@ -150,23 +182,23 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
         public string? FulfillmentNetwork { get; set; }
 
         /// <summary>
-        /// The type of payment.
+        /// **Deprecated.** Not returned. The type of payment.
         /// </summary>
-        /// <value>The type of payment.</value>
+        /// <value>**Deprecated.** Not returned. The type of payment.</value>
         [DataMember(Name = "paymentType", EmitDefaultValue = false)]
         public string? PaymentType { get; set; }
 
         /// <summary>
-        /// The method of payment.
+        /// **Deprecated.** Not returned. Use &#x60;payments[].paymentMethod&#x60;. The method of payment.
         /// </summary>
-        /// <value>The method of payment.</value>
+        /// <value>**Deprecated.** Not returned. Use &#x60;payments[].paymentMethod&#x60;. The method of payment.</value>
         [DataMember(Name = "paymentMethod", EmitDefaultValue = false)]
         public string? PaymentMethod { get; set; }
 
         /// <summary>
-        /// The reference number of the payment.
+        /// **Deprecated.** Not returned. The reference number of the payment.
         /// </summary>
-        /// <value>The reference number of the payment.</value>
+        /// <value>**Deprecated.** Not returned. The reference number of the payment.</value>
         [DataMember(Name = "paymentReference", EmitDefaultValue = false)]
         public string? PaymentReference { get; set; }
 
@@ -176,6 +208,13 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
         /// <value>A date in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTime? PaymentDate { get; set; }
+
+        /// <summary>
+        /// The payment instruments that were charged for the transaction. There is one entry per instrument.
+        /// </summary>
+        /// <value>The payment instruments that were charged for the transaction. There is one entry per instrument.</value>
+        [DataMember(Name = "payments", EmitDefaultValue = false)]
+        public List<Payment>? Payments { get; set; }
 
         /// <summary>
         /// The deferral policy applied to the transaction.  **Examples:** &#x60;B2B&#x60; (invoiced orders), &#x60;DD7&#x60; (delivery date policy)
@@ -206,6 +245,48 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
         public DateTime? EndTime { get; set; }
 
         /// <summary>
+        /// The promotions that are applied, with their details.
+        /// </summary>
+        /// <value>The promotions that are applied, with their details.</value>
+        [DataMember(Name = "promotions", EmitDefaultValue = false)]
+        public List<Promotion>? Promotions { get; set; }
+
+        /// <summary>
+        /// The identifier of the adjustment or reimbursement.
+        /// </summary>
+        /// <value>The identifier of the adjustment or reimbursement.</value>
+        [DataMember(Name = "adjustmentId", EmitDefaultValue = false)]
+        public string? AdjustmentId { get; set; }
+
+        /// <summary>
+        /// The identifier of the claim that led to the reimbursement, such as a SAFE-T claim or an Amazon Shipping claim.
+        /// </summary>
+        /// <value>The identifier of the claim that led to the reimbursement, such as a SAFE-T claim or an Amazon Shipping claim.</value>
+        [DataMember(Name = "claimId", EmitDefaultValue = false)]
+        public string? ClaimId { get; set; }
+
+        /// <summary>
+        /// The reason code for the adjustment.
+        /// </summary>
+        /// <value>The reason code for the adjustment.</value>
+        [DataMember(Name = "reasonCode", EmitDefaultValue = false)]
+        public string? ReasonCode { get; set; }
+
+        /// <summary>
+        /// The description of the reason code.
+        /// </summary>
+        /// <value>The description of the reason code.</value>
+        [DataMember(Name = "reasonDescription", EmitDefaultValue = false)]
+        public string? ReasonDescription { get; set; }
+
+        /// <summary>
+        /// The order identifier that the seller assigned to the order.
+        /// </summary>
+        /// <value>The order identifier that the seller assigned to the order.</value>
+        [DataMember(Name = "sellerOrderId", EmitDefaultValue = false)]
+        public string? SellerOrderId { get; set; }
+
+        /// <summary>
         /// The type of context.
         /// </summary>
         /// <value>The type of context.</value>
@@ -223,6 +304,8 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
             sb.Append("  StoreName: ").Append(StoreName).Append("\n");
             sb.Append("  OrderType: ").Append(OrderType).Append("\n");
             sb.Append("  Channel: ").Append(Channel).Append("\n");
+            sb.Append("  SellerStoreName: ").Append(SellerStoreName).Append("\n");
+            sb.Append("  ProviderId: ").Append(ProviderId).Append("\n");
             sb.Append("  Asin: ").Append(Asin).Append("\n");
             sb.Append("  Sku: ").Append(Sku).Append("\n");
             sb.Append("  QuantityShipped: ").Append(QuantityShipped).Append("\n");
@@ -231,10 +314,17 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
             sb.Append("  PaymentMethod: ").Append(PaymentMethod).Append("\n");
             sb.Append("  PaymentReference: ").Append(PaymentReference).Append("\n");
             sb.Append("  PaymentDate: ").Append(PaymentDate).Append("\n");
+            sb.Append("  Payments: ").Append(Payments).Append("\n");
             sb.Append("  DeferralReason: ").Append(DeferralReason).Append("\n");
             sb.Append("  MaturityDate: ").Append(MaturityDate).Append("\n");
             sb.Append("  StartTime: ").Append(StartTime).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");
+            sb.Append("  Promotions: ").Append(Promotions).Append("\n");
+            sb.Append("  AdjustmentId: ").Append(AdjustmentId).Append("\n");
+            sb.Append("  ClaimId: ").Append(ClaimId).Append("\n");
+            sb.Append("  ReasonCode: ").Append(ReasonCode).Append("\n");
+            sb.Append("  ReasonDescription: ").Append(ReasonDescription).Append("\n");
+            sb.Append("  SellerOrderId: ").Append(SellerOrderId).Append("\n");
             sb.Append("  ContextType: ").Append(ContextType).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

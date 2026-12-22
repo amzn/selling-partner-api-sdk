@@ -96,19 +96,7 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
             /// Enum SETTLEMENTID for value: SETTLEMENT_ID
             /// </summary>
             [EnumMember(Value = "SETTLEMENT_ID")]
-            SETTLEMENTID = 10,
-
-            /// <summary>
-            /// Enum ADJUSTMENTEVENTID for value: ADJUSTMENT_EVENT_ID
-            /// </summary>
-            [EnumMember(Value = "ADJUSTMENT_EVENT_ID")]
-            ADJUSTMENTEVENTID = 11,
-
-            /// <summary>
-            /// Enum SELLERREMOVALORDERID for value: SELLER_REMOVAL_ORDER_ID
-            /// </summary>
-            [EnumMember(Value = "SELLER_REMOVAL_ORDER_ID")]
-            SELLERREMOVALORDERID = 12
+            SETTLEMENTID = 10
         }
 
 

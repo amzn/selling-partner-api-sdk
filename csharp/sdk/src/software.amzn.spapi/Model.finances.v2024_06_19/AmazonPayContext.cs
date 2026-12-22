@@ -34,36 +34,54 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
         /// <summary>
         /// Initializes a new instance of the <see cref="AmazonPayContext" /> class.
         /// </summary>
-        /// <param name="storeName">The name of the store that is related to the transaction..</param>
-        /// <param name="orderType">The order type of the transaction..</param>
-        /// <param name="channel">The channel of the transaction. For example: &#x60;MFN&#x60;..</param>
-        public AmazonPayContext(string? storeName = default(string?), string? orderType = default(string?), string? channel = default(string?))
+        /// <param name="storeName">**Deprecated.** Not returned. Use &#x60;sellerStoreName&#x60;. The name of the store that is related to the transaction..</param>
+        /// <param name="orderType">**Deprecated.** Not returned. The order type of the transaction..</param>
+        /// <param name="channel">The sales channel for the transaction..</param>
+        /// <param name="sellerStoreName">The seller&#39;s store name where the payment event occurred..</param>
+        /// <param name="providerId">The Amazon-defined identifier of the solution provider..</param>
+        public AmazonPayContext(string? storeName = default(string?), string? orderType = default(string?), string? channel = default(string?), string? sellerStoreName = default(string?), string? providerId = default(string?))
         {
             this.StoreName = storeName;
             this.OrderType = orderType;
             this.Channel = channel;
+            this.SellerStoreName = sellerStoreName;
+            this.ProviderId = providerId;
         }
 
         /// <summary>
-        /// The name of the store that is related to the transaction.
+        /// **Deprecated.** Not returned. Use &#x60;sellerStoreName&#x60;. The name of the store that is related to the transaction.
         /// </summary>
-        /// <value>The name of the store that is related to the transaction.</value>
+        /// <value>**Deprecated.** Not returned. Use &#x60;sellerStoreName&#x60;. The name of the store that is related to the transaction.</value>
         [DataMember(Name = "storeName", EmitDefaultValue = false)]
         public string? StoreName { get; set; }
 
         /// <summary>
-        /// The order type of the transaction.
+        /// **Deprecated.** Not returned. The order type of the transaction.
         /// </summary>
-        /// <value>The order type of the transaction.</value>
+        /// <value>**Deprecated.** Not returned. The order type of the transaction.</value>
         [DataMember(Name = "orderType", EmitDefaultValue = false)]
         public string? OrderType { get; set; }
 
         /// <summary>
-        /// The channel of the transaction. For example: &#x60;MFN&#x60;.
+        /// The sales channel for the transaction.
         /// </summary>
-        /// <value>The channel of the transaction. For example: &#x60;MFN&#x60;.</value>
+        /// <value>The sales channel for the transaction.</value>
         [DataMember(Name = "channel", EmitDefaultValue = false)]
         public string? Channel { get; set; }
+
+        /// <summary>
+        /// The seller&#39;s store name where the payment event occurred.
+        /// </summary>
+        /// <value>The seller&#39;s store name where the payment event occurred.</value>
+        [DataMember(Name = "sellerStoreName", EmitDefaultValue = false)]
+        public string? SellerStoreName { get; set; }
+
+        /// <summary>
+        /// The Amazon-defined identifier of the solution provider.
+        /// </summary>
+        /// <value>The Amazon-defined identifier of the solution provider.</value>
+        [DataMember(Name = "providerId", EmitDefaultValue = false)]
+        public string? ProviderId { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -76,6 +94,8 @@ namespace software.amzn.spapi.Model.finances.v2024_06_19
             sb.Append("  StoreName: ").Append(StoreName).Append("\n");
             sb.Append("  OrderType: ").Append(OrderType).Append("\n");
             sb.Append("  Channel: ").Append(Channel).Append("\n");
+            sb.Append("  SellerStoreName: ").Append(SellerStoreName).Append("\n");
+            sb.Append("  ProviderId: ").Append(ProviderId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
