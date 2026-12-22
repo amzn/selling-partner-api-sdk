@@ -67,6 +67,8 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         'store_name' => 'string',
         'order_type' => 'string',
         'channel' => 'string',
+        'seller_store_name' => 'string',
+        'provider_id' => 'string',
         'asin' => 'string',
         'sku' => 'string',
         'quantity_shipped' => 'int',
@@ -75,10 +77,17 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment_method' => 'string',
         'payment_reference' => 'string',
         'payment_date' => '\DateTime',
+        'payments' => '\SpApi\Model\finances\v2024_06_19\Payment[]',
         'deferral_reason' => 'string',
         'maturity_date' => '\DateTime',
         'start_time' => '\DateTime',
         'end_time' => '\DateTime',
+        'promotions' => '\SpApi\Model\finances\v2024_06_19\Promotion[]',
+        'adjustment_id' => 'string',
+        'claim_id' => 'string',
+        'reason_code' => 'string',
+        'reason_description' => 'string',
+        'seller_order_id' => 'string',
         'context_type' => 'string'];
 
     /**
@@ -94,6 +103,8 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         'store_name' => null,
         'order_type' => null,
         'channel' => null,
+        'seller_store_name' => null,
+        'provider_id' => null,
         'asin' => null,
         'sku' => null,
         'quantity_shipped' => 'int32',
@@ -102,10 +113,17 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment_method' => null,
         'payment_reference' => null,
         'payment_date' => 'date-time',
+        'payments' => null,
         'deferral_reason' => null,
         'maturity_date' => 'date-time',
         'start_time' => 'date-time',
         'end_time' => 'date-time',
+        'promotions' => null,
+        'adjustment_id' => null,
+        'claim_id' => null,
+        'reason_code' => null,
+        'reason_description' => null,
+        'seller_order_id' => null,
         'context_type' => null];
 
     /**
@@ -117,6 +135,8 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         'store_name' => true,
         'order_type' => true,
         'channel' => true,
+        'seller_store_name' => true,
+        'provider_id' => true,
         'asin' => true,
         'sku' => true,
         'quantity_shipped' => true,
@@ -125,10 +145,17 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment_method' => true,
         'payment_reference' => true,
         'payment_date' => true,
+        'payments' => true,
         'deferral_reason' => true,
         'maturity_date' => true,
         'start_time' => true,
         'end_time' => true,
+        'promotions' => true,
+        'adjustment_id' => true,
+        'claim_id' => true,
+        'reason_code' => true,
+        'reason_description' => true,
+        'seller_order_id' => true,
         'context_type' => false,
     ];
 
@@ -149,6 +176,8 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         'store_name' => 'storeName',
         'order_type' => 'orderType',
         'channel' => 'channel',
+        'seller_store_name' => 'sellerStoreName',
+        'provider_id' => 'providerId',
         'asin' => 'asin',
         'sku' => 'sku',
         'quantity_shipped' => 'quantityShipped',
@@ -157,10 +186,17 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment_method' => 'paymentMethod',
         'payment_reference' => 'paymentReference',
         'payment_date' => 'paymentDate',
+        'payments' => 'payments',
         'deferral_reason' => 'deferralReason',
         'maturity_date' => 'maturityDate',
         'start_time' => 'startTime',
         'end_time' => 'endTime',
+        'promotions' => 'promotions',
+        'adjustment_id' => 'adjustmentId',
+        'claim_id' => 'claimId',
+        'reason_code' => 'reasonCode',
+        'reason_description' => 'reasonDescription',
+        'seller_order_id' => 'sellerOrderId',
         'context_type' => 'contextType',
     ];
 
@@ -173,6 +209,8 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         'store_name' => 'setStoreName',
         'order_type' => 'setOrderType',
         'channel' => 'setChannel',
+        'seller_store_name' => 'setSellerStoreName',
+        'provider_id' => 'setProviderId',
         'asin' => 'setAsin',
         'sku' => 'setSku',
         'quantity_shipped' => 'setQuantityShipped',
@@ -181,10 +219,17 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment_method' => 'setPaymentMethod',
         'payment_reference' => 'setPaymentReference',
         'payment_date' => 'setPaymentDate',
+        'payments' => 'setPayments',
         'deferral_reason' => 'setDeferralReason',
         'maturity_date' => 'setMaturityDate',
         'start_time' => 'setStartTime',
         'end_time' => 'setEndTime',
+        'promotions' => 'setPromotions',
+        'adjustment_id' => 'setAdjustmentId',
+        'claim_id' => 'setClaimId',
+        'reason_code' => 'setReasonCode',
+        'reason_description' => 'setReasonDescription',
+        'seller_order_id' => 'setSellerOrderId',
         'context_type' => 'setContextType',
     ];
 
@@ -197,6 +242,8 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         'store_name' => 'getStoreName',
         'order_type' => 'getOrderType',
         'channel' => 'getChannel',
+        'seller_store_name' => 'getSellerStoreName',
+        'provider_id' => 'getProviderId',
         'asin' => 'getAsin',
         'sku' => 'getSku',
         'quantity_shipped' => 'getQuantityShipped',
@@ -205,10 +252,17 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         'payment_method' => 'getPaymentMethod',
         'payment_reference' => 'getPaymentReference',
         'payment_date' => 'getPaymentDate',
+        'payments' => 'getPayments',
         'deferral_reason' => 'getDeferralReason',
         'maturity_date' => 'getMaturityDate',
         'start_time' => 'getStartTime',
         'end_time' => 'getEndTime',
+        'promotions' => 'getPromotions',
+        'adjustment_id' => 'getAdjustmentId',
+        'claim_id' => 'getClaimId',
+        'reason_code' => 'getReasonCode',
+        'reason_description' => 'getReasonDescription',
+        'seller_order_id' => 'getSellerOrderId',
         'context_type' => 'getContextType',
     ];
 
@@ -228,6 +282,8 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         $this->setIfExists('store_name', $data ?? [], null);
         $this->setIfExists('order_type', $data ?? [], null);
         $this->setIfExists('channel', $data ?? [], null);
+        $this->setIfExists('seller_store_name', $data ?? [], null);
+        $this->setIfExists('provider_id', $data ?? [], null);
         $this->setIfExists('asin', $data ?? [], null);
         $this->setIfExists('sku', $data ?? [], null);
         $this->setIfExists('quantity_shipped', $data ?? [], null);
@@ -236,10 +292,17 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
         $this->setIfExists('payment_method', $data ?? [], null);
         $this->setIfExists('payment_reference', $data ?? [], null);
         $this->setIfExists('payment_date', $data ?? [], null);
+        $this->setIfExists('payments', $data ?? [], null);
         $this->setIfExists('deferral_reason', $data ?? [], null);
         $this->setIfExists('maturity_date', $data ?? [], null);
         $this->setIfExists('start_time', $data ?? [], null);
         $this->setIfExists('end_time', $data ?? [], null);
+        $this->setIfExists('promotions', $data ?? [], null);
+        $this->setIfExists('adjustment_id', $data ?? [], null);
+        $this->setIfExists('claim_id', $data ?? [], null);
+        $this->setIfExists('reason_code', $data ?? [], null);
+        $this->setIfExists('reason_description', $data ?? [], null);
+        $this->setIfExists('seller_order_id', $data ?? [], null);
         $this->setIfExists('context_type', $data ?? [], null);
     }
 
@@ -423,7 +486,7 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
     /**
      * Sets order_type.
      *
-     * @param null|string $order_type the order type of the transaction
+     * @param null|string $order_type **Deprecated.** Not returned. The order type of the transaction.
      */
     public function setOrderType(?string $order_type): self
     {
@@ -453,7 +516,7 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
     /**
      * Sets channel.
      *
-     * @param null|string $channel The channel of the transaction. For example: `MFN`.
+     * @param null|string $channel the sales channel for the transaction
      */
     public function setChannel(?string $channel): self
     {
@@ -468,6 +531,66 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
             }
         }
         $this->container['channel'] = $channel;
+
+        return $this;
+    }
+
+    /**
+     * Gets seller_store_name.
+     */
+    public function getSellerStoreName(): ?string
+    {
+        return $this->container['seller_store_name'];
+    }
+
+    /**
+     * Sets seller_store_name.
+     *
+     * @param null|string $seller_store_name the seller's store name where the payment event occurred
+     */
+    public function setSellerStoreName(?string $seller_store_name): self
+    {
+        if (is_null($seller_store_name)) {
+            array_push($this->openAPINullablesSetToNull, 'seller_store_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('seller_store_name', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['seller_store_name'] = $seller_store_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets provider_id.
+     */
+    public function getProviderId(): ?string
+    {
+        return $this->container['provider_id'];
+    }
+
+    /**
+     * Sets provider_id.
+     *
+     * @param null|string $provider_id the Amazon-defined identifier of the solution provider
+     */
+    public function setProviderId(?string $provider_id): self
+    {
+        if (is_null($provider_id)) {
+            array_push($this->openAPINullablesSetToNull, 'provider_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('provider_id', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['provider_id'] = $provider_id;
 
         return $this;
     }
@@ -603,7 +726,7 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
     /**
      * Sets payment_type.
      *
-     * @param null|string $payment_type the type of payment
+     * @param null|string $payment_type **Deprecated.** Not returned. The type of payment.
      */
     public function setPaymentType(?string $payment_type): self
     {
@@ -633,7 +756,7 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
     /**
      * Sets payment_method.
      *
-     * @param null|string $payment_method the method of payment
+     * @param null|string $payment_method **Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.
      */
     public function setPaymentMethod(?string $payment_method): self
     {
@@ -663,7 +786,7 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
     /**
      * Sets payment_reference.
      *
-     * @param null|string $payment_reference the reference number of the payment
+     * @param null|string $payment_reference **Deprecated.** Not returned. The reference number of the payment.
      */
     public function setPaymentReference(?string $payment_reference): self
     {
@@ -708,6 +831,36 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
             }
         }
         $this->container['payment_date'] = $payment_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets payments.
+     */
+    public function getPayments(): ?array
+    {
+        return $this->container['payments'];
+    }
+
+    /**
+     * Sets payments.
+     *
+     * @param null|array $payments The payment instruments that were charged for the transaction. There is one entry per instrument.
+     */
+    public function setPayments(?array $payments): self
+    {
+        if (is_null($payments)) {
+            array_push($this->openAPINullablesSetToNull, 'payments');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('payments', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['payments'] = $payments;
 
         return $this;
     }
@@ -828,6 +981,186 @@ class Context implements ModelInterface, \ArrayAccess, \JsonSerializable
             }
         }
         $this->container['end_time'] = $end_time;
+
+        return $this;
+    }
+
+    /**
+     * Gets promotions.
+     */
+    public function getPromotions(): ?array
+    {
+        return $this->container['promotions'];
+    }
+
+    /**
+     * Sets promotions.
+     *
+     * @param null|array $promotions the promotions that are applied, with their details
+     */
+    public function setPromotions(?array $promotions): self
+    {
+        if (is_null($promotions)) {
+            array_push($this->openAPINullablesSetToNull, 'promotions');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('promotions', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['promotions'] = $promotions;
+
+        return $this;
+    }
+
+    /**
+     * Gets adjustment_id.
+     */
+    public function getAdjustmentId(): ?string
+    {
+        return $this->container['adjustment_id'];
+    }
+
+    /**
+     * Sets adjustment_id.
+     *
+     * @param null|string $adjustment_id the identifier of the adjustment or reimbursement
+     */
+    public function setAdjustmentId(?string $adjustment_id): self
+    {
+        if (is_null($adjustment_id)) {
+            array_push($this->openAPINullablesSetToNull, 'adjustment_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('adjustment_id', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['adjustment_id'] = $adjustment_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets claim_id.
+     */
+    public function getClaimId(): ?string
+    {
+        return $this->container['claim_id'];
+    }
+
+    /**
+     * Sets claim_id.
+     *
+     * @param null|string $claim_id the identifier of the claim that led to the reimbursement, such as a SAFE-T claim or an Amazon Shipping claim
+     */
+    public function setClaimId(?string $claim_id): self
+    {
+        if (is_null($claim_id)) {
+            array_push($this->openAPINullablesSetToNull, 'claim_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('claim_id', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['claim_id'] = $claim_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason_code.
+     */
+    public function getReasonCode(): ?string
+    {
+        return $this->container['reason_code'];
+    }
+
+    /**
+     * Sets reason_code.
+     *
+     * @param null|string $reason_code the reason code for the adjustment
+     */
+    public function setReasonCode(?string $reason_code): self
+    {
+        if (is_null($reason_code)) {
+            array_push($this->openAPINullablesSetToNull, 'reason_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('reason_code', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['reason_code'] = $reason_code;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason_description.
+     */
+    public function getReasonDescription(): ?string
+    {
+        return $this->container['reason_description'];
+    }
+
+    /**
+     * Sets reason_description.
+     *
+     * @param null|string $reason_description the description of the reason code
+     */
+    public function setReasonDescription(?string $reason_description): self
+    {
+        if (is_null($reason_description)) {
+            array_push($this->openAPINullablesSetToNull, 'reason_description');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('reason_description', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['reason_description'] = $reason_description;
+
+        return $this;
+    }
+
+    /**
+     * Gets seller_order_id.
+     */
+    public function getSellerOrderId(): ?string
+    {
+        return $this->container['seller_order_id'];
+    }
+
+    /**
+     * Sets seller_order_id.
+     *
+     * @param null|string $seller_order_id the order identifier that the seller assigned to the order
+     */
+    public function setSellerOrderId(?string $seller_order_id): self
+    {
+        if (is_null($seller_order_id)) {
+            array_push($this->openAPINullablesSetToNull, 'seller_order_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('seller_order_id', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['seller_order_id'] = $seller_order_id;
 
         return $this;
     }

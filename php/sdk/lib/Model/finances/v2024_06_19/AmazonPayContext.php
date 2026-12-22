@@ -63,7 +63,9 @@ class AmazonPayContext implements ModelInterface, \ArrayAccess, \JsonSerializabl
     protected static array $openAPITypes = [
         'store_name' => 'string',
         'order_type' => 'string',
-        'channel' => 'string'];
+        'channel' => 'string',
+        'seller_store_name' => 'string',
+        'provider_id' => 'string'];
 
     /**
      * Array of property to format mappings. Used for (de)serialization.
@@ -77,7 +79,9 @@ class AmazonPayContext implements ModelInterface, \ArrayAccess, \JsonSerializabl
     protected static array $openAPIFormats = [
         'store_name' => null,
         'order_type' => null,
-        'channel' => null];
+        'channel' => null,
+        'seller_store_name' => null,
+        'provider_id' => null];
 
     /**
      * Array of nullable properties. Used for (de)serialization.
@@ -88,6 +92,8 @@ class AmazonPayContext implements ModelInterface, \ArrayAccess, \JsonSerializabl
         'store_name' => true,
         'order_type' => true,
         'channel' => true,
+        'seller_store_name' => true,
+        'provider_id' => true,
     ];
 
     /**
@@ -107,6 +113,8 @@ class AmazonPayContext implements ModelInterface, \ArrayAccess, \JsonSerializabl
         'store_name' => 'storeName',
         'order_type' => 'orderType',
         'channel' => 'channel',
+        'seller_store_name' => 'sellerStoreName',
+        'provider_id' => 'providerId',
     ];
 
     /**
@@ -118,6 +126,8 @@ class AmazonPayContext implements ModelInterface, \ArrayAccess, \JsonSerializabl
         'store_name' => 'setStoreName',
         'order_type' => 'setOrderType',
         'channel' => 'setChannel',
+        'seller_store_name' => 'setSellerStoreName',
+        'provider_id' => 'setProviderId',
     ];
 
     /**
@@ -129,6 +139,8 @@ class AmazonPayContext implements ModelInterface, \ArrayAccess, \JsonSerializabl
         'store_name' => 'getStoreName',
         'order_type' => 'getOrderType',
         'channel' => 'getChannel',
+        'seller_store_name' => 'getSellerStoreName',
+        'provider_id' => 'getProviderId',
     ];
 
     /**
@@ -147,6 +159,8 @@ class AmazonPayContext implements ModelInterface, \ArrayAccess, \JsonSerializabl
         $this->setIfExists('store_name', $data ?? [], null);
         $this->setIfExists('order_type', $data ?? [], null);
         $this->setIfExists('channel', $data ?? [], null);
+        $this->setIfExists('seller_store_name', $data ?? [], null);
+        $this->setIfExists('provider_id', $data ?? [], null);
     }
 
     /**
@@ -259,7 +273,7 @@ class AmazonPayContext implements ModelInterface, \ArrayAccess, \JsonSerializabl
     /**
      * Sets store_name.
      *
-     * @param null|string $store_name the name of the store that is related to the transaction
+     * @param null|string $store_name **Deprecated.** Not returned. Use `sellerStoreName`. The name of the store that is related to the transaction.
      */
     public function setStoreName(?string $store_name): self
     {
@@ -289,7 +303,7 @@ class AmazonPayContext implements ModelInterface, \ArrayAccess, \JsonSerializabl
     /**
      * Sets order_type.
      *
-     * @param null|string $order_type the order type of the transaction
+     * @param null|string $order_type **Deprecated.** Not returned. The order type of the transaction.
      */
     public function setOrderType(?string $order_type): self
     {
@@ -319,7 +333,7 @@ class AmazonPayContext implements ModelInterface, \ArrayAccess, \JsonSerializabl
     /**
      * Sets channel.
      *
-     * @param null|string $channel The channel of the transaction. For example: `MFN`.
+     * @param null|string $channel the sales channel for the transaction
      */
     public function setChannel(?string $channel): self
     {
@@ -334,6 +348,66 @@ class AmazonPayContext implements ModelInterface, \ArrayAccess, \JsonSerializabl
             }
         }
         $this->container['channel'] = $channel;
+
+        return $this;
+    }
+
+    /**
+     * Gets seller_store_name.
+     */
+    public function getSellerStoreName(): ?string
+    {
+        return $this->container['seller_store_name'];
+    }
+
+    /**
+     * Sets seller_store_name.
+     *
+     * @param null|string $seller_store_name the seller's store name where the payment event occurred
+     */
+    public function setSellerStoreName(?string $seller_store_name): self
+    {
+        if (is_null($seller_store_name)) {
+            array_push($this->openAPINullablesSetToNull, 'seller_store_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('seller_store_name', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['seller_store_name'] = $seller_store_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets provider_id.
+     */
+    public function getProviderId(): ?string
+    {
+        return $this->container['provider_id'];
+    }
+
+    /**
+     * Sets provider_id.
+     *
+     * @param null|string $provider_id the Amazon-defined identifier of the solution provider
+     */
+    public function setProviderId(?string $provider_id): self
+    {
+        if (is_null($provider_id)) {
+            array_push($this->openAPINullablesSetToNull, 'provider_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('provider_id', $nullablesSetToNull);
+            if (false !== $index) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['provider_id'] = $provider_id;
 
         return $this;
     }
