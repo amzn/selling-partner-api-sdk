@@ -1,1 +1,1 @@
-{"version":3,"file":"Box.d.ts","sourceRoot":"","sources":["Box.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AASH;;;;GAIG;AACH,qBAAa,GAAG;IASP,SAAS;IARhB;;;;;;OAMG;IACH,YAAa,SAAS,QAAA,EAErB;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,GAG0B,GAFzB,GAAG,CA6Bd;CACF"}
+{"version":3,"file":"Box.d.ts","sources":["Box.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AASH;;;;GAIG;AACH,qBAAa,GAAG;IASP,SAAS;IARhB;;;;;;OAMG;IACH,YAAa,SAAS,QAAA,EAErB;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,GAG0B,GAFzB,GAAG,CA6Bd;CACF"}

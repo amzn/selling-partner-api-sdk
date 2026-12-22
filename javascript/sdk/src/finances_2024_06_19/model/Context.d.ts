@@ -28,6 +28,9 @@ export declare class Context {
      * @implements module:finances_2024_06_19/model/DeferredContext
      * @implements module:finances_2024_06_19/model/BusinessContext
      * @implements module:finances_2024_06_19/model/TimeRangeContext
+     * @implements module:finances_2024_06_19/model/PromotionContext
+     * @implements module:finances_2024_06_19/model/AdjustmentContext
+     * @implements module:finances_2024_06_19/model/OrderContext
      * @param contextType {String} The type of context.
      */
     constructor(contextType: string);

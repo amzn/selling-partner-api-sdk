@@ -1,1 +1,1 @@
-{"version":3,"file":"ItemProduct.d.ts","sourceRoot":"","sources":["ItemProduct.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAQH;;;;GAIG;AACH,qBAAa,WAAW;IACtB;;;;;OAKG;IACH,cACC;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,WAG0B,GAFzB,WAAW,CA4BtB;CACF"}
+{"version":3,"file":"ItemProduct.d.ts","sources":["ItemProduct.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAQH;;;;GAIG;AACH,qBAAa,WAAW;IACtB;;;;;OAKG;IACH,cACC;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,WAG0B,GAFzB,WAAW,CA4BtB;CACF"}

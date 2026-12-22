@@ -1,1 +1,1 @@
-{"version":3,"file":"ScopeOfWork.d.ts","sourceRoot":"","sources":["ScopeOfWork.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAIH;;;;GAIG;AACH,qBAAa,WAAW;IACtB;;;;;OAKG;IACH,cACC;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,WAG0B,GAFzB,WAAW,CAsBtB;CACF"}
+{"version":3,"file":"ScopeOfWork.d.ts","sources":["ScopeOfWork.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAIH;;;;GAIG;AACH,qBAAa,WAAW;IACtB;;;;;OAKG;IACH,cACC;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,WAG0B,GAFzB,WAAW,CAsBtB;CACF"}

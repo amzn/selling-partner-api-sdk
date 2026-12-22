@@ -1,1 +1,1 @@
-{"version":3,"file":"Invoice.d.ts","sourceRoot":"","sources":["Invoice.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAKH;;;;GAIG;AACH,qBAAa,OAAO;IAClB;;;;;OAKG;IACH,cACC;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,OAG0B,GAFzB,OAAO,CA4BlB;CACF"}
+{"version":3,"file":"Invoice.d.ts","sources":["Invoice.js"],"names":[],"mappings":"AAAA;;;;;;;;;;;GAWG;AAKH;;;;GAIG;AACH,qBAAa,OAAO;IAClB;;;;;OAKG;IACH,cACC;IAED;;;;;;OAMG;IACH,MAAM,CAAC,mBAAmB,CAAE,IAAI,EAJrB,MAIqB,EAAE,GAAG,EAH1B,OAG0B,GAFzB,OAAO,CA4BlB;CACF"}

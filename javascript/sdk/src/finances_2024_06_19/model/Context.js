@@ -12,11 +12,16 @@
  */
 
 import { ApiClient } from '../ApiClient.js'
+import { AdjustmentContext } from './AdjustmentContext.js'
 import { AmazonPayContext } from './AmazonPayContext.js'
 import { BusinessContext } from './BusinessContext.js'
 import { DeferredContext } from './DeferredContext.js'
+import { OrderContext } from './OrderContext.js'
+import { Payment } from './Payment.js'
 import { PaymentsContext } from './PaymentsContext.js'
 import { ProductContext } from './ProductContext.js'
+import { Promotion } from './Promotion.js'
+import { PromotionContext } from './PromotionContext.js'
 import { TimeRangeContext } from './TimeRangeContext.js'
 
 /**
@@ -36,6 +41,9 @@ export class Context {
    * @implements module:finances_2024_06_19/model/DeferredContext
    * @implements module:finances_2024_06_19/model/BusinessContext
    * @implements module:finances_2024_06_19/model/TimeRangeContext
+   * @implements module:finances_2024_06_19/model/PromotionContext
+   * @implements module:finances_2024_06_19/model/AdjustmentContext
+   * @implements module:finances_2024_06_19/model/OrderContext
    * @param contextType {String} The type of context.
    */
   constructor (contextType) {
@@ -69,9 +77,14 @@ export class Context {
       DeferredContext.constructFromObject(data, obj)
       BusinessContext.constructFromObject(data, obj)
       TimeRangeContext.constructFromObject(data, obj)
+      PromotionContext.constructFromObject(data, obj)
+      AdjustmentContext.constructFromObject(data, obj)
+      OrderContext.constructFromObject(data, obj)
       if (data.hasOwnProperty('storeName')) { obj.storeName = ApiClient.convertToType(data.storeName, 'String') }
       if (data.hasOwnProperty('orderType')) { obj.orderType = ApiClient.convertToType(data.orderType, 'String') }
       if (data.hasOwnProperty('channel')) { obj.channel = ApiClient.convertToType(data.channel, 'String') }
+      if (data.hasOwnProperty('sellerStoreName')) { obj.sellerStoreName = ApiClient.convertToType(data.sellerStoreName, 'String') }
+      if (data.hasOwnProperty('providerId')) { obj.providerId = ApiClient.convertToType(data.providerId, 'String') }
       if (data.hasOwnProperty('asin')) { obj.asin = ApiClient.convertToType(data.asin, 'String') }
       if (data.hasOwnProperty('sku')) { obj.sku = ApiClient.convertToType(data.sku, 'String') }
       if (data.hasOwnProperty('quantityShipped')) { obj.quantityShipped = ApiClient.convertToType(data.quantityShipped, 'Number') }
@@ -80,10 +93,17 @@ export class Context {
       if (data.hasOwnProperty('paymentMethod')) { obj.paymentMethod = ApiClient.convertToType(data.paymentMethod, 'String') }
       if (data.hasOwnProperty('paymentReference')) { obj.paymentReference = ApiClient.convertToType(data.paymentReference, 'String') }
       if (data.hasOwnProperty('paymentDate')) { obj.paymentDate = ApiClient.convertToType(data.paymentDate, 'Date') }
+      if (data.hasOwnProperty('payments')) { obj.payments = ApiClient.convertToType(data.payments, [Payment]) }
       if (data.hasOwnProperty('deferralReason')) { obj.deferralReason = ApiClient.convertToType(data.deferralReason, 'String') }
       if (data.hasOwnProperty('maturityDate')) { obj.maturityDate = ApiClient.convertToType(data.maturityDate, 'Date') }
       if (data.hasOwnProperty('startTime')) { obj.startTime = ApiClient.convertToType(data.startTime, 'Date') }
       if (data.hasOwnProperty('endTime')) { obj.endTime = ApiClient.convertToType(data.endTime, 'Date') }
+      if (data.hasOwnProperty('promotions')) { obj.promotions = ApiClient.convertToType(data.promotions, [Promotion]) }
+      if (data.hasOwnProperty('adjustmentId')) { obj.adjustmentId = ApiClient.convertToType(data.adjustmentId, 'String') }
+      if (data.hasOwnProperty('claimId')) { obj.claimId = ApiClient.convertToType(data.claimId, 'String') }
+      if (data.hasOwnProperty('reasonCode')) { obj.reasonCode = ApiClient.convertToType(data.reasonCode, 'String') }
+      if (data.hasOwnProperty('reasonDescription')) { obj.reasonDescription = ApiClient.convertToType(data.reasonDescription, 'String') }
+      if (data.hasOwnProperty('sellerOrderId')) { obj.sellerOrderId = ApiClient.convertToType(data.sellerOrderId, 'String') }
       if (data.hasOwnProperty('contextType')) { obj.contextType = ApiClient.convertToType(data.contextType, 'String') }
     }
     return obj
@@ -117,18 +137,32 @@ Context.StoreNameEnum = {
 Context.prototype.storeName = undefined
 
 /**
- * The order type of the transaction.
+ * **Deprecated.** Not returned. The order type of the transaction.
  * @member {String} orderType
  * @type {String}
  */
 Context.prototype.orderType = undefined
 
 /**
- * The channel of the transaction. For example: `MFN`.
+ * The sales channel for the transaction.
  * @member {String} channel
  * @type {String}
  */
 Context.prototype.channel = undefined
+
+/**
+ * The seller's store name where the payment event occurred.
+ * @member {String} sellerStoreName
+ * @type {String}
+ */
+Context.prototype.sellerStoreName = undefined
+
+/**
+ * The Amazon-defined identifier of the solution provider.
+ * @member {String} providerId
+ * @type {String}
+ */
+Context.prototype.providerId = undefined
 
 /**
  * The Amazon Standard Identification Number (ASIN) of the item.
@@ -159,21 +193,21 @@ Context.prototype.quantityShipped = undefined
 Context.prototype.fulfillmentNetwork = undefined
 
 /**
- * The type of payment.
+ * **Deprecated.** Not returned. The type of payment.
  * @member {String} paymentType
  * @type {String}
  */
 Context.prototype.paymentType = undefined
 
 /**
- * The method of payment.
+ * **Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.
  * @member {String} paymentMethod
  * @type {String}
  */
 Context.prototype.paymentMethod = undefined
 
 /**
- * The reference number of the payment.
+ * **Deprecated.** Not returned. The reference number of the payment.
  * @member {String} paymentReference
  * @type {String}
  */
@@ -185,6 +219,13 @@ Context.prototype.paymentReference = undefined
  * @type {Date}
  */
 Context.prototype.paymentDate = undefined
+
+/**
+ * The payment instruments that were charged for the transaction. There is one entry per instrument.
+ * @member {Payment[]} payments
+ * @type {Payment[]}
+ */
+Context.prototype.payments = undefined
 
 /**
  * The deferral policy applied to the transaction.  **Examples:** `B2B` (invoiced orders), `DD7` (delivery date policy)
@@ -215,6 +256,48 @@ Context.prototype.startTime = undefined
 Context.prototype.endTime = undefined
 
 /**
+ * The promotions that are applied, with their details.
+ * @member {Promotion[]} promotions
+ * @type {Promotion[]}
+ */
+Context.prototype.promotions = undefined
+
+/**
+ * The identifier of the adjustment or reimbursement.
+ * @member {String} adjustmentId
+ * @type {String}
+ */
+Context.prototype.adjustmentId = undefined
+
+/**
+ * The identifier of the claim that led to the reimbursement, such as a SAFE-T claim or an Amazon Shipping claim.
+ * @member {String} claimId
+ * @type {String}
+ */
+Context.prototype.claimId = undefined
+
+/**
+ * The reason code for the adjustment.
+ * @member {String} reasonCode
+ * @type {String}
+ */
+Context.prototype.reasonCode = undefined
+
+/**
+ * The description of the reason code.
+ * @member {String} reasonDescription
+ * @type {String}
+ */
+Context.prototype.reasonDescription = undefined
+
+/**
+ * The order identifier that the seller assigned to the order.
+ * @member {String} sellerOrderId
+ * @type {String}
+ */
+Context.prototype.sellerOrderId = undefined
+
+/**
  * The type of context.
  * @member {String} contextType
  * @type {String}
@@ -223,25 +306,39 @@ Context.prototype.contextType = undefined
 
 // Implement AmazonPayContext interface:
 /**
- * The name of the store that is related to the transaction.
+ * **Deprecated.** Not returned. Use `sellerStoreName`. The name of the store that is related to the transaction.
  * @member {String} storeName
  * @type {String}
  */
 AmazonPayContext.prototype.storeName = undefined
 
 /**
- * The order type of the transaction.
+ * **Deprecated.** Not returned. The order type of the transaction.
  * @member {String} orderType
  * @type {String}
  */
 AmazonPayContext.prototype.orderType = undefined
 
 /**
- * The channel of the transaction. For example: `MFN`.
+ * The sales channel for the transaction.
  * @member {String} channel
  * @type {String}
  */
 AmazonPayContext.prototype.channel = undefined
+
+/**
+ * The seller's store name where the payment event occurred.
+ * @member {String} sellerStoreName
+ * @type {String}
+ */
+AmazonPayContext.prototype.sellerStoreName = undefined
+
+/**
+ * The Amazon-defined identifier of the solution provider.
+ * @member {String} providerId
+ * @type {String}
+ */
+AmazonPayContext.prototype.providerId = undefined
 
 // Implement ProductContext interface:
 /**
@@ -274,21 +371,21 @@ ProductContext.prototype.fulfillmentNetwork = undefined
 
 // Implement PaymentsContext interface:
 /**
- * The type of payment.
+ * **Deprecated.** Not returned. The type of payment.
  * @member {String} paymentType
  * @type {String}
  */
 PaymentsContext.prototype.paymentType = undefined
 
 /**
- * The method of payment.
+ * **Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.
  * @member {String} paymentMethod
  * @type {String}
  */
 PaymentsContext.prototype.paymentMethod = undefined
 
 /**
- * The reference number of the payment.
+ * **Deprecated.** Not returned. The reference number of the payment.
  * @member {String} paymentReference
  * @type {String}
  */
@@ -300,6 +397,13 @@ PaymentsContext.prototype.paymentReference = undefined
  * @type {Date}
  */
 PaymentsContext.prototype.paymentDate = undefined
+
+/**
+ * The payment instruments that were charged for the transaction. There is one entry per instrument.
+ * @member {Payment[]} payments
+ * @type {Payment[]}
+ */
+PaymentsContext.prototype.payments = undefined
 
 // Implement DeferredContext interface:
 /**
@@ -338,3 +442,48 @@ TimeRangeContext.prototype.startTime = undefined
  * @type {Date}
  */
 TimeRangeContext.prototype.endTime = undefined
+
+// Implement PromotionContext interface:
+/**
+ * The promotions that are applied, with their details.
+ * @member {Promotion[]} promotions
+ * @type {Promotion[]}
+ */
+PromotionContext.prototype.promotions = undefined
+
+// Implement AdjustmentContext interface:
+/**
+ * The identifier of the adjustment or reimbursement.
+ * @member {String} adjustmentId
+ * @type {String}
+ */
+AdjustmentContext.prototype.adjustmentId = undefined
+
+/**
+ * The identifier of the claim that led to the reimbursement, such as a SAFE-T claim or an Amazon Shipping claim.
+ * @member {String} claimId
+ * @type {String}
+ */
+AdjustmentContext.prototype.claimId = undefined
+
+/**
+ * The reason code for the adjustment.
+ * @member {String} reasonCode
+ * @type {String}
+ */
+AdjustmentContext.prototype.reasonCode = undefined
+
+/**
+ * The description of the reason code.
+ * @member {String} reasonDescription
+ * @type {String}
+ */
+AdjustmentContext.prototype.reasonDescription = undefined
+
+// Implement OrderContext interface:
+/**
+ * The order identifier that the seller assigned to the order.
+ * @member {String} sellerOrderId
+ * @type {String}
+ */
+OrderContext.prototype.sellerOrderId = undefined
