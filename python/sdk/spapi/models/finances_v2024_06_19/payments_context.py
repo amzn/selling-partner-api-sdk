@@ -37,6 +37,7 @@ class PaymentsContext(object):
         'payment_method': 'str',
         'payment_reference': 'str',
         'payment_date': 'datetime',
+        'payments': 'List[Payment]',
     }
 
     attribute_map = {
@@ -44,9 +45,10 @@ class PaymentsContext(object):
         'payment_method': 'paymentMethod',
         'payment_reference': 'paymentReference',
         'payment_date': 'paymentDate',
+        'payments': 'payments',
     }
 
-    def __init__(self, payment_type=None, payment_method=None, payment_reference=None, payment_date=None, _configuration=None):  # noqa: E501
+    def __init__(self, payment_type=None, payment_method=None, payment_reference=None, payment_date=None, payments=None, _configuration=None):  # noqa: E501
         """PaymentsContext - a model defined in Swagger"""  # noqa: E501
         if _configuration is None:
             _configuration = Configuration()
@@ -56,6 +58,7 @@ class PaymentsContext(object):
         self._payment_method = None
         self._payment_reference = None
         self._payment_date = None
+        self._payments = None
         self.discriminator = None
 
         if payment_type is not None:
@@ -66,12 +69,14 @@ class PaymentsContext(object):
             self.payment_reference = payment_reference
         if payment_date is not None:
             self.payment_date = payment_date
+        if payments is not None:
+            self.payments = payments
 
     @property
     def payment_type(self):
         """Gets the payment_type of this PaymentsContext.  # noqa: E501
 
-        The type of payment.  # noqa: E501
+        **Deprecated.** Not returned. The type of payment.  # noqa: E501
 
         :return: The payment_type of this PaymentsContext.  # noqa: E501
         :rtype: str
@@ -82,7 +87,7 @@ class PaymentsContext(object):
     def payment_type(self, payment_type):
         """Sets the payment_type of this PaymentsContext.
 
-        The type of payment.  # noqa: E501
+        **Deprecated.** Not returned. The type of payment.  # noqa: E501
 
         :param payment_type: The payment_type of this PaymentsContext.  # noqa: E501
         :type: str
@@ -94,7 +99,7 @@ class PaymentsContext(object):
     def payment_method(self):
         """Gets the payment_method of this PaymentsContext.  # noqa: E501
 
-        The method of payment.  # noqa: E501
+        **Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.  # noqa: E501
 
         :return: The payment_method of this PaymentsContext.  # noqa: E501
         :rtype: str
@@ -105,7 +110,7 @@ class PaymentsContext(object):
     def payment_method(self, payment_method):
         """Sets the payment_method of this PaymentsContext.
 
-        The method of payment.  # noqa: E501
+        **Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.  # noqa: E501
 
         :param payment_method: The payment_method of this PaymentsContext.  # noqa: E501
         :type: str
@@ -117,7 +122,7 @@ class PaymentsContext(object):
     def payment_reference(self):
         """Gets the payment_reference of this PaymentsContext.  # noqa: E501
 
-        The reference number of the payment.  # noqa: E501
+        **Deprecated.** Not returned. The reference number of the payment.  # noqa: E501
 
         :return: The payment_reference of this PaymentsContext.  # noqa: E501
         :rtype: str
@@ -128,7 +133,7 @@ class PaymentsContext(object):
     def payment_reference(self, payment_reference):
         """Sets the payment_reference of this PaymentsContext.
 
-        The reference number of the payment.  # noqa: E501
+        **Deprecated.** Not returned. The reference number of the payment.  # noqa: E501
 
         :param payment_reference: The payment_reference of this PaymentsContext.  # noqa: E501
         :type: str
@@ -158,6 +163,29 @@ class PaymentsContext(object):
         """
 
         self._payment_date = payment_date
+
+    @property
+    def payments(self):
+        """Gets the payments of this PaymentsContext.  # noqa: E501
+
+        The payment instruments that were charged for the transaction. There is one entry per instrument.  # noqa: E501
+
+        :return: The payments of this PaymentsContext.  # noqa: E501
+        :rtype: List[Payment]
+        """
+        return self._payments
+
+    @payments.setter
+    def payments(self, payments):
+        """Sets the payments of this PaymentsContext.
+
+        The payment instruments that were charged for the transaction. There is one entry per instrument.  # noqa: E501
+
+        :param payments: The payments of this PaymentsContext.  # noqa: E501
+        :type: List[Payment]
+        """
+
+        self._payments = payments
 
     def to_dict(self):
         """Returns the model properties as a dict"""
