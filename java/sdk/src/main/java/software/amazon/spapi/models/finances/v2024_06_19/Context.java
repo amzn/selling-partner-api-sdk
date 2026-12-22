@@ -19,6 +19,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /** Additional information about the item. */
@@ -79,6 +81,12 @@ public class Context {
     @SerializedName("channel")
     private String channel = null;
 
+    @SerializedName("sellerStoreName")
+    private String sellerStoreName = null;
+
+    @SerializedName("providerId")
+    private String providerId = null;
+
     @SerializedName("asin")
     private String asin = null;
 
@@ -103,6 +111,9 @@ public class Context {
     @SerializedName("paymentDate")
     private OffsetDateTime paymentDate = null;
 
+    @SerializedName("payments")
+    private List<Payment> payments = null;
+
     @SerializedName("deferralReason")
     private String deferralReason = null;
 
@@ -114,6 +125,24 @@ public class Context {
 
     @SerializedName("endTime")
     private OffsetDateTime endTime = null;
+
+    @SerializedName("promotions")
+    private List<Promotion> promotions = null;
+
+    @SerializedName("adjustmentId")
+    private String adjustmentId = null;
+
+    @SerializedName("claimId")
+    private String claimId = null;
+
+    @SerializedName("reasonCode")
+    private String reasonCode = null;
+
+    @SerializedName("reasonDescription")
+    private String reasonDescription = null;
+
+    @SerializedName("sellerOrderId")
+    private String sellerOrderId = null;
 
     @SerializedName("contextType")
     private String contextType = null;
@@ -143,11 +172,12 @@ public class Context {
     }
 
     /**
-     * The order type of the transaction.
+     * **Deprecated.** Not returned. The order type of the transaction.
      *
      * @return orderType
      */
-    @io.swagger.v3.oas.annotations.media.Schema(description = "The order type of the transaction.")
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description = "**Deprecated.** Not returned. The order type of the transaction.")
     public String getOrderType() {
         return orderType;
     }
@@ -162,17 +192,56 @@ public class Context {
     }
 
     /**
-     * The channel of the transaction. For example: &#x60;MFN&#x60;.
+     * The sales channel for the transaction.
      *
      * @return channel
      */
-    @io.swagger.v3.oas.annotations.media.Schema(description = "The channel of the transaction. For example: `MFN`.")
+    @io.swagger.v3.oas.annotations.media.Schema(description = "The sales channel for the transaction.")
     public String getChannel() {
         return channel;
     }
 
     public void setChannel(String channel) {
         this.channel = channel;
+    }
+
+    public Context sellerStoreName(String sellerStoreName) {
+        this.sellerStoreName = sellerStoreName;
+        return this;
+    }
+
+    /**
+     * The seller&#39;s store name where the payment event occurred.
+     *
+     * @return sellerStoreName
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description = "The seller's store name where the payment event occurred.")
+    public String getSellerStoreName() {
+        return sellerStoreName;
+    }
+
+    public void setSellerStoreName(String sellerStoreName) {
+        this.sellerStoreName = sellerStoreName;
+    }
+
+    public Context providerId(String providerId) {
+        this.providerId = providerId;
+        return this;
+    }
+
+    /**
+     * The Amazon-defined identifier of the solution provider.
+     *
+     * @return providerId
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(description = "The Amazon-defined identifier of the solution provider.")
+    public String getProviderId() {
+        return providerId;
+    }
+
+    public void setProviderId(String providerId) {
+        this.providerId = providerId;
     }
 
     public Context asin(String asin) {
@@ -258,11 +327,11 @@ public class Context {
     }
 
     /**
-     * The type of payment.
+     * **Deprecated.** Not returned. The type of payment.
      *
      * @return paymentType
      */
-    @io.swagger.v3.oas.annotations.media.Schema(description = "The type of payment.")
+    @io.swagger.v3.oas.annotations.media.Schema(description = "**Deprecated.** Not returned. The type of payment.")
     public String getPaymentType() {
         return paymentType;
     }
@@ -277,11 +346,12 @@ public class Context {
     }
 
     /**
-     * The method of payment.
+     * **Deprecated.** Not returned. Use &#x60;payments[].paymentMethod&#x60;. The method of payment.
      *
      * @return paymentMethod
      */
-    @io.swagger.v3.oas.annotations.media.Schema(description = "The method of payment.")
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description = "**Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.")
     public String getPaymentMethod() {
         return paymentMethod;
     }
@@ -296,11 +366,12 @@ public class Context {
     }
 
     /**
-     * The reference number of the payment.
+     * **Deprecated.** Not returned. The reference number of the payment.
      *
      * @return paymentReference
      */
-    @io.swagger.v3.oas.annotations.media.Schema(description = "The reference number of the payment.")
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description = "**Deprecated.** Not returned. The reference number of the payment.")
     public String getPaymentReference() {
         return paymentReference;
     }
@@ -328,6 +399,35 @@ public class Context {
 
     public void setPaymentDate(OffsetDateTime paymentDate) {
         this.paymentDate = paymentDate;
+    }
+
+    public Context payments(List<Payment> payments) {
+        this.payments = payments;
+        return this;
+    }
+
+    public Context addPaymentsItem(Payment paymentsItem) {
+        if (this.payments == null) {
+            this.payments = new ArrayList<>();
+        }
+        this.payments.add(paymentsItem);
+        return this;
+    }
+
+    /**
+     * The payment instruments that were charged for the transaction. There is one entry per instrument.
+     *
+     * @return payments
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description =
+                    "The payment instruments that were charged for the transaction. There is one entry per instrument.")
+    public List<Payment> getPayments() {
+        return payments;
+    }
+
+    public void setPayments(List<Payment> payments) {
+        this.payments = payments;
     }
 
     public Context deferralReason(String deferralReason) {
@@ -415,6 +515,131 @@ public class Context {
         this.endTime = endTime;
     }
 
+    public Context promotions(List<Promotion> promotions) {
+        this.promotions = promotions;
+        return this;
+    }
+
+    public Context addPromotionsItem(Promotion promotionsItem) {
+        if (this.promotions == null) {
+            this.promotions = new ArrayList<>();
+        }
+        this.promotions.add(promotionsItem);
+        return this;
+    }
+
+    /**
+     * The promotions that are applied, with their details.
+     *
+     * @return promotions
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(description = "The promotions that are applied, with their details.")
+    public List<Promotion> getPromotions() {
+        return promotions;
+    }
+
+    public void setPromotions(List<Promotion> promotions) {
+        this.promotions = promotions;
+    }
+
+    public Context adjustmentId(String adjustmentId) {
+        this.adjustmentId = adjustmentId;
+        return this;
+    }
+
+    /**
+     * The identifier of the adjustment or reimbursement.
+     *
+     * @return adjustmentId
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(description = "The identifier of the adjustment or reimbursement.")
+    public String getAdjustmentId() {
+        return adjustmentId;
+    }
+
+    public void setAdjustmentId(String adjustmentId) {
+        this.adjustmentId = adjustmentId;
+    }
+
+    public Context claimId(String claimId) {
+        this.claimId = claimId;
+        return this;
+    }
+
+    /**
+     * The identifier of the claim that led to the reimbursement, such as a SAFE-T claim or an Amazon Shipping claim.
+     *
+     * @return claimId
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description =
+                    "The identifier of the claim that led to the reimbursement, such as a SAFE-T claim or an Amazon Shipping claim.")
+    public String getClaimId() {
+        return claimId;
+    }
+
+    public void setClaimId(String claimId) {
+        this.claimId = claimId;
+    }
+
+    public Context reasonCode(String reasonCode) {
+        this.reasonCode = reasonCode;
+        return this;
+    }
+
+    /**
+     * The reason code for the adjustment.
+     *
+     * @return reasonCode
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(description = "The reason code for the adjustment.")
+    public String getReasonCode() {
+        return reasonCode;
+    }
+
+    public void setReasonCode(String reasonCode) {
+        this.reasonCode = reasonCode;
+    }
+
+    public Context reasonDescription(String reasonDescription) {
+        this.reasonDescription = reasonDescription;
+        return this;
+    }
+
+    /**
+     * The description of the reason code.
+     *
+     * @return reasonDescription
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(description = "The description of the reason code.")
+    public String getReasonDescription() {
+        return reasonDescription;
+    }
+
+    public void setReasonDescription(String reasonDescription) {
+        this.reasonDescription = reasonDescription;
+    }
+
+    public Context sellerOrderId(String sellerOrderId) {
+        this.sellerOrderId = sellerOrderId;
+        return this;
+    }
+
+    /**
+     * The order identifier that the seller assigned to the order.
+     *
+     * @return sellerOrderId
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description = "The order identifier that the seller assigned to the order.")
+    public String getSellerOrderId() {
+        return sellerOrderId;
+    }
+
+    public void setSellerOrderId(String sellerOrderId) {
+        this.sellerOrderId = sellerOrderId;
+    }
+
     public Context contextType(String contextType) {
         this.contextType = contextType;
         return this;
@@ -446,6 +671,8 @@ public class Context {
         return Objects.equals(this.storeName, context.storeName)
                 && Objects.equals(this.orderType, context.orderType)
                 && Objects.equals(this.channel, context.channel)
+                && Objects.equals(this.sellerStoreName, context.sellerStoreName)
+                && Objects.equals(this.providerId, context.providerId)
                 && Objects.equals(this.asin, context.asin)
                 && Objects.equals(this.sku, context.sku)
                 && Objects.equals(this.quantityShipped, context.quantityShipped)
@@ -454,10 +681,17 @@ public class Context {
                 && Objects.equals(this.paymentMethod, context.paymentMethod)
                 && Objects.equals(this.paymentReference, context.paymentReference)
                 && Objects.equals(this.paymentDate, context.paymentDate)
+                && Objects.equals(this.payments, context.payments)
                 && Objects.equals(this.deferralReason, context.deferralReason)
                 && Objects.equals(this.maturityDate, context.maturityDate)
                 && Objects.equals(this.startTime, context.startTime)
                 && Objects.equals(this.endTime, context.endTime)
+                && Objects.equals(this.promotions, context.promotions)
+                && Objects.equals(this.adjustmentId, context.adjustmentId)
+                && Objects.equals(this.claimId, context.claimId)
+                && Objects.equals(this.reasonCode, context.reasonCode)
+                && Objects.equals(this.reasonDescription, context.reasonDescription)
+                && Objects.equals(this.sellerOrderId, context.sellerOrderId)
                 && Objects.equals(this.contextType, context.contextType);
     }
 
@@ -467,6 +701,8 @@ public class Context {
                 storeName,
                 orderType,
                 channel,
+                sellerStoreName,
+                providerId,
                 asin,
                 sku,
                 quantityShipped,
@@ -475,10 +711,17 @@ public class Context {
                 paymentMethod,
                 paymentReference,
                 paymentDate,
+                payments,
                 deferralReason,
                 maturityDate,
                 startTime,
                 endTime,
+                promotions,
+                adjustmentId,
+                claimId,
+                reasonCode,
+                reasonDescription,
+                sellerOrderId,
                 contextType);
     }
 
@@ -489,6 +732,10 @@ public class Context {
         sb.append("    storeName: ").append(toIndentedString(storeName)).append("\n");
         sb.append("    orderType: ").append(toIndentedString(orderType)).append("\n");
         sb.append("    channel: ").append(toIndentedString(channel)).append("\n");
+        sb.append("    sellerStoreName: ")
+                .append(toIndentedString(sellerStoreName))
+                .append("\n");
+        sb.append("    providerId: ").append(toIndentedString(providerId)).append("\n");
         sb.append("    asin: ").append(toIndentedString(asin)).append("\n");
         sb.append("    sku: ").append(toIndentedString(sku)).append("\n");
         sb.append("    quantityShipped: ")
@@ -503,12 +750,21 @@ public class Context {
                 .append(toIndentedString(paymentReference))
                 .append("\n");
         sb.append("    paymentDate: ").append(toIndentedString(paymentDate)).append("\n");
+        sb.append("    payments: ").append(toIndentedString(payments)).append("\n");
         sb.append("    deferralReason: ")
                 .append(toIndentedString(deferralReason))
                 .append("\n");
         sb.append("    maturityDate: ").append(toIndentedString(maturityDate)).append("\n");
         sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
         sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
+        sb.append("    promotions: ").append(toIndentedString(promotions)).append("\n");
+        sb.append("    adjustmentId: ").append(toIndentedString(adjustmentId)).append("\n");
+        sb.append("    claimId: ").append(toIndentedString(claimId)).append("\n");
+        sb.append("    reasonCode: ").append(toIndentedString(reasonCode)).append("\n");
+        sb.append("    reasonDescription: ")
+                .append(toIndentedString(reasonDescription))
+                .append("\n");
+        sb.append("    sellerOrderId: ").append(toIndentedString(sellerOrderId)).append("\n");
         sb.append("    contextType: ").append(toIndentedString(contextType)).append("\n");
         sb.append("}");
         return sb.toString();
