@@ -33,9 +33,7 @@ public class ItemRelatedIdentifier {
         @SerializedName("REMOVAL_SHIPMENT_ITEM_ID")
         REMOVAL_SHIPMENT_ITEM_ID("REMOVAL_SHIPMENT_ITEM_ID"),
         @SerializedName("TRANSACTION_ID")
-        TRANSACTION_ID("TRANSACTION_ID"),
-        @SerializedName("INVOICE_ID")
-        INVOICE_ID("INVOICE_ID");
+        TRANSACTION_ID("TRANSACTION_ID");
 
         private String value;
 

@@ -14,6 +14,8 @@ package software.amazon.spapi.models.finances.v2024_06_19;
 
 import com.google.gson.annotations.SerializedName;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /** Additional information related to payments-related transactions. */
@@ -32,17 +34,20 @@ public class PaymentsContext {
     @SerializedName("paymentDate")
     private OffsetDateTime paymentDate = null;
 
+    @SerializedName("payments")
+    private List<Payment> payments = null;
+
     public PaymentsContext paymentType(String paymentType) {
         this.paymentType = paymentType;
         return this;
     }
 
     /**
-     * The type of payment.
+     * **Deprecated.** Not returned. The type of payment.
      *
      * @return paymentType
      */
-    @io.swagger.v3.oas.annotations.media.Schema(description = "The type of payment.")
+    @io.swagger.v3.oas.annotations.media.Schema(description = "**Deprecated.** Not returned. The type of payment.")
     public String getPaymentType() {
         return paymentType;
     }
@@ -57,11 +62,12 @@ public class PaymentsContext {
     }
 
     /**
-     * The method of payment.
+     * **Deprecated.** Not returned. Use &#x60;payments[].paymentMethod&#x60;. The method of payment.
      *
      * @return paymentMethod
      */
-    @io.swagger.v3.oas.annotations.media.Schema(description = "The method of payment.")
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description = "**Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.")
     public String getPaymentMethod() {
         return paymentMethod;
     }
@@ -76,11 +82,12 @@ public class PaymentsContext {
     }
 
     /**
-     * The reference number of the payment.
+     * **Deprecated.** Not returned. The reference number of the payment.
      *
      * @return paymentReference
      */
-    @io.swagger.v3.oas.annotations.media.Schema(description = "The reference number of the payment.")
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description = "**Deprecated.** Not returned. The reference number of the payment.")
     public String getPaymentReference() {
         return paymentReference;
     }
@@ -110,6 +117,35 @@ public class PaymentsContext {
         this.paymentDate = paymentDate;
     }
 
+    public PaymentsContext payments(List<Payment> payments) {
+        this.payments = payments;
+        return this;
+    }
+
+    public PaymentsContext addPaymentsItem(Payment paymentsItem) {
+        if (this.payments == null) {
+            this.payments = new ArrayList<>();
+        }
+        this.payments.add(paymentsItem);
+        return this;
+    }
+
+    /**
+     * The payment instruments that were charged for the transaction. There is one entry per instrument.
+     *
+     * @return payments
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description =
+                    "The payment instruments that were charged for the transaction. There is one entry per instrument.")
+    public List<Payment> getPayments() {
+        return payments;
+    }
+
+    public void setPayments(List<Payment> payments) {
+        this.payments = payments;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -122,12 +158,13 @@ public class PaymentsContext {
         return Objects.equals(this.paymentType, paymentsContext.paymentType)
                 && Objects.equals(this.paymentMethod, paymentsContext.paymentMethod)
                 && Objects.equals(this.paymentReference, paymentsContext.paymentReference)
-                && Objects.equals(this.paymentDate, paymentsContext.paymentDate);
+                && Objects.equals(this.paymentDate, paymentsContext.paymentDate)
+                && Objects.equals(this.payments, paymentsContext.payments);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(paymentType, paymentMethod, paymentReference, paymentDate);
+        return Objects.hash(paymentType, paymentMethod, paymentReference, paymentDate, payments);
     }
 
     @Override
@@ -140,6 +177,7 @@ public class PaymentsContext {
                 .append(toIndentedString(paymentReference))
                 .append("\n");
         sb.append("    paymentDate: ").append(toIndentedString(paymentDate)).append("\n");
+        sb.append("    payments: ").append(toIndentedString(payments)).append("\n");
         sb.append("}");
         return sb.toString();
     }

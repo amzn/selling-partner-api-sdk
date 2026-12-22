@@ -27,18 +27,26 @@ public class AmazonPayContext {
     @SerializedName("channel")
     private String channel = null;
 
+    @SerializedName("sellerStoreName")
+    private String sellerStoreName = null;
+
+    @SerializedName("providerId")
+    private String providerId = null;
+
     public AmazonPayContext storeName(String storeName) {
         this.storeName = storeName;
         return this;
     }
 
     /**
-     * The name of the store that is related to the transaction.
+     * **Deprecated.** Not returned. Use &#x60;sellerStoreName&#x60;. The name of the store that is related to the
+     * transaction.
      *
      * @return storeName
      */
     @io.swagger.v3.oas.annotations.media.Schema(
-            description = "The name of the store that is related to the transaction.")
+            description =
+                    "**Deprecated.** Not returned. Use `sellerStoreName`. The name of the store that is related to the transaction.")
     public String getStoreName() {
         return storeName;
     }
@@ -53,11 +61,12 @@ public class AmazonPayContext {
     }
 
     /**
-     * The order type of the transaction.
+     * **Deprecated.** Not returned. The order type of the transaction.
      *
      * @return orderType
      */
-    @io.swagger.v3.oas.annotations.media.Schema(description = "The order type of the transaction.")
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description = "**Deprecated.** Not returned. The order type of the transaction.")
     public String getOrderType() {
         return orderType;
     }
@@ -72,17 +81,56 @@ public class AmazonPayContext {
     }
 
     /**
-     * The channel of the transaction. For example: &#x60;MFN&#x60;.
+     * The sales channel for the transaction.
      *
      * @return channel
      */
-    @io.swagger.v3.oas.annotations.media.Schema(description = "The channel of the transaction. For example: `MFN`.")
+    @io.swagger.v3.oas.annotations.media.Schema(description = "The sales channel for the transaction.")
     public String getChannel() {
         return channel;
     }
 
     public void setChannel(String channel) {
         this.channel = channel;
+    }
+
+    public AmazonPayContext sellerStoreName(String sellerStoreName) {
+        this.sellerStoreName = sellerStoreName;
+        return this;
+    }
+
+    /**
+     * The seller&#39;s store name where the payment event occurred.
+     *
+     * @return sellerStoreName
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(
+            description = "The seller's store name where the payment event occurred.")
+    public String getSellerStoreName() {
+        return sellerStoreName;
+    }
+
+    public void setSellerStoreName(String sellerStoreName) {
+        this.sellerStoreName = sellerStoreName;
+    }
+
+    public AmazonPayContext providerId(String providerId) {
+        this.providerId = providerId;
+        return this;
+    }
+
+    /**
+     * The Amazon-defined identifier of the solution provider.
+     *
+     * @return providerId
+     */
+    @io.swagger.v3.oas.annotations.media.Schema(description = "The Amazon-defined identifier of the solution provider.")
+    public String getProviderId() {
+        return providerId;
+    }
+
+    public void setProviderId(String providerId) {
+        this.providerId = providerId;
     }
 
     @Override
@@ -96,12 +144,14 @@ public class AmazonPayContext {
         AmazonPayContext amazonPayContext = (AmazonPayContext) o;
         return Objects.equals(this.storeName, amazonPayContext.storeName)
                 && Objects.equals(this.orderType, amazonPayContext.orderType)
-                && Objects.equals(this.channel, amazonPayContext.channel);
+                && Objects.equals(this.channel, amazonPayContext.channel)
+                && Objects.equals(this.sellerStoreName, amazonPayContext.sellerStoreName)
+                && Objects.equals(this.providerId, amazonPayContext.providerId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(storeName, orderType, channel);
+        return Objects.hash(storeName, orderType, channel, sellerStoreName, providerId);
     }
 
     @Override
@@ -111,6 +161,10 @@ public class AmazonPayContext {
         sb.append("    storeName: ").append(toIndentedString(storeName)).append("\n");
         sb.append("    orderType: ").append(toIndentedString(orderType)).append("\n");
         sb.append("    channel: ").append(toIndentedString(channel)).append("\n");
+        sb.append("    sellerStoreName: ")
+                .append(toIndentedString(sellerStoreName))
+                .append("\n");
+        sb.append("    providerId: ").append(toIndentedString(providerId)).append("\n");
         sb.append("}");
         return sb.toString();
     }
