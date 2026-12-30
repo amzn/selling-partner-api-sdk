@@ -91,6 +91,9 @@ import {
 } from '@amazon-sp-api-release/amazon-sp-api-sdk-js';
 ```
 
+### For AI development
+Connect your AI coding agent to the Selling Partner Knowledge MCP server to search and retrieve SP-API documentation. See [Connect to the Selling Partner Knowledge MCP Server](https://developer-docs.amazon/sp-api/docs/connect-to-selling-partner-knowledge-mcp).
+
 ### Giving Feedback
 
 We need your help in making this SDK great. Please participate in the community and contribute to this effort by submitting issues, participating in discussion forums and submitting pull requests through the following channels:
